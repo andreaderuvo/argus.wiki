@@ -9,7 +9,7 @@ phone.
 - [Sessions and the terminal](Sessions-and-the-terminal) — attaching, typing, copying, sizing
 - [Files](Files) — browsing, editing, uploading, pasting screenshots
 - [Documents](Documents) — markdown, PDF, Word, logs
-- [Desks and windows](Desks-and-windows) — workspaces, layout, links
+- [Desks and windows](Desks-and-windows) — workspaces, layout, the link tray
 - [The machine](The-machine) — health, disks, listening ports
 - [tmux configuration](tmux-configuration) — editing it from the app, safely
 - [Settings and languages](Settings-and-languages)

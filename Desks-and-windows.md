@@ -11,10 +11,19 @@ and proxied web pages, side by side.
   held at the front however a drag ends.
 - **Its own link**: `#/wall?ws=3`, copied from the tab menu. Opening it lands on that desk
   whatever was open last, on any device.
+- **The tab menu is on the tab**: the **⋮** beside the name. Holding the tab and
+  right-clicking it still open the same menu, but neither is a gesture anybody finds.
 - **Its own folder**: the tab menu's *Choose the folder it opens in…* decides where a file
   browser lands in that desk, and where a session started from it begins. Without one, the
-  home directory. It offers the folders the desk's own browsers are showing, which is
-  usually the one meant.
+  home directory.
+
+  The sheet offers the roots and the folders this desk's browsers are already showing —
+  and above them a field for the one nobody can guess, which is usually the real answer:
+  a desk is about one project, several levels down. Type it and folder names complete as
+  you go; **Tab** finishes the word, or as far as the candidates agree, the way a shell
+  does. The pencil beside a shortcut loads it into the field to carry on from. A folder
+  that is not there is refused on the spot rather than quietly stored — a desk starting
+  nowhere just sends every browser home with no explanation.
 - Windows can be **moved or duplicated** to another desk: the → button in the title bar, or
   by dragging the window onto another tab (hold Ctrl to duplicate).
 
@@ -31,3 +40,29 @@ and proxied web pages, side by side.
   the desk stays in: closing a window afterwards does not re-tile anything.
 - **List** shows every window in the desk, says which are hidden corner-to-corner behind
   another or have drifted off the edge, and brings the one you pick to the front.
+
+## The link tray
+
+What an agent produces is mostly *references*: where it wrote the report, what port it is
+serving on, which file failed. They are the useful part of the output and the part that
+scrolls away — by the time you have read the sentence it is four screens up, and finding
+it again means scrolling back through the reasoning to get at the one line that pointed
+somewhere.
+
+**Links** in the desk's toolbar opens the tray. Every absolute path and every URL that
+goes past in that desk's terminals lands in it, newest first, and clicking a line opens
+it the same way clicking it in the terminal would: a file in the viewer, a folder in a
+browser, a URL in a tab — a loopback URL through the proxy, like anywhere else.
+
+- **Only what will still mean something later.** An absolute path or a URL. A relative
+  path means nothing once the pane that printed it has moved on, so it is left alone.
+- **Only what is really there.** Each path is checked against the filesystem before it
+  earns a line, so what collects is a short list of things that open rather than
+  everything that looked like a path. A terminal prints a lot of the latter.
+- **One line each**, however many times it is mentioned, and the session it came from is
+  named beside it when more than one is feeding the tray.
+- **Kept with the desk**, across reloads, up to 200 lines. Drop one with the ✕ on its
+  row, or empty the whole tray from the button in the title bar.
+
+A full-screen program that paints over itself rather than scrolling is read as it stands
+on screen, so what it shows is caught too, without repeating.

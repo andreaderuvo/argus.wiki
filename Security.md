@@ -15,7 +15,9 @@ running Argus can run. Treat it exactly like an SSH private key.
 - **Rendered documents are sandboxed** into an opaque origin, so somebody else's HTML
   report cannot read the token out of localStorage. Markdown is escaped before rendering
   and `javascript:` links are stripped.
-- **Nothing is proxied** unless proxying is on and that port was opened by hand.
+- **Nothing is proxied** unless proxying is on and that port was opened by hand, and what
+  is forwarded carries neither the token in the query nor the `Authorization` header — the
+  service behind the proxy, and its log, never see the credential.
 - **The tmux config is validated on a throwaway server** before being applied to the one
   holding your sessions.
 
