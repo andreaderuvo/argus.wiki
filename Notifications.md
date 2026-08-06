@@ -99,6 +99,18 @@ all — a cron job, a Makefile, another machine that can reach Argus.
 
 Looking at the window is what stops it: no dismissing, no clearing a list.
 
+## Choosing which sessions ring
+
+Every terminal window has a **bell** in its title bar. Lit, that session rings; struck
+through, it keeps quiet.
+
+Everything rings by default, and that is deliberate: a bell you have to switch on for
+each session is a bell that is silent on the day you needed it. What you switch off is
+the session that natters, or the one somebody else is watching.
+
+Silence belongs to the session rather than to the desk or the window — it is the same
+tmux session wherever it is shown — so it holds everywhere and across reloads.
+
 ## In another tab, without HTTPS
 
 This is the case that matters, and it works over plain `http://`.
