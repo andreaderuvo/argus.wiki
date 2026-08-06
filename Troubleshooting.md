@@ -1,0 +1,59 @@
+# Troubleshooting
+
+## The app looks like the old version
+
+Argus is a PWA with a service worker. When a new version is deployed a bar offers
+**Reload**; if you never see it, force it — Ctrl+Shift+R on a desktop, or close and reopen
+the tab on a phone. Almost every "that feature isn't there" turns out to be this.
+
+## Words repeat themselves when I type on a phone
+
+Android's predictive keyboard delivers the commit of a word as an input event of its own,
+on top of what the composition already produced, so the terminal receives it twice. Argus
+drops a second identical chunk within 250ms of a composition ending. If it still happens,
+say which keyboard: the guard is deliberately narrow so that a keyboard which does *not*
+duplicate never loses a word.
+
+## The ↓ button does not bring me back
+
+It asks tmux to leave copy-mode, so it only works when tmux is holding the history. When a
+program has taken the mouse — an agent's own transcript view, a pager — that program is
+scrolling itself and only its own key returns to the end. Scroll with `^B [` instead and
+the button works.
+
+## A localhost link opens on nothing
+
+`http://localhost:5002` printed in a session is correct on the machine and meaningless on
+the phone reading it. Argus can serve it for you, but only with `--allow-proxy`. Without
+it, the link says so rather than opening a dead tab.
+
+## Ctrl+C does not copy
+
+In a terminal Ctrl+C is SIGINT and has to stay SIGINT. Use the **⧉** button: it takes the
+browser selection, or tmux's paste buffer when there is none.
+
+## Ctrl+B does nothing
+
+On a phone there is no Ctrl, and Firefox keeps Ctrl+B for its bookmarks sidebar. Use the
+**^B** key in the bar.
+
+## The terminal keeps resizing under me
+
+Two clients on one session cannot both choose the size. Press **🔒** on the one that is
+only watching, or **⤢** on the one you are working in. See
+[Sessions and the terminal](Sessions-and-the-terminal).
+
+## A folder does not show a file that is there
+
+A listing re-reads itself every few seconds and redraws when something changed. In tree
+view it does not — that would close every branch you opened — so use the ↻ button.
+
+## Everything is refused with "read-only"
+
+Start the server with `--allow-write`. Browsing works without it; nothing that changes a
+file does.
+
+## A PDF cannot be searched
+
+Searching needs `pdftotext` (poppler) on the machine. If the file itself is a scan there is
+no text in it to find, and Argus says which of the two it is.
