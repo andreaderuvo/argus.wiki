@@ -58,3 +58,9 @@ Save as `~/.config/systemd/user/argus.service`, then:
 systemctl --user enable --now argus
 sudo loginctl enable-linger $USER      # or it stops at your last logout
 ```
+
+## Finding your way back here
+
+The GitHub mark in the top bar opens this wiki, the repository and the landing page. The
+documentation is meant to be one tap from wherever you are, rather than something to go
+and look for.
