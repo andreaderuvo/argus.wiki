@@ -1,0 +1,34 @@
+# Argus
+
+**The cockpit for work you no longer type yourself.** Your agents run in tmux; Argus is
+where you watch them, answer them, and look at what they produced — from a desk or from a
+phone.
+
+- [Getting started](Getting-started) — install it, run it, configure it
+- [Reaching it from outside](Reaching-it-from-outside) — Tailscale, SSH tunnels, a reverse proxy
+- [Sessions and the terminal](Sessions-and-the-terminal) — attaching, typing, copying, sizing
+- [Files](Files) — browsing, editing, uploading, pasting screenshots
+- [Documents](Documents) — markdown, PDF, Word, logs
+- [Desks and windows](Desks-and-windows) — workspaces, layout, links
+- [The machine](The-machine) — health, disks, listening ports
+- [tmux configuration](tmux-configuration) — editing it from the app, safely
+- [Settings and languages](Settings-and-languages)
+- [Security](Security) — what protects it, and what does not
+- [Troubleshooting](Troubleshooting) — the things that surprise people
+
+## What it is
+
+A small web app served by the machine your work runs on. It attaches to the tmux sessions
+you already have, the way another terminal window would, and puts a filesystem, a document
+viewer and the machine's own health next to them.
+
+It is **not** a tmux replacement: kill Argus and every session carries on. It is **not**
+multi-user: one token, one machine, one person's work. And it **is** remote shell access,
+so read [Security](Security) before putting it anywhere but a trusted network.
+
+## What it is for
+
+An editor is built for the hours you spend writing code. More of that work is now done by
+an agent running for two hours in a session, and what is left for you is watching it,
+unblocking it when it asks, and judging what came out — a job an editor is not built for,
+and above all a job you often want to do from somewhere else.
