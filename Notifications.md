@@ -132,22 +132,71 @@ prompt.
 
 ## The browser's own notifications, without a certificate
 
-The `Notification` API is refused outside a secure context — that is the browser's rule
-and Argus cannot talk it round. But you can tell your own browser to trust the origin,
-which is what the flag is for:
+The `Notification` API is refused outside a secure context. That is the browser's rule
+and no server-side trick gets round it — but most browsers let *you* declare that you
+trust one origin, which is a setting on your own machine and applies to nothing else.
+
+### Chrome, Edge, Brave, Opera
 
 ```
 chrome://flags/#unsafely-treat-insecure-origin-as-secure
 ```
 
-Add your Argus address (`http://10.0.0.5:8090`, whatever yours is), set the flag to
-Enabled, and relaunch. That origin is then a secure context for that browser: real
-notifications, and the app becomes installable too. It is a setting on your machine, not
-on the server, and it applies to the origin you named and nothing else — which is the
-point of it, and also the reason not to list origins you do not control.
+(`edge://flags/…`, `brave://flags/…` — the same flag under each browser's own scheme.)
 
-The alternatives are a real certificate — `tailscale serve` gives you one for free, and
-`mkcert` gives you one with no internet involved — or a relay, below.
+Paste your Argus address exactly as it appears in the address bar, scheme and port
+included, and set the dropdown to **Enabled**, then relaunch:
+
+```
+http://10.0.0.5:8090
+```
+
+Several origins go in comma-separated. This is the best-behaved of the options: it takes
+a full origin, so the port is part of what you are trusting, and it changes nothing else
+about how the browser treats the rest of the web.
+
+### Firefox
+
+`about:config`, then:
+
+```
+dom.securecontext.allowlist       10.0.0.5
+```
+
+A comma-separated list of **hostnames** — no scheme, no port. Firefox has no way to
+narrow this to one port, so you are trusting everything served from that host.
+
+There is also a side effect worth knowing before you turn it on: Firefox then tries to
+upgrade the page's resource requests to HTTPS, which on a plain-http server means images
+and other assets simply fail. The workaround is the second preference:
+
+```
+security.mixed_content.upgrade_content    false
+```
+
+### Safari
+
+No equivalent, on macOS or iOS. Safari offers no way to declare an http origin
+trustworthy, and on iOS web notifications additionally require the app to be installed to
+the home screen. For Safari the answer is a real certificate, below.
+
+### A real certificate, which works everywhere
+
+Two ways, neither of which needs a public domain:
+
+- **`tailscale serve --bg 8090`** — a genuine certificate for a name inside your tailnet,
+  no configuration and nothing to install in any browser.
+- **[mkcert](https://github.com/FiloSottile/mkcert)** — makes a local certificate
+  authority, installs it in your own trust store, and issues a certificate for whatever
+  name or IP you use. Entirely offline.
+
+This is the only route that also covers phones, and the only one that turns Argus into an
+installable app on iOS.
+
+### Or skip the browser
+
+None of the above is needed for a relay: point the hook at ntfy or Gotify as well and the
+notification arrives in a native app, with no certificate on this side at all. See below.
 
 ## Notifications that arrive with the tab closed
 
