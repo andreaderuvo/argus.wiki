@@ -11,6 +11,16 @@ So Argus does not guess. It rings when something *tells* it to.
 
 ### 1. An agent hook — the exact signal
 
+**The short way: Settings → *Let your agents ring*.** That button does everything in this
+section for you — writes the script, adds the hooks to each agent's own configuration —
+and the same button undoes it. It is additive on purpose: an event you have already
+claimed is reported and left exactly as it was, and a copy of each file as it was before
+Argus first touched it is kept next to it as `.before-argus`. Agents read their
+configuration when they start, so it counts from the next one you open.
+
+The rest of this section is what the button does, for when you would rather do it
+yourself or the button found a hook of yours in the way.
+
 Both agents people run in here can call a program when a turn ends, and the hook knows
 which of the two cases it is. It posts to Argus:
 
