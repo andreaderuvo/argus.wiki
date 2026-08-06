@@ -10,6 +10,7 @@
 - [Documents](Documents)
 - [Desks and windows](Desks-and-windows)
 - [The machine](The-machine)
+- [Notifications](Notifications)
 
 **Setting it up**
 - [tmux configuration](tmux-configuration)

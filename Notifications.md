@@ -1,0 +1,99 @@
+# Notifications
+
+The question this answers is not "is the terminal quiet". It is **"has it finished, or is
+it waiting for me"** — and those two deserve different treatment, because one is news and
+the other is a stall. Anything that guesses from the output cannot tell them apart, which
+is why a notification that guesses becomes noise within a day.
+
+So Argus does not guess. It rings when something *tells* it to.
+
+## Three ways to ring it
+
+### 1. An agent hook — the exact signal
+
+Both agents people run in here can call a program when a turn ends, and the hook knows
+which of the two cases it is. It posts to Argus:
+
+```bash
+#!/bin/sh
+# ~/bin/argus-bell — why: done | asking | failed | note
+curl -s -X POST http://127.0.0.1:8090/api/bell \
+  -H "Authorization: Bearer $ARGUS_TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d "{\"session\":\"$(tmux display -p '#S' 2>/dev/null)\",\"why\":\"${1:-done}\",\"text\":\"${2:-}\"}"
+```
+
+**Claude Code** — in `~/.claude/settings.json`, `Stop` for a finished turn and
+`Notification` for one that wants you:
+
+```json
+{
+  "hooks": {
+    "Stop": [{ "hooks": [{ "type": "command", "command": "~/bin/argus-bell done" }] }],
+    "Notification": [{ "hooks": [{ "type": "command", "command": "~/bin/argus-bell asking" }] }]
+  }
+}
+```
+
+**Codex** — in `~/.codex/config.toml`, `notify` is called with a JSON argument whose type
+is `agent-turn-complete`:
+
+```toml
+notify = ["/home/you/bin/argus-bell", "done"]
+```
+
+Hook schemas move between versions; if a key here does not match yours, the shape of the
+idea is still right — run one command, pass `done` or `asking`.
+
+### 2. The escape sequence — for everything that is not an agent
+
+`OSC 9` is what a program prints to say "tell the user", and every modern terminal
+implements it. Argus is a terminal, so it does too, along with `OSC 777`. A build, a
+pipeline, a script: one `printf` and no configuration.
+
+**tmux swallows it.** Measured, not assumed: a plain `OSC 9` printed inside tmux never
+reaches the client, with or without `allow-passthrough`. It arrives only wrapped in
+tmux's passthrough, and only with the option on:
+
+```bash
+# in ~/.tmux.conf — the tmux configuration editor in Settings can apply this for you
+set -g allow-passthrough on
+```
+
+```sh
+# put this in your shell profile and use `bell 'the run is done'`
+bell() {
+  if [ -n "$TMUX" ]; then printf '\033Ptmux;\033\033]9;%s\007\033\\' "$*"
+  else printf '\033]9;%s\007' "$*"; fi
+}
+
+nextflow run main.nf; bell "the pipeline finished"
+```
+
+### 3. By hand
+
+`POST /api/bell` with `{"session": "...", "why": "done", "text": "..."}` from anything at
+all — a cron job, a Makefile, another machine that can reach Argus.
+
+## What happens when it rings
+
+- the window that rang is **outlined**, green for *finished* and amber for *waiting*
+- the tab of the desk holding it gets a **mark**, so it is visible from another desk
+- a **message** you can tap to jump straight to that session
+- **two short tones**, switchable off in Settings
+- a **notification from the browser**, if you have allowed it
+
+Looking at the window is what stops it: no dismissing, no clearing a list.
+
+## Notifications that arrive with the tab closed
+
+This is where the honest answer is a caveat. A real browser notification needs a **secure
+context**, so over plain `http://` the browser refuses outright — Settings says so rather
+than pretending. Over HTTPS (a certificate, or `tailscale serve`) it works, and on iOS
+only for an installed PWA.
+
+For a phone with everything shut, the thing that actually works is a relay: point the
+hook at **ntfy** (self-hosted or not), Gotify or Pushover *as well as* at Argus. One more
+line in the same script, a native app on the phone, and no certificate needed on this
+side. Argus deliberately does not do this itself: it would be a worse version of a tool
+that already exists.

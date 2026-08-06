@@ -10,6 +10,7 @@ phone.
 - [Files](Files) — browsing, editing, uploading, pasting screenshots
 - [Documents](Documents) — markdown, PDF, Word, logs
 - [Desks and windows](Desks-and-windows) — workspaces, layout, the link tray
+- [Notifications](Notifications) — being told when it has finished, or when it wants you
 - [The machine](The-machine) — health, disks, listening ports
 - [tmux configuration](tmux-configuration) — editing it from the app, safely
 - [Settings and languages](Settings-and-languages)
