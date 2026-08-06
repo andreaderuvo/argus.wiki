@@ -123,9 +123,13 @@ tab hidden.
 
 What a hidden tab can then do without any permission at all:
 
-- the **tab title** becomes `● session` (or `✓ session` when it merely finished), which
-  is what you see in the tab strip from wherever you are
+- the **tab title** becomes `● session` (or `✓ session` when it merely finished)
+- a **coloured dot is drawn onto the favicon** — amber for waiting, green for finished.
+  This is the one that matters in practice: with a dozen tabs open the strip shrinks each
+  one down to its icon and the title is never shown at all
 - the **sound** plays
+
+Both marks come off the moment you look at the tab.
 
 Both work on plain http. Neither needs a certificate, a service worker or a permission
 prompt.
