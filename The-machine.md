@@ -1,7 +1,5 @@
 # The machine
 
-![The machine at a glance](https://andreaderuvo.github.io/argus/img/system.png)
-
 One screen that answers "is anything about to go wrong":
 
 - **CPU** and load, against the number of cores.
