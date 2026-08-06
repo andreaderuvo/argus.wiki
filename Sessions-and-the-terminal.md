@@ -1,0 +1,64 @@
+# Sessions and the terminal
+
+Argus attaches to the tmux sessions that already exist — it does not wrap them, and it
+starts nothing you did not ask for. Closing the tab detaches; the session carries on. A
+dropped connection reattaches by itself, which is what a phone changing network does
+several times a day.
+
+Under it is a real pseudo-terminal (`pty.openpty` → `login_tty` → `tmux attach`), not a
+poll of `capture-pane`, so full-screen programs, colour and mouse mode all work.
+
+## The key bar
+
+A phone has no Ctrl, no Esc and no arrows. The bar under the terminal has them, plus:
+
+- **`^B`** — the tmux prefix as one key. Useful on a desktop too: Firefox keeps Ctrl+B for
+  its bookmarks, so the keystroke never reaches the page.
+- **`Ctrl`** — sticky: tap it, then the next character becomes a control code.
+- **⧉ copy**, **⤢ fit**, **🔒 hold**, **A− A+**, and a keyboard toggle.
+
+The bar scrolls sideways; the order is the priority order.
+
+## Two clients, one size
+
+tmux draws a window at one size and gives it to whichever client acted last. With a phone
+and a desk on the same session, someone always loses. So the size is *claimed*:
+
+- **⤢** takes the size for the screen you are looking at, now.
+- **🔒** says "I am only watching": this client stops resizing the session, and shrinks its
+  own type to fit the whole grid instead. Tap again to take the size back.
+
+Argus also claims the size when a tab comes back to the front, which is usually what you
+want and never what the other device wants — hence the lock.
+
+## Copying out
+
+A selection made with tmux's mouse mode lands in a *tmux* paste buffer on the server; the
+browser cannot see it, which is why Ctrl+C never worked. The **⧉** button takes whatever is
+selected in the browser, or the tmux buffer otherwise, and puts it on the clipboard of the
+device in your hand — including over plain HTTP, where the clipboard API does not exist.
+
+Setting `set -g set-clipboard on` in your tmux config makes tmux send the selection as an
+OSC 52 escape, which Argus also honours.
+
+## Paths and URLs are clickable
+
+Hovering a line asks the server which of its words are real files. Those get underlined;
+clicking one opens it in the viewer *and* points the file browser at it. Relative paths
+resolve against the pane's own working directory, so `src/main.rs` means what the person
+reading it meant. On a phone, a long press does the same.
+
+URLs are links too. A **loopback** URL — `http://localhost:5002`, which agents print
+constantly — is the interesting case: on the phone reading it, localhost is the phone.
+Argus is already on the right machine, so it opens that port and serves it through
+`/proxy/5002/` instead (needs `--allow-proxy`).
+
+## Getting back to the live end
+
+Scroll back and a round **↓** appears over the pane; it returns you to where the work is
+happening. It asks tmux to leave copy-mode, so it appears whenever tmux is holding the
+history — including when you entered it with `^B [` — and not when it cannot help.
+
+It cannot help when a program has taken the mouse: an agent's own transcript view scrolls
+itself, tmux never enters copy-mode, and only that program's own key brings you back. Use
+`^B [` to scroll tmux's history instead, and the button works again.
