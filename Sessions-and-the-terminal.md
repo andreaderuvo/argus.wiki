@@ -62,3 +62,20 @@ history — including when you entered it with `^B [` — and not when it cannot
 It cannot help when a program has taken the mouse: an agent's own transcript view scrolls
 itself, tmux never enters copy-mode, and only that program's own key brings you back. Use
 `^B [` to scroll tmux's history instead, and the button works again.
+
+## Typing into more than one session
+
+The chain button in a terminal's title bar puts that session into the desk's chain.
+Everything typed into any chained window reaches all the others: characters, Enter,
+Ctrl+C. There is no pairing and no direction — a window is in the chain or it is not,
+which keeps the answer to "who is hearing this" down to something you can see.
+
+tmux has `synchronize-panes`, but it spans only the panes of one window and it changes
+what every client attached to that session sees. This crosses sessions, and it belongs to
+your browser rather than to the server.
+
+Because this is the one control in Argus that can send a command line to three machines
+at once, it says so loudly: every chained window is outlined in amber, the button is lit,
+and the toolbar carries a count that unhooks all of them in one click. The chain is kept
+with the desk, so it survives a reload — which is the point when you are running the same
+thing on three machines, and the reason the outline is not subtle.
