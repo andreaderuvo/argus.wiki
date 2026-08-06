@@ -99,6 +99,44 @@ all — a cron job, a Makefile, another machine that can reach Argus.
 
 Looking at the window is what stops it: no dismissing, no clearing a list.
 
+## In another tab, without HTTPS
+
+This is the case that matters, and it works over plain `http://`.
+
+Bells arrive on an **open stream**, not by polling. A tab in the background has its
+timers throttled to roughly once a minute, so a poll would deliver the news long after it
+was any use; a message arriving on a connection that is already open is not throttled.
+Measured at about a second and a half from the hook firing to the tab reacting, with the
+tab hidden.
+
+What a hidden tab can then do without any permission at all:
+
+- the **tab title** becomes `● session` (or `✓ session` when it merely finished), which
+  is what you see in the tab strip from wherever you are
+- the **sound** plays
+
+Both work on plain http. Neither needs a certificate, a service worker or a permission
+prompt.
+
+## The browser's own notifications, without a certificate
+
+The `Notification` API is refused outside a secure context — that is the browser's rule
+and Argus cannot talk it round. But you can tell your own browser to trust the origin,
+which is what the flag is for:
+
+```
+chrome://flags/#unsafely-treat-insecure-origin-as-secure
+```
+
+Add your Argus address (`http://10.0.0.5:8090`, whatever yours is), set the flag to
+Enabled, and relaunch. That origin is then a secure context for that browser: real
+notifications, and the app becomes installable too. It is a setting on your machine, not
+on the server, and it applies to the origin you named and nothing else — which is the
+point of it, and also the reason not to list origins you do not control.
+
+The alternatives are a real certificate — `tailscale serve` gives you one for free, and
+`mkcert` gives you one with no internet involved — or a relay, below.
+
 ## Notifications that arrive with the tab closed
 
 This is where the honest answer is a caveat. A real browser notification needs a **secure
