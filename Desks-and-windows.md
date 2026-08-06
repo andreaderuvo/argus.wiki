@@ -66,3 +66,26 @@ browser, a URL in a tab — a loopback URL through the proxy, like anywhere else
 
 A full-screen program that paints over itself rather than scrolling is read as it stands
 on screen, so what it shows is caught too, without repeating.
+
+### Taking a line somewhere
+
+Opening it is only one of the two things you want. The other is to hand the path to
+something already open, and for that you **drag the line onto a window**:
+
+- **onto a terminal** it is typed into that session, quoted the way a shell wants it and
+  with a trailing space. No Enter: deciding what to do with it is the whole reason you
+  handed it over. This is the gesture for telling an agent which file to look at.
+- **onto a file browser** that folder is shown; a file shows the folder holding it, with
+  the file marked.
+
+While you drag, the window under the pointer lights up and the label says what dropping
+would do, so nothing happens by surprise. On a phone the drag begins by **holding** the
+line rather than by moving it, so the list still scrolls with a finger.
+
+Each line also has a **copy** button, for when the clipboard is where you wanted it.
+
+### What it cannot see
+
+Only what arrives while you are attached. The history from before lives in tmux's own
+scrollback, not in the browser's terminal, so a path printed yesterday is not there.
+Scrolling back through it in copy mode repaints the pane, and what is repainted is read.
