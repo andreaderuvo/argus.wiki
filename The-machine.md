@@ -53,6 +53,28 @@ Argus's own credentials stop at the proxy: neither the token in the query nor th
 `Authorization` header reaches the service behind it, so a callback URL in somebody's log
 does not carry your token with it.
 
+### Why VS Code can make `localhost` work and this cannot
+
+VS Code forwards a port so well that `localhost:1455` on your laptop simply works. It can
+do that because it has a piece running *on your laptop*: the client opens a listening
+socket on your own `127.0.0.1:1455` and tunnels it to the remote one. Something really is
+answering there.
+
+A web page cannot do this. A browser does not let a page listen on a TCP port of the
+machine showing it — nobody gets to, and rightly so. Standing in front of the port from
+the inside is the only move Argus has.
+
+If you want the literal `localhost` behaviour, the program VS Code uses under the hood is
+already on your machine:
+
+```
+ssh -L 1455:127.0.0.1:1455 you@server
+```
+
+While that session is open, the dead callback URL works verbatim, with nothing to rewrite.
+The proxy is the answer when you have only a browser — a phone, someone else's laptop —
+and the price is that the address changes.
+
 ### What this is not
 
 A general proxy. It forwards HTTP to `127.0.0.1:<port>` on the machine Argus runs on, one
