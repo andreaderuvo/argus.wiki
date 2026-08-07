@@ -79,3 +79,46 @@ at once, it says so loudly: every chained window is outlined in amber, the butto
 and the toolbar carries a count that unhooks all of them in one click. The chain is kept
 with the desk, so it survives a reload — which is the point when you are running the same
 thing on three machines, and the reason the outline is not subtle.
+
+## Two agents, one job
+
+Two agents running on the same machine do not need to talk to each other: they share a
+filesystem. So what travels between them is not the work — it is a **baton**: a short
+sentence and a pointer to where the work is. Passing prose from one to the other loses
+context and turns the first one's output into the second one's instructions, which is a
+bad shape for both reliability and safety.
+
+The button is in the title bar of every terminal, and it lights up when that session's
+bell says it has finished. It opens the sentence for you to read before it goes, and puts
+it into the other agent's prompt **without an Enter**.
+
+### The two patterns
+
+**Referee** — fixed roles. One makes, the other reviews without editing and ends on one
+line: `VERDICT: OK` or `VERDICT: REDO`. The asymmetry is the value: a reviewer who may
+rewrite is not reviewing. The return leg is different from the outward one — it carries
+the review back to the maker, and says plainly that a review is not an order.
+
+**Relay** — symmetric. Both improve the same work in turn, so the same sentence goes each
+way, and it asks for the one thing that ends the loop: *if you changed nothing worth
+changing, say so*.
+
+Argus remembers who made it, so after the first hand-over it knows which direction the
+baton is going and offers the right sentence. Both sentences are editable and remembered
+per desk — finding the wording that works is the exercise, and nobody gets it right first
+time.
+
+### What this deliberately is not
+
+A loop. Automating the round trip is easy and is the part that should come last: a wrong
+baton repeated six times is only a faster way to be wrong.
+
+Three things worth knowing before you use it in anger:
+
+- **The referee that matters is not the other model.** An LLM judging an LLM is a weak
+  judge. Ground the round in something that cannot be talked round — your test suite, the
+  type checker, a benchmark — and let that decide whether it goes another round.
+- **Use two different models.** Two instances of the same one share their blind spots and
+  tend to approve each other.
+- **Commit before each round.** Two agents in a loop with write access can undo an
+  afternoon quickly, and a checkpoint is what makes "undo" mean something.
