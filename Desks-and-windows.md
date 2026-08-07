@@ -40,7 +40,9 @@ and proxied web pages, side by side.
   the desk stays in: closing a window afterwards does not re-tile anything.
 - **List** shows every window in the desk, says which are hidden corner-to-corner behind
   another or have drifted off the edge, and brings the one you pick to the front. It
-  carries the count of them on the button.
+  carries the count of them on the button. For a terminal it also says **where that
+  session actually is** — its tmux working directory, which is written down nowhere else
+  and is what a hand-over sentence points at.
 
 The bottom navigation carries one too: how many tmux sessions exist, wherever you are in
 the app. It turns amber while one of them is waiting for you, which is the difference
