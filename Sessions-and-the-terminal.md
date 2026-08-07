@@ -131,6 +131,11 @@ Deleting one takes no confirmation: the row is replaced, where it stood, by a re
 with **Undo** in it, and after five seconds it is done. A dialog for something that small
 charges you a click every time to save you from a mistake you can already take back.
 
+**Hovering a prompt shows what it will actually say**, filled in, without sending
+anything — the placeholders resolved, the folder of the session it would come from, the
+names of both ends. A finger never opens it, since tapping sends the prompt; on a touch
+screen the ⋯ shows the same thing.
+
 The **⋯** on a row is for the times a word wants changing before it goes: it shows the
 text filled in, lets you edit it once and sends it. That edit is not kept — the library is
 edited where the library lives, which the pencil in the title bar goes to, and anything
@@ -205,7 +210,12 @@ what it is covering — *instead of BMC Genomics* — and what it is inheriting 
 underneath, one tap to give this set its own copy.
 
 **A desk picks a set.** From the desk's own ⋮ menu — that is a property of the desk, not
-of the library — and each set says which desks are using it. That is the point of naming them: one set serves
+of the library — and each set says which desks are using it.
+
+On the Prompts screen the previews fill from the set the desk you came from is on, and a
+**preview with** picker lets you read them through any other set without changing what
+the desk uses: reading is not choosing. When the two differ it says so, rather than
+leaving you to wonder why a value came out that way. That is the point of naming them: one set serves
 every desk about the same thing, instead of each desk keeping its own copy of your name.
 
 An empty row waits at the bottom of each: adding one is typing, not finding a button.
