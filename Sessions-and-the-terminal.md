@@ -107,21 +107,51 @@ Argus asks tmux for it when the sheet opens and shows you the answer, falling ba
 desk's folder if the session cannot say. Nothing here changes where an agent is running:
 that was decided when the session was made.
 
-### The two patterns
+### Templates
 
-**Referee** — fixed roles. One makes, the other reviews without editing and ends on one
-line: `VERDICT: OK` or `VERDICT: REDO`. The asymmetry is the value: a reviewer who may
-rewrite is not reviewing. The return leg is different from the outward one — it carries
-the review back to the maker, and says plainly that a review is not an order.
+The wording is a **template**, and templates are a library that follows you between
+desks. It comes with three:
 
-**Relay** — symmetric. Both improve the same work in turn, so the same sentence goes each
-way, and it asks for the one thing that ends the loop: *if you changed nothing worth
-changing, say so*.
+| | |
+|---|---|
+| **Referee** | review this, do not edit it, end on a verdict |
+| **Referee back** | here is the review — fix what it got right, and say what you disagree with |
+| **Relay** | improve what is weakest and pass it back; if nothing was worth changing, say so |
 
-Argus remembers who made it, so after the first hand-over it knows which direction the
-baton is going and offers the right sentence. Both sentences are editable and remembered
-per desk — finding the wording that works is the exercise, and nobody gets it right first
-time.
+Write your own wording, press **Save as…**, and it joins them. The ones it came with
+stay; yours have an × to forget them.
+
+Which one comes up when you open the sheet is **the one you last sent from that
+session**. That is how a referee's outward and return sentences sort themselves out
+without anybody declaring a direction, and it keeps working with three sessions and five
+templates.
+
+### Placeholders
+
+Three are always there and cannot be set:
+
+| | |
+|---|---|
+| `{folder}` | the **sending session's own working directory** — see above |
+| `{from}` | the session handing over |
+| `{to}` | the session receiving it |
+
+The rest belong to the desk, under **Placeholders for this desk**, one per line:
+
+```
+paper = main.tex
+journal = BMC Genomics
+issue = 42
+```
+
+That is what makes a template reusable: the thing that changes between desks is named
+once rather than typed into the sentence every time. One `Referee paper` wording then
+serves every manuscript you have.
+
+A placeholder with nothing to put in it is **not** quietly emptied — it is flagged under
+the box and goes across written as `{like_this}`, where you or the agent will notice it.
+
+And the sheet shows **what will actually be typed**, filled in, before anything is sent.
 
 ### What this deliberately is not
 
