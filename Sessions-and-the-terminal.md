@@ -146,11 +146,12 @@ taken from the *other* terminal in the desk — the one whose work is being hand
 
 ### Prompts
 
-The wording is a **prompt**, and templates are a library that follows you between
-desks. **Prompts**, in the bottom bar, is where they are written: rename,
-duplicate, delete, and each one shown filled in with this desk's values as you type. The
-hand-over sheet only picks one and sends it — a place you pass through in a hurry is the
-wrong place to keep a library.
+The wording is a **prompt**, and prompts are a library that follows you between
+desks. **Prompts**, in the bottom bar, is where they are written: rename, duplicate,
+delete — deleting takes no confirmation, the row becomes a red line with **Undo** in it
+for five seconds — and each one shown filled in as you type. The window on the desk only
+picks one and sends it: a place you pass through in a hurry is the wrong place to keep a
+library.
 
 It comes with three:
 
@@ -176,7 +177,7 @@ Each folder carries **Add here** (which asks for the name before the message exi
 rather than taking them along. The box under an open message says which folder it is in;
 type another name and it moves there.
 
-In the hand-over sheet the groups come first and only the messages inside the one you
+In the window on the desk the groups come first and only the prompts inside the one you
 picked are shown; with a single group there is nothing extra to look at.
 
 Which one comes up when you open the sheet is **the one you last sent from that
