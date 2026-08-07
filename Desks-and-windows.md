@@ -73,6 +73,10 @@ browser, a URL in a tab — a loopback URL through the proxy, like anywhere else
   named beside it when more than one is feeding the tray.
 - **Kept with the desk**, across reloads, up to 200 lines. Drop one with the ✕ on its
   row, or empty the whole tray from the button in the title bar.
+- **Or let it empty itself.** *Empties after* at the top of the tray takes 1, 3, 5, 10 or
+  30 minutes, or never. What it does is drop anything older than that span rather than
+  wiping the lot on a timer — the same tidiness, without a link you were reaching for
+  disappearing a second after it arrived. The choice belongs to the desk.
 
 A full-screen program that paints over itself rather than scrolling is read as it stands
 on screen, so what it shows is caught too, without repeating.
