@@ -142,24 +142,23 @@ Three are always there and cannot be set:
 | `{to}` | the session receiving it |
 
 The rest are yours, on that same screen, two boxes to a row — a name and what it stands
-for — and in **two layers**:
+for — kept in **named sets**.
 
-**Placeholders everywhere.** The ones that hold on every desk: your name, the journal you
-always submit to, the house style.
+**`Default` is the ground truth.** Everything you always want available:
 
 | | |
 |---|---|
-| `journal` | `BMC Genomics` |
 | `author` | `de Ruvo` |
+| `journal` | `BMC Genomics` |
 
-**Only in this desk.** What is different about it. A name repeated here wins over the one
-above, and the row says so underneath — *instead of BMC Genomics* — so an override is
-never something you discover later in an agent's prompt.
+**Any other set says only what it changes.** A set called `pluto` holding just
+`journal = Bioinformatics` still has your name in it, taken from `Default`. The row says
+what it is covering — *instead of BMC Genomics* — and what it is inheriting is listed
+underneath, one tap to give this set its own copy.
 
-| | |
-|---|---|
-| `journal` | `Nature Methods` |
-| `paper` | `main.tex` |
+**A desk picks a set.** From the desk's own ⋮ menu, or from the top of this screen, and
+the set says which desks are using it. That is the point of naming them: one set serves
+every desk about the same thing, instead of each desk keeping its own copy of your name.
 
 An empty row waits at the bottom of each: adding one is typing, not finding a button.
 
