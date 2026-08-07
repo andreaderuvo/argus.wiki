@@ -141,16 +141,27 @@ Three are always there and cannot be set:
 | `{from}` | the session handing over |
 | `{to}` | the session receiving it |
 
-The rest belong to the desk, set on that same screen, two boxes to a row — a name and
-what it stands for:
+The rest are yours, on that same screen, two boxes to a row — a name and what it stands
+for — and in **two layers**:
+
+**Placeholders everywhere.** The ones that hold on every desk: your name, the journal you
+always submit to, the house style.
 
 | | |
 |---|---|
-| `paper` | `main.tex` |
 | `journal` | `BMC Genomics` |
-| `issue` | `42` |
+| `author` | `de Ruvo` |
 
-An empty row waits at the bottom: adding one is typing, not finding a button.
+**Only in this desk.** What is different about it. A name repeated here wins over the one
+above, and the row says so underneath — *instead of BMC Genomics* — so an override is
+never something you discover later in an agent's prompt.
+
+| | |
+|---|---|
+| `journal` | `Nature Methods` |
+| `paper` | `main.tex` |
+
+An empty row waits at the bottom of each: adding one is typing, not finding a button.
 
 That is what makes a template reusable: the thing that changes between desks is named
 once rather than typed into the sentence every time. One `Referee paper` wording then
