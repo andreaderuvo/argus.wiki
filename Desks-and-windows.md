@@ -17,6 +17,11 @@ and proxied web pages, side by side.
   browser lands in that desk, and where a session started from it begins. Without one, the
   home directory.
 
+  It can be written with a **placeholder** — `{folder}`, `{paper}`, anything the desk's
+  set defines — and what is stored keeps the placeholder, so changing the set moves the
+  desk with it. The sheet shows what it resolves to while you type; if nothing fills it,
+  browsers go home rather than to a folder with a brace in its name.
+
   The sheet offers the roots and the folders this desk's browsers are already showing —
   and above them a field for the one nobody can guess, which is usually the real answer:
   a desk is about one project, several levels down. Type it and folder names complete as
