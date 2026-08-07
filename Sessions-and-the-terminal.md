@@ -115,9 +115,22 @@ dismiss thirty times is thirty times too many.
 
 So **Messages** is also a window on the desk, from the button in the desk's toolbar. It
 holds the folders and their messages, and you **drag one onto a terminal** — the same
-gesture as a path out of the link tray. Tapping one sends it as well, asking which session
-when the desk has more than one. The pencil in its title bar goes to where they are
-written, and anything you change there shows up in the window straight away.
+gesture as a path out of the link tray.
+
+Or just **tap** it. Along the top the window says where a tap goes:
+
+```
+TO  [ claude ]  chatgpt
+```
+
+and that follows the terminal you last touched — clicking into a session, or sending a
+message to one, aims it there. So the ordinary case is one tap and nothing to answer, and
+when you do want somewhere else you tap the name and it stays. Being asked "which
+session?" every single time is the click worth removing; guessing silently is worse than
+asking, which is why it is shown rather than assumed.
+
+The pencil in its title bar goes to where the messages are written, and anything you
+change there shows up in the window straight away.
 
 Dragged from the window there is no sender to speak of, so `{from}` and `{folder}` are
 taken from the *other* terminal in the desk — the one whose work is being handed over.
