@@ -110,7 +110,12 @@ that was decided when the session was made.
 ### Templates
 
 The wording is a **template**, and templates are a library that follows you between
-desks. It comes with three:
+desks. **Settings → Messages and placeholders** is where they are written: rename,
+duplicate, delete, and each one shown filled in with this desk's values as you type. The
+hand-over sheet only picks one and sends it — a place you pass through in a hurry is the
+wrong place to keep a library.
+
+It comes with three:
 
 | | |
 |---|---|
@@ -136,7 +141,7 @@ Three are always there and cannot be set:
 | `{from}` | the session handing over |
 | `{to}` | the session receiving it |
 
-The rest belong to the desk, under **Placeholders for this desk**, one per line:
+The rest belong to the desk, set on that same screen, one per line:
 
 ```
 paper = main.tex
