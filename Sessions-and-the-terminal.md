@@ -186,13 +186,19 @@ templates.
 
 ### Placeholders
 
-Three are always there and cannot be set:
+Three are filled in from the situation itself, so you never have to write them down:
 
 | | |
 |---|---|
 | `{folder}` | the **sending session's own working directory** — see above |
 | `{from}` | the session handing over |
 | `{to}` | the session receiving it |
+
+They are defaults, not reserved words: define `folder` in a set and yours wins. That is
+the right answer when every prompt in a project should point at one directory rather than
+wherever the agent happens to be sitting. The row says what it is covering — *instead of
+the folder of the session it comes from* — because `{folder}` quietly meaning something
+else would be a nasty surprise three prompts later.
 
 The rest are yours, on that same screen, two boxes to a row — a name and what it stands
 for — kept in **named sets**.
