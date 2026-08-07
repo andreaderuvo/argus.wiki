@@ -1,6 +1,8 @@
 # Keyboard shortcuts
 
-Press **`?`** for the list. Everything on it can be changed.
+Press **`?`** for the list, or the key icon in the top bar — which appears only on
+screens wide enough to have a keyboard attached, since it is no use on a phone. Settings
+has a way in too. Everything on the list can be changed.
 
 ## The rule that shapes all of them
 
