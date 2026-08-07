@@ -109,11 +109,9 @@ that was decided when the session was made.
 
 ### Keeping them open instead
 
-The sheet behind the ⇄ button is right when a turn has just ended and you are deciding
-what to say. It is wrong when you are doing this all afternoon: a modal you open, aim and
-dismiss thirty times is thirty times too many.
-
-So **Messages** is also a window on the desk, from the button in the desk's toolbar. It
+A modal you open, aim and dismiss thirty times in an afternoon is thirty times too many,
+so there is no button on the terminals: **Messages** is a window on the desk, from the
+button in the desk's toolbar. It
 holds the folders and their messages, and you **drag one onto a terminal** — the same
 gesture as a path out of the link tray.
 
@@ -129,8 +127,10 @@ when you do want somewhere else you tap the name and it stays. Being asked "whic
 session?" every single time is the click worth removing; guessing silently is worse than
 asking, which is why it is shown rather than assumed.
 
-The pencil in its title bar goes to where the messages are written, and anything you
-change there shows up in the window straight away.
+The **⋯** on a row is for the times a word wants changing before it goes: it shows the
+text filled in, lets you edit it once and sends it. That edit is not kept — the library is
+edited where the library lives, which the pencil in the title bar goes to, and anything
+changed there shows up in the window straight away.
 
 Dragged from the window there is no sender to speak of, so `{from}` and `{folder}` are
 taken from the *other* terminal in the desk — the one whose work is being handed over.
