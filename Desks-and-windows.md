@@ -39,7 +39,12 @@ and proxied web pages, side by side.
 - **Grid, Columns, Rows** arrange everything at once. They are things you *do*, not modes
   the desk stays in: closing a window afterwards does not re-tile anything.
 - **List** shows every window in the desk, says which are hidden corner-to-corner behind
-  another or have drifted off the edge, and brings the one you pick to the front.
+  another or have drifted off the edge, and brings the one you pick to the front. It
+  carries the count of them on the button.
+
+The bottom navigation carries one too: how many tmux sessions exist, wherever you are in
+the app. It turns amber while one of them is waiting for you, which is the difference
+between "there are five" and "one of them has stopped and wants something".
 
 ## The link tray
 
