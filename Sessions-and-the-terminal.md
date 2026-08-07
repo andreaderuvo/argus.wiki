@@ -92,6 +92,21 @@ The button is in the title bar of every terminal, and it lights up when that ses
 bell says it has finished. It opens the sentence for you to read before it goes, and puts
 it into the other agent's prompt **without an Enter**.
 
+### Which folder it points at
+
+`{folder}` in the sentence is **the sending session's own working directory**, the one
+tmux gave it — not the folder the desk was given. Those are different things and it is
+worth knowing which is which:
+
+| | what it decides |
+|---|---|
+| the desk's folder | where a file browser in that desk lands |
+| the session's directory | where the agent actually is, and what `{folder}` becomes |
+
+Argus asks tmux for it when the sheet opens and shows you the answer, falling back to the
+desk's folder if the session cannot say. Nothing here changes where an agent is running:
+that was decided when the session was made.
+
 ### The two patterns
 
 **Referee** — fixed roles. One makes, the other reviews without editing and ends on one
