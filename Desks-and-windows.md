@@ -49,7 +49,10 @@ scrolls away — by the time you have read the sentence it is four screens up, a
 it again means scrolling back through the reasoning to get at the one line that pointed
 somewhere.
 
-**Links** in the desk's toolbar opens the tray. Every absolute path and every URL that
+**Links** in the desk's toolbar opens the tray, and carries a count of what is waiting in
+it. The count moves as things are printed whether or not the tray window is open, which
+is the point of having it on the button — and it belongs to the desk you are on, so
+switching tabs shows that desk's own number rather than the last one's. Every absolute path and every URL that
 goes past in that desk's terminals lands in it, newest first, and clicking a line opens
 it the same way clicking it in the terminal would: a file in the viewer, a folder in a
 browser, a URL in a tab — a loopback URL through the proxy, like anywhere else.
