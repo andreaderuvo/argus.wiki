@@ -107,6 +107,21 @@ Argus asks tmux for it when the sheet opens and shows you the answer, falling ba
 desk's folder if the session cannot say. Nothing here changes where an agent is running:
 that was decided when the session was made.
 
+### Keeping them open instead
+
+The sheet behind the ⇄ button is right when a turn has just ended and you are deciding
+what to say. It is wrong when you are doing this all afternoon: a modal you open, aim and
+dismiss thirty times is thirty times too many.
+
+So **Messages** is also a window on the desk, from the button in the desk's toolbar. It
+holds the folders and their messages, and you **drag one onto a terminal** — the same
+gesture as a path out of the link tray. Tapping one sends it as well, asking which session
+when the desk has more than one. The pencil in its title bar goes to where they are
+written, and anything you change there shows up in the window straight away.
+
+Dragged from the window there is no sender to speak of, so `{from}` and `{folder}` are
+taken from the *other* terminal in the desk — the one whose work is being handed over.
+
 ### Templates
 
 The wording is a **template**, and templates are a library that follows you between
