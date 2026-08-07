@@ -129,11 +129,15 @@ stay; yours have an × to forget them.
 **They live in groups you name** — *Paper review*, *Web development*, *Migration* —
 because a flat list of fifteen sentences is a list nobody reads.
 
-A group is a thing in its own right, so **New group** makes an empty one and it stays
-empty until you fill it. Each is a heading with **Add here** (which asks for the name
-before the message exists), **Rename**, and **Delete** — deleting a group with messages in
-it moves them to *General* rather than taking them with it. The box under a message says
-which group it is in; type another name and it moves there.
+The screen has two sections — **Messages** and **Placeholders** — one at a time, and every
+message is shut until you open it: a line with its name and its opening words, which is
+enough to find the one you meant.
+
+A group is a thing in its own right, so **New group** makes an empty folder and it stays.
+Each folder carries **Add here** (which asks for the name before the message exists),
+**Rename** and **Delete** — deleting a folder with messages in it moves them to *General*
+rather than taking them along. The box under an open message says which folder it is in;
+type another name and it moves there.
 
 In the hand-over sheet the groups come first and only the messages inside the one you
 picked are shown; with a single group there is nothing extra to look at.
