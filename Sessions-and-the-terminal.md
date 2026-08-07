@@ -110,7 +110,7 @@ that was decided when the session was made.
 ### Keeping them open instead
 
 A modal you open, aim and dismiss thirty times in an afternoon is thirty times too many,
-so there is no button on the terminals: **Messages** is a window on the desk, from the
+so there is no button on the terminals: **Prompts** is a window on the desk, from the
 button in the desk's toolbar. It
 holds the folders and their messages, and you **drag one onto a terminal** — the same
 gesture as a path out of the link tray.
@@ -127,6 +127,10 @@ when you do want somewhere else you tap the name and it stays. Being asked "whic
 session?" every single time is the click worth removing; guessing silently is worse than
 asking, which is why it is shown rather than assumed.
 
+Deleting one takes no confirmation: the row is replaced, where it stood, by a red line
+with **Undo** in it, and after five seconds it is done. A dialog for something that small
+charges you a click every time to save you from a mistake you can already take back.
+
 The **⋯** on a row is for the times a word wants changing before it goes: it shows the
 text filled in, lets you edit it once and sends it. That edit is not kept — the library is
 edited where the library lives, which the pencil in the title bar goes to, and anything
@@ -135,10 +139,10 @@ changed there shows up in the window straight away.
 Dragged from the window there is no sender to speak of, so `{from}` and `{folder}` are
 taken from the *other* terminal in the desk — the one whose work is being handed over.
 
-### Templates
+### Prompts
 
-The wording is a **template**, and templates are a library that follows you between
-desks. **Messages**, in the bottom bar, is where they are written: rename,
+The wording is a **prompt**, and templates are a library that follows you between
+desks. **Prompts**, in the bottom bar, is where they are written: rename,
 duplicate, delete, and each one shown filled in with this desk's values as you type. The
 hand-over sheet only picks one and sends it — a place you pass through in a hurry is the
 wrong place to keep a library.
