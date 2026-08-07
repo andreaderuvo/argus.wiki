@@ -127,11 +127,16 @@ Write your own wording, press **Save as…**, and it joins them. The ones it cam
 stay; yours have an × to forget them.
 
 **They live in groups you name** — *Paper review*, *Web development*, *Migration* —
-because a flat list of fifteen sentences is a list nobody reads. On the Messages screen
-each group is a heading with its own *Add here*; the box under a message says which group
-it is in, and typing another name moves it there. In the hand-over sheet the groups come
-first and only the messages inside the one you picked are shown; with a single group
-there is nothing extra to look at.
+because a flat list of fifteen sentences is a list nobody reads.
+
+A group is a thing in its own right, so **New group** makes an empty one and it stays
+empty until you fill it. Each is a heading with **Add here** (which asks for the name
+before the message exists), **Rename**, and **Delete** — deleting a group with messages in
+it moves them to *General* rather than taking them with it. The box under a message says
+which group it is in; type another name and it moves there.
+
+In the hand-over sheet the groups come first and only the messages inside the one you
+picked are shown; with a single group there is nothing extra to look at.
 
 Which one comes up when you open the sheet is **the one you last sent from that
 session**. That is how a referee's outward and return sentences sort themselves out
@@ -163,8 +168,8 @@ for — kept in **named sets**.
 what it is covering — *instead of BMC Genomics* — and what it is inheriting is listed
 underneath, one tap to give this set its own copy.
 
-**A desk picks a set.** From the desk's own ⋮ menu, or from the top of this screen, and
-the set says which desks are using it. That is the point of naming them: one set serves
+**A desk picks a set.** From the desk's own ⋮ menu — that is a property of the desk, not
+of the library — and each set says which desks are using it. That is the point of naming them: one set serves
 every desk about the same thing, instead of each desk keeping its own copy of your name.
 
 An empty row waits at the bottom of each: adding one is typing, not finding a button.
