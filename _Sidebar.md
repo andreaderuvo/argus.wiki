@@ -11,6 +11,7 @@
 - [Desks and windows](Desks-and-windows)
 - [The machine](The-machine)
 - [Notifications](Notifications)
+- [Keyboard shortcuts](Keyboard)
 
 **Setting it up**
 - [tmux configuration](tmux-configuration)
