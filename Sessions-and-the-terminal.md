@@ -126,6 +126,13 @@ It comes with three:
 Write your own wording, press **Save as…**, and it joins them. The ones it came with
 stay; yours have an × to forget them.
 
+**They live in groups you name** — *Paper review*, *Web development*, *Migration* —
+because a flat list of fifteen sentences is a list nobody reads. On the Messages screen
+each group is a heading with its own *Add here*; the box under a message says which group
+it is in, and typing another name moves it there. In the hand-over sheet the groups come
+first and only the messages inside the one you picked are shown; with a single group
+there is nothing extra to look at.
+
 Which one comes up when you open the sheet is **the one you last sent from that
 session**. That is how a referee's outward and return sentences sort themselves out
 without anybody declaring a direction, and it keeps working with three sessions and five
