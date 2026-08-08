@@ -7,6 +7,12 @@ and proxied web pages, side by side.
 
 ## Desks
 
+Making one opens the list of tmux sessions straight away and takes **as many as you
+tick** — a desk is usually two or three sessions, and closing the sheet after each one
+meant opening it three times. The same sheet, from **Session** in the toolbar, adds more
+to a desk you already have.
+
+
 - **Rename, colour, reorder** by dragging the tab; **pin** the ones that stay, and they are
   held at the front however a drag ends.
 - **Its own link**: `#/wall?ws=3`, copied from the tab menu. Opening it lands on that desk
