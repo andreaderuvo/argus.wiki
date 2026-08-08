@@ -43,6 +43,10 @@ and proxied web pages, side by side.
   before — remembered across reloads, not just for the session.
 - **Grid, Columns, Rows** arrange everything at once. They are things you *do*, not modes
   the desk stays in: closing a window afterwards does not re-tile anything.
+- **A narrow window folds its title bar.** Below about 340px wide, the buttons move into
+  a **⋯** and only the name, that and Close are left — which is what a phone always needs
+  and what a small window on a big screen needs just as much. The menu is read off the bar
+  itself, so a window carrying buttons of its own needs no special case.
 - **List** shows every window in the desk, says which are hidden corner-to-corner behind
   another or have drifted off the edge, and brings the one you pick to the front. It
   carries the count of them on the button. For a terminal it also says **where that
