@@ -88,6 +88,9 @@ browser, a URL in a tab — a loopback URL through the proxy, like anywhere else
   named beside it when more than one is feeding the tray.
 - **Kept with the desk**, across reloads, up to 200 lines. Drop one with the ✕ on its
   row, or empty the whole tray from the button in the title bar.
+- **A filter at the top**, because a tray with thirty things in it is a list you read
+  rather than a thing you click. It says *3 of 5* while it is narrowing, and clearing the
+  box brings everything back.
 - **Or let it empty itself.** *Empties after* at the top of the tray takes 1, 3, 5, 10 or
   30 minutes, or never. What it does is drop anything older than that span rather than
   wiping the lot on a timer — the same tidiness, without a link you were reaching for
