@@ -21,3 +21,29 @@ Two details worth knowing if you script this yourself: starting the test server 
 `-f <path>` does *not* work as a check, because tmux shows those errors in the client's
 window rather than reporting them; and tmux prints `file:12: unknown command` on **stdout**,
 not stderr.
+
+## Ready-made looks
+
+Above the file there is a row of them: **Argus**, **Paper**, **Amber**, **Slate**, and
+**Plain**, which puts tmux back the way it came.
+
+Picking one writes a single marked block into the file:
+
+```
+# --- argus theme: do not edit between these two lines ---
+set -g status-style "bg=#1a1206 fg=#f5a623"
+...
+# --- end argus theme ---
+```
+
+Picking another replaces that block rather than adding a second, and everything you wrote
+yourself is left exactly where it was. Nothing is applied until you save and press *Apply
+to every session*, which is the usual path — including the check on a throwaway tmux
+server first, so a look cannot take a session down with it.
+
+They set **colours only**: the status line, the pane borders, messages and copy mode.
+No keys, no options that change how tmux behaves, nothing a running program can notice.
+
+The font is not tmux's to set — it belongs to the terminal, which here is Argus — so a
+look also dresses the terminal in the browser to match, and the font size stays wherever
+you put it in Settings.
