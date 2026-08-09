@@ -63,6 +63,26 @@ It cannot help when a program has taken the mouse: an agent's own transcript vie
 itself, tmux never enters copy-mode, and only that program's own key brings you back. Use
 `^B [` to scroll tmux's history instead, and the button works again.
 
+## Placeholders you type yourself
+
+The same names work at a shell prompt, not only in a saved prompt. Type
+
+```
+echo {genpat_paper.paper_tex}
+```
+
+and as the closing brace lands it becomes the path. What you typed has already gone to
+tmux by then, so the expansion is done the way a person would: backspaces to erase it,
+then the value.
+
+It stays out of the way while a **full-screen program** has the pane — vim, less, an
+agent's own interface — where a brace is not a placeholder and backspaces are not
+corrections. That is asked of tmux rather than of the terminal, because the terminal
+cannot tell: tmux itself lives in the alternate screen, so xterm reports "full screen" for
+every attached session.
+
+Settings has a switch, *Placeholders as you type*, on by default.
+
 ## Scrolling with a finger
 
 A phone has no wheel and tmux with `mouse on` scrolls only when it gets one, so a drag is
