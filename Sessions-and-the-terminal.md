@@ -65,19 +65,25 @@ itself, tmux never enters copy-mode, and only that program's own key brings you 
 
 ## Placeholders you type yourself
 
-The same names work at a shell prompt, not only in a saved prompt. Type
+The same names work at a shell prompt, and in an agent's own input box. Type
 
 ```
-echo {genpat_paper.paper_tex}
+echo {{genpat_paper.paper_tex}}
 ```
 
-and as the closing brace lands it becomes the path. What you typed has already gone to
+and as the closing braces land it becomes the path. What you typed has already gone to
 tmux by then, so the expansion is done the way a person would: backspaces to erase it,
 then the value.
 
-**Pasting works too**, and more simply: nothing has been sent yet, so the text is filled
-in on its way through. Only names that resolve are touched — `{"a": 1}` and
-`mv x{,.bak}` arrive exactly as they left.
+**Two braces, not one.** In a saved prompt the whole text is a template, so `{paper}` is
+unambiguous; in a terminal it is not — `{...}` already belongs to the shell, to JSON, and
+to most languages. The doubled form cannot collide with any of them, so `{"a": 1}` and
+`mv x{,.bak}` are never touched. Settings offers `{{ }}`, `{ }` and `@{ }`; the first is
+the default and a saved prompt accepts all three.
+
+**Typed, pasted, or half of each.** One buffer holds what has gone to the session, so you
+can paste `{{pap`, type `er}}`, and it is still a placeholder — including through the
+bracketed-paste markers a terminal wraps a paste in.
 
 It works **inside a full-screen program as well** — an agent's own input box is one, and
 is the whole reason for having this. All it relies on is that a backspace is a correction,
