@@ -75,11 +75,14 @@ and as the closing brace lands it becomes the path. What you typed has already g
 tmux by then, so the expansion is done the way a person would: backspaces to erase it,
 then the value.
 
-It stays out of the way while a **full-screen program** has the pane — vim, less, an
-agent's own interface — where a brace is not a placeholder and backspaces are not
-corrections. That is asked of tmux rather than of the terminal, because the terminal
-cannot tell: tmux itself lives in the alternate screen, so xterm reports "full screen" for
-every attached session.
+It works **inside a full-screen program as well** — an agent's own input box is one, and
+is the whole reason for having this. All it relies on is that a backspace is a correction,
+which is true of any text field. Verified by typing a placeholder into vim in insert mode
+and reading back what the saved file contained.
+
+The one place it could surprise is a program where `{` is a command rather than a
+character — vim's normal mode, say — and there you would not be typing `{name}` in the
+first place.
 
 Settings has a switch, *Placeholders as you type*, on by default.
 
