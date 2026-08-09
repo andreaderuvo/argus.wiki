@@ -96,6 +96,28 @@ first place.
 
 Settings has a switch, *Placeholders as you type*, on by default.
 
+## When a phone keyboard duplicates words
+
+Typing into a terminal on Chrome for Android can make a word arrive twice. It is not
+something Argus is doing: a terminal takes input through a hidden textarea, and Chrome —
+with GBoard especially — wraps Enter and Backspace in composition events of its own, which
+when interrupted deliver the word again. It is
+[xterm.js #3600](https://github.com/xtermjs/xterm.js/issues/3600), open since 2022.
+
+Argus drops the clean cases: a word repeated within a moment of the keyboard committing
+it, and a whole word repeated within 120ms of itself. Single characters are never dropped
+— two of the same letter are two keystrokes, and losing one would be worse than the bug.
+
+For the rest there is **a box to write in**, from the pencil in the key bar. It is an
+ordinary text field, so predictive typing behaves the way it does everywhere else on the
+phone, and the finished line is handed to the session in one go — the bug is in the path
+between the keyboard and the terminal, and this does not take that path. Enter sends,
+Shift+Enter starts a new line, ↵ puts the text in without running it, and placeholders are
+filled in on the way.
+
+It is also simply better for writing a paragraph to an agent, which is most of what a
+phone gets used for here.
+
 ## Scrolling with a finger
 
 A phone has no wheel and tmux with `mouse on` scrolls only when it gets one, so a drag is
