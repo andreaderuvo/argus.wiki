@@ -24,7 +24,13 @@ not stderr.
 
 ## Ready-made looks
 
-Above the file there is a row of them: **Argus**, **Paper**, **Amber**, **Slate**, and
+The quickest way in is the **palette on a terminal's title bar**, which offers them where
+you can see what they do — and lets you dress **only that session**. Style options are
+session options, so tmux can repaint one and leave every other alone; nothing is written
+to disk, and it lasts until the tmux server restarts. The same sheet offers *dress every
+session instead*, which is the config-file route below.
+
+Above the file itself there is the same row: **Argus**, **Paper**, **Amber**, **Slate**, and
 **Plain**, which puts tmux back the way it came.
 
 Picking one writes a single marked block into the file:
