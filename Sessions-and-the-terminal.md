@@ -75,6 +75,10 @@ and as the closing brace lands it becomes the path. What you typed has already g
 tmux by then, so the expansion is done the way a person would: backspaces to erase it,
 then the value.
 
+**Pasting works too**, and more simply: nothing has been sent yet, so the text is filled
+in on its way through. Only names that resolve are touched — `{"a": 1}` and
+`mv x{,.bak}` arrive exactly as they left.
+
 It works **inside a full-screen program as well** — an agent's own input box is one, and
 is the whole reason for having this. All it relies on is that a backspace is a correction,
 which is true of any text field. Verified by typing a placeholder into vim in insert mode
