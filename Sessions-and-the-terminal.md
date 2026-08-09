@@ -96,6 +96,12 @@ first place.
 
 Settings has a switch, *Placeholders as you type*, on by default.
 
+## Clearing the line without interrupting
+
+`Ctrl+C` in an agent's input box interrupts the work, which is not what you want when you
+only meant to throw away what you had half-typed. **`Ctrl+U`** empties the line and leaves
+the job alone — it is on the key bar as `^U`, since a phone has no Ctrl to reach it with.
+
 ## When a phone keyboard duplicates words
 
 Typing into a terminal on Chrome for Android can make a word arrive twice. It is not
