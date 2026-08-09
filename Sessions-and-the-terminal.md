@@ -213,6 +213,12 @@ anything — the placeholders resolved, the folder of the session it would come 
 names of both ends. A finger never opens it, since tapping sends the prompt; on a touch
 screen the ⋯ shows the same thing.
 
+**Each prompt says whether it runs.** Open it and the switch is beside its folder:
+*waits for Enter* or *sends it*. Some prompts are errands — run the tests, make the plan —
+and want to go; others hand over something to look at, and pressing Enter for you would be
+presumptuous. It is off by default, and a prompt that will run carries a **↵** in the list,
+so you know before you tap rather than after.
+
 The **⋯** on a row is for the times a word wants changing before it goes: it shows the
 text filled in, lets you edit it once and sends it. That edit is not kept — the library is
 edited where the library lives, which the pencil in the title bar goes to, and anything
