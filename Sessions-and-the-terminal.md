@@ -63,6 +63,22 @@ It cannot help when a program has taken the mouse: an agent's own transcript vie
 itself, tmux never enters copy-mode, and only that program's own key brings you back. Use
 `^B [` to scroll tmux's history instead, and the button works again.
 
+## Scrolling with a finger
+
+A phone has no wheel and tmux with `mouse on` scrolls only when it gets one, so a drag is
+turned into wheel turns. Two things make it follow the thumb rather than lurch:
+
+- the drag is converted to **whole lines with the remainder carried over**, instead of
+  raw pixels whose fractions were thrown away
+- **how far tmux moves per wheel turn is measured**, not assumed. It is not one line —
+  here it was five, so a finger that had travelled ten lines sent the history forty-five
+  lines away. The first drag that starts inside the history measures it; after that a
+  drag of ten lines moves ten lines.
+
+It will never feel like scrolling a page: every turn is a round trip to tmux, which
+repaints the pane. What it can do is move with your finger and ask for as few turns as
+possible, and it now does both.
+
 ## Typing into more than one session
 
 The chain button in a terminal's title bar puts that session into the desk's chain.
