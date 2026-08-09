@@ -232,6 +232,14 @@ for — kept in **named sets**.
 what it is covering — *instead of BMC Genomics* — and what it is inheriting is listed
 underneath, one tap to give this set its own copy.
 
+**Or name the set in the prompt.** `{genpat_paper.paper_text}` takes `paper_text` from
+the set called `genpat_paper`, whatever set the desk happens to be on — for the prompt
+that is always about one project while the desk is doing something else. The named set
+still falls back to `Default` for what it does not define, exactly as it would if the
+desk were using it. It is on by default, and there is a switch in Settings
+(*Placeholders from another set*) for anyone who would rather a prompt only ever read its
+own desk.
+
 **A desk picks a set.** From the desk's own ⋮ menu — that is a property of the desk, not
 of the library — and each set says which desks are using it.
 
