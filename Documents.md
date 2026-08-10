@@ -22,3 +22,25 @@ before rendering and `javascript:` links are stripped.
 Saving from the viewer keeps the real name. Files served to be *read* rather than saved
 carry `Content-Disposition: inline` with their filename, or the browser's own save button
 names every download after the URL — which is how everything used to arrive as `file.pdf`.
+
+## PDFs, and keeping your place
+
+A PDF opens **fitted to the whole page**, rather than at whatever zoom the browser used
+last — which on a phone means the first thing you do is pinch. Settings offers page width
+and as-it-comes instead.
+
+When the file is rebuilt while you are reading it — latexmk, a report an agent
+regenerates — the viewer does **not** reload under you. It offers:
+
+```
+This file has changed.   [ Reload ]   ✕
+```
+
+That is the honest answer to "start again where I was", and the reason is worth stating:
+the browser's own PDF viewer does not tell the page around it which page you are on.
+Measured — the address inside the frame stays exactly as it was set, however far you
+scroll. So a reload cannot put you back, and the next best thing is not to throw you away
+in the first place.
+
+Argus does remember the page when **it** was the one that moved you there: a hit from the
+search box. Reopening that document, or reloading it, returns to that page.
