@@ -44,3 +44,13 @@ in the first place.
 
 Argus does remember the page when **it** was the one that moved you there: a hit from the
 search box. Reopening that document, or reloading it, returns to that page.
+
+Reload always gets the document that is on disk now. Its address carries the version it
+was written at, so a rebuilt paper can never be answered out of the browser's cache with
+the one you were already reading, and it arrives as a new document — opening the way a
+new document opens rather than inheriting the zoom of the old one.
+
+If a reloaded PDF still comes back at the zoom you had rather than fitted, the viewer is
+overriding what Argus asked for. How a PDF opens is a request, not a command: Chrome's
+viewer honours it — measured, on open and after a reload alike — but a viewer that keeps
+its own zoom per document will prefer that. Reopening the window is the way back.
