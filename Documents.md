@@ -9,6 +9,18 @@ Everything opens where it is, rather than being downloaded first.
   Inside an iframe the browser's Ctrl+F searches the page around the document, and a phone
   has no Ctrl+F at all, so Argus extracts the text itself (`pdftotext`), lists every hit
   with its page and context, and jumps the viewer to the page you pick.
+- **Video and audio**, played in the window rather than downloaded. The server streams the
+  file and answers a range request, so the scrubber works from the first second instead of
+  the recording having to arrive whole before anything can be seen, and the preview cap
+  does not apply — a recording is bigger than any cap worth having.
+
+  It **keeps your place**: where you had got to is remembered per file and survives a
+  reload, which is the moment it is wanted, since a window watching a recording that is
+  still being written reloads on its own. The last forty files, oldest dropped.
+
+  What plays is what the browser can decode: mp4 and webm everywhere, mkv and mov usually
+  not. A container it cannot decode says so and offers the download, rather than showing a
+  black rectangle and leaving you to guess.
 - **Word, ODT, RTF** through pandoc when the machine has it — headings, lists, tables,
   links, and figures inlined — with the plain-text extraction as the fallback when it does
   not.
