@@ -59,6 +59,8 @@ So, now:
   rewrite itself under your fingers while you are typing in it.
 - **− and +** for a zoom of your own, which then stays yours: resizing the window re-fits
   only while a *fit* is what you asked for.
+- **Out to a browser tab**, for the things the browser does and this does not: printing,
+  its own find, handing the file to something else. The fit you are on goes with it.
 - **The text is selectable**, laid invisibly over the drawing, so a citation can be copied
   out of a paper.
 - **Only what is on screen is drawn**, a few pages either side. A 53-page paper at page
