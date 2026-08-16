@@ -54,6 +54,9 @@ So, now:
 - **Page width means page width**, because Argus computes it rather than asking for it.
   Whole page and as-it-comes are the other two; the button in the bar cycles them, and
   Settings says which a document you have never opened starts at.
+- **The page number is a box you type in**, with a step either side of it: put 31 in, press
+  Enter, and you are on page 31. The steps grey out at the ends, and the box does not
+  rewrite itself under your fingers while you are typing in it.
 - **− and +** for a zoom of your own, which then stays yours: resizing the window re-fits
   only while a *fit* is what you asked for.
 - **The text is selectable**, laid invisibly over the drawing, so a citation can be copied
@@ -61,9 +64,13 @@ So, now:
 - **Only what is on screen is drawn**, a few pages either side. A 53-page paper at page
   width would be some 200 MB of canvas if every page were kept, which a phone has not got.
 
-The finder is unchanged: Argus extracts the text on the server (`pdftotext`), lists every
-hit with its page and context, and now *scrolls* to the page you pick rather than reloading
-the document to get there.
+The finder sits in the bar, and its panel hangs under it: Argus extracts the text on the
+server (`pdftotext`), lists every hit with its page and context, and *scrolls* to the page
+you pick rather than reloading the document to get there.
+
+Leaving the desk and coming back keeps your place too. A desk that is not on screen is
+`display: none`, so everything inside it measures zero — which is how the reader used to
+be thrown to the end of the document every single time you looked at something else.
 
 When the file is rebuilt while you are reading it — latexmk, a report an agent regenerates
 — the viewer still does **not** reload under you. It offers:
