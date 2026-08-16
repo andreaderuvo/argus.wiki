@@ -46,7 +46,7 @@ to a desk you already have.
 ### The toolbar
 
 It answers two questions, and it is ruled into two to say so. On the left, flat, what is
-**on the desk**: Session, List, Links, Prompts, Browser — the ones that open a window or
+**on the desk**: Session, Windows, Links, Prompts, Browser — the ones that open a window or
 count what is already there. Then a divider, and on the right the ones that say **how it is
 arranged**, gathered into controls rather than left loose: `Grid │ Columns │ Rows` and
 `Keep │ Mine`.
@@ -96,7 +96,7 @@ toolbar on a 390px phone against 802px before any of it.
   a **⋯** and only the name, that and Close are left — which is what a phone always needs
   and what a small window on a big screen needs just as much. The menu is read off the bar
   itself, so a window carrying buttons of its own needs no special case.
-- **List** shows every window in the desk, says which are hidden corner-to-corner behind
+- **Windows** lists every window in the desk, says which are hidden corner-to-corner behind
   another or have drifted off the edge, and brings the one you pick to the front. It
   carries the count of them on the button. For a terminal it also says **where that
   session actually is** — its tmux working directory, which is written down nowhere else
