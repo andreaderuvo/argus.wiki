@@ -49,6 +49,20 @@ to a desk you already have.
   before — remembered across reloads, not just for the session.
 - **Grid, Columns, Rows** arrange everything at once. They are things you *do*, not modes
   the desk stays in: closing a window afterwards does not re-tile anything.
+- **Keep / Mine** is the fourth arrangement, and the only one that is yours. Press **Keep**
+  and the desk remembers how it looks right now; from then on the button reads **Mine**,
+  and pressing it puts everything back — the same windows, the same sizes and places, the
+  same one in front.
+
+  It restores *the desk*, not only the geometry: a window you closed since comes back, and
+  a window you opened since goes away, because "where I had them" means little if half of
+  them are missing and three others have appeared. Nothing is lost — closing a window
+  never touches the tmux session behind it — and the message that follows offers **Undo**
+  for six seconds.
+
+  To save over it, or to forget it, use the desk's own **⋮** menu. The toolbar button only
+  ever restores: one press that sometimes overwrites what you saved and sometimes goes back
+  to it would be a press nobody dares make.
 - **A narrow window folds its title bar.** Below about 340px wide, the buttons move into
   a **⋯** and only the name, that and Close are left — which is what a phone always needs
   and what a small window on a big screen needs just as much. The menu is read off the bar
