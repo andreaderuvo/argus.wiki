@@ -5,10 +5,9 @@ Everything opens where it is, rather than being downloaded first.
 - **Markdown** rendered, with a toggle to see the source — and **the figures next to it on
   disk are shown**: `![](results/plot.png)` resolves against the document's own folder and
   is fetched like any other file, so the jail still decides what can be read.
-- **PDF** in the browser's own viewer, with a finder folded into a button over the page.
-  Inside an iframe the browser's Ctrl+F searches the page around the document, and a phone
-  has no Ctrl+F at all, so Argus extracts the text itself (`pdftotext`), lists every hit
-  with its page and context, and jumps the viewer to the page you pick.
+- **PDF** drawn by Argus itself, so it opens where you left it and page width means page
+  width — see below. A finder folds into a button over the page: the browser's Ctrl+F
+  searches the page *around* a document, and a phone has no Ctrl+F at all.
 - **Video and audio**, played in the window rather than downloaded. The server streams the
   file and answers a range request, so the scrubber works from the first second instead of
   the recording having to arrive whole before anything can be seen, and the preview cap
@@ -37,38 +36,44 @@ names every download after the URL — which is how everything used to arrive as
 
 ## PDFs, and keeping your place
 
-A PDF opens **fitted to the whole page**, rather than at whatever zoom the browser used
-last — which on a phone means the first thing you do is pinch. Settings offers page width
-and as-it-comes instead.
+Argus **draws PDFs itself**, with pdf.js, rather than handing them to the browser's viewer.
+That is not a preference; it is the only way to answer the questions people actually ask of
+a document they are reading.
 
-When the file is rebuilt while you are reading it — latexmk, a report an agent
-regenerates — the viewer does **not** reload under you. It offers:
+The browser's viewer will not talk to the page around it. Measured: it answers
+`documentLoaded` and `getSelectedText`, and says **nothing at all while you scroll** — so
+where you had got to was not something that could be recorded, let alone put back. It also
+honours `view=Fit` while silently dropping `view=FitH`, which is why *page width* never
+survived a reload, for months, and had to be set again every single time.
+
+So, now:
+
+- **It opens where you left it.** The page, the scroll position to the pixel, and the zoom
+  you chose. Across a reload, across F5, across closing the tab and coming back tomorrow —
+  it is kept in the preferences, for the last sixty documents.
+- **Page width means page width**, because Argus computes it rather than asking for it.
+  Whole page and as-it-comes are the other two; the button in the bar cycles them, and
+  Settings says which a document you have never opened starts at.
+- **− and +** for a zoom of your own, which then stays yours: resizing the window re-fits
+  only while a *fit* is what you asked for.
+- **The text is selectable**, laid invisibly over the drawing, so a citation can be copied
+  out of a paper.
+- **Only what is on screen is drawn**, a few pages either side. A 53-page paper at page
+  width would be some 200 MB of canvas if every page were kept, which a phone has not got.
+
+The finder is unchanged: Argus extracts the text on the server (`pdftotext`), lists every
+hit with its page and context, and now *scrolls* to the page you pick rather than reloading
+the document to get there.
+
+When the file is rebuilt while you are reading it — latexmk, a report an agent regenerates
+— the viewer still does **not** reload under you. It offers:
 
 ```
 This file has changed.   [ Reload ]   ✕
 ```
 
-That is the honest answer to "start again where I was", and the reason is worth stating:
-the browser's own PDF viewer does not tell the page around it which page you are on.
-Measured — the address inside the frame stays exactly as it was set, however far you
-scroll. So a reload cannot put you back, and the next best thing is not to throw you away
-in the first place.
+The difference is that reloading is no longer a punishment: it puts you back where you were
+reading.
 
-Argus does remember the page when **it** was the one that moved you there: a hit from the
-search box. Reopening that document, or reloading it, returns to that page.
-
-Reload always gets the document that is on disk now. Its address carries the version it
-was written at, so a rebuilt paper can never be answered out of the browser's cache with
-the one you were already reading, and it arrives as a new document — opening the way a
-new document opens rather than inheriting the zoom of the old one.
-
-If a PDF still comes back at the zoom you had rather than fitted, the viewer is overriding
-what Argus asked for. How a PDF opens is a **request, not a command**: Chrome's viewer
-honours it — measured, on opening, after the file is rebuilt, and after F5 alike — but a
-viewer that keeps its own zoom per document will prefer its own.
-
-For that case there is **Insist on that size** in Settings. A viewer that behaves this way
-is remembering something about *this document*, so Argus hands it one it has never seen:
-every time the window opens, the document is asked for at a fresh address, which has no
-remembered zoom and no scroll position to restore. It costs the document being fetched
-again rather than reused, which is why it is a switch and not the default.
+If pdf.js cannot open a document at all, the browser's own viewer is used for it instead,
+with a line saying so. Nobody is left looking at nothing.
