@@ -56,10 +56,14 @@ to a desk you already have.
   before — remembered across reloads, not just for the session.
 - **Grid, Columns, Rows** arrange everything at once. They are things you *do*, not modes
   the desk stays in: closing a window afterwards does not re-tile anything.
-- **Keep / Mine** is the fourth arrangement, and the only one that is yours. Press **Keep**
-  and the desk remembers how it looks right now; from then on the button reads **Mine**,
-  and pressing it puts everything back — the same windows, the same sizes and places, the
-  same one in front.
+- **Keep and Mine** are the arrangement that is yours, at the end of the row of the ones
+  the machine picks. **Keep** writes down how the desk looks right now — every time, over
+  whatever was there before. **Mine** puts it back: the same windows, the same sizes and
+  places, the same one in front. Mine appears only once there is something to go back to.
+
+  Two buttons rather than one that changes its mind. A single button that saved the first
+  time and restored ever after left no way to save again except a menu, and a menu is not
+  where your hand is when you have just finished moving windows.
 
   It restores *the desk*, not only the geometry: a window you closed since comes back, and
   a window you opened since goes away, because "where I had them" means little if half of
@@ -67,9 +71,7 @@ to a desk you already have.
   never touches the tmux session behind it — and the message that follows offers **Undo**
   for six seconds.
 
-  To save over it, or to forget it, use the desk's own **⋮** menu. The toolbar button only
-  ever restores: one press that sometimes overwrites what you saved and sometimes goes back
-  to it would be a press nobody dares make.
+  The desk's **⋮** menu carries the same two, and **Forget the saved arrangement** as well.
 - **A narrow window folds its title bar.** Below about 340px wide, the buttons move into
   a **⋯** and only the name, that and Close are left — which is what a phone always needs
   and what a small window on a big screen needs just as much. The menu is read off the bar
