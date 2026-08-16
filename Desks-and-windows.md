@@ -45,6 +45,13 @@ to a desk you already have.
   exactly.
 - **Shared edges are splitters**: widen one column and the next gives up precisely what the
   first took, clamped so neither is squeezed below its minimum.
+- **And a column gives way as a column.** Push one tall window against two rows stacked
+  beside it and both rows give way, even when only one of them is actually touching the
+  edge you are dragging — different widths, or a window not quite tall enough to reach the
+  second row, used to leave the other one exactly where it was. What makes them a column is
+  the outer edge they share and the fact that they are stacked, so the run is followed out
+  as far as it goes. Each keeps whatever inset it had: the column gives way, it is not
+  tidied up. Windows that share neither the edge nor the column are left alone.
 - **Double-click the title bar** to maximise, again to go back to the exact size it had
   before — remembered across reloads, not just for the session.
 - **Grid, Columns, Rows** arrange everything at once. They are things you *do*, not modes
