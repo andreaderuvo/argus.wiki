@@ -13,6 +13,11 @@ meant opening it three times. The same sheet, from **Session** in the toolbar, a
 to a desk you already have.
 
 
+- **Every tab says how many windows it holds** — a quiet pill beside the name, not the
+  accent one the link tray wears: that means something is waiting for you, and an inventory
+  shouting the same way would cheapen it. It counts desks you have not opened this visit
+  too, from the stored list, and it changes the moment a window opens or closes in *any*
+  desk rather than only the one on screen.
 - **Rename, colour, reorder** by dragging the tab; **pin** the ones that stay, and they are
   held at the front however a drag ends.
 - **Its own link**: `#/wall?ws=3`, copied from the tab menu. Opening it lands on that desk
@@ -37,6 +42,20 @@ to a desk you already have.
   nowhere just sends every browser home with no explanation.
 - Windows can be **moved or duplicated** to another desk: the → button in the title bar, or
   by dragging the window onto another tab (hold Ctrl to duplicate).
+
+### The toolbar
+
+It answers two questions, and it is ruled into two to say so. On the left, flat, what is
+**on the desk**: Session, List, Links, Prompts, Browser — the ones that open a window or
+count what is already there. Then a divider, and on the right the ones that say **how it is
+arranged**, gathered into controls rather than left loose: `Grid │ Columns │ Rows` and
+`Keep │ Mine`.
+
+Nine items of equal weight in a flat row read as an undifferentiated list, and on a phone
+whichever ones happened not to fit scrolled away. Now what scrolls off is a whole group.
+Below 560px wide the tiling buttons drop their words — their icons *are* the drawing of a
+grid, of columns, of rows — which buys back more than the outlines cost: measured, 750px of
+toolbar on a 390px phone against 802px before any of it.
 
 ## Windows
 

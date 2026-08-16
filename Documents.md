@@ -50,7 +50,13 @@ was written at, so a rebuilt paper can never be answered out of the browser's ca
 the one you were already reading, and it arrives as a new document — opening the way a
 new document opens rather than inheriting the zoom of the old one.
 
-If a reloaded PDF still comes back at the zoom you had rather than fitted, the viewer is
-overriding what Argus asked for. How a PDF opens is a request, not a command: Chrome's
-viewer honours it — measured, on open and after a reload alike — but a viewer that keeps
-its own zoom per document will prefer that. Reopening the window is the way back.
+If a PDF still comes back at the zoom you had rather than fitted, the viewer is overriding
+what Argus asked for. How a PDF opens is a **request, not a command**: Chrome's viewer
+honours it — measured, on opening, after the file is rebuilt, and after F5 alike — but a
+viewer that keeps its own zoom per document will prefer its own.
+
+For that case there is **Insist on that size** in Settings. A viewer that behaves this way
+is remembering something about *this document*, so Argus hands it one it has never seen:
+every time the window opens, the document is asked for at a fresh address, which has no
+remembered zoom and no scroll position to restore. It costs the document being fetched
+again rather than reused, which is why it is a switch and not the default.
