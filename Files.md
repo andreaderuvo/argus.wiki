@@ -5,6 +5,14 @@ started with `--allow-write`.
 
 ## Getting around
 
+- **Type a path where the path is shown.** Click the address in the header and it becomes a
+  box: write `/mnt/data/…`, press Enter, and you are there — no walking three folders a
+  click at a time. `~` means your home. Folders are offered as you type, from the folder
+  you are writing into. A path that is not there says so in the box, in red, and the
+  listing under it stays where it was rather than emptying. Escape, or clicking away,
+  cancels; only Enter commits. Copying the path is now a button inside that box — it used
+  to be what clicking the address did, which is a thing wanted rarely and guessable by
+  nobody, while going somewhere by name had no way in at all.
 - **List or tree**, switchable per pane; hidden files on or off.
 - **Search** within a folder, recursively, skipping the directories nobody means
   (`node_modules`, `.git`, `target`, `.cache`…).
