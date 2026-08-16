@@ -61,9 +61,10 @@ to a desk you already have.
   whatever was there before. **Mine** puts it back: the same windows, the same sizes and
   places, the same one in front. Mine appears only once there is something to go back to.
 
-  Two buttons rather than one that changes its mind. A single button that saved the first
-  time and restored ever after left no way to save again except a menu, and a menu is not
-  where your hand is when you have just finished moving windows.
+  Two halves of one control, ruled together, rather than one button that changes its mind.
+  A single button that saved the first time and restored ever after left no way to save
+  again except a menu, and a menu is not where your hand is when you have just finished
+  moving windows; two loose buttons in a row of flat ones read as two unrelated things.
 
   It restores *the desk*, not only the geometry: a window you closed since comes back, and
   a window you opened since goes away, because "where I had them" means little if half of
