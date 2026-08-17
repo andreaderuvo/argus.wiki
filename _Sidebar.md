@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Getting started](Getting-started)
 - [Reaching it from outside](Reaching-it-from-outside)
+- [FAQ](FAQ)
 
 **Using it**
 - [Sessions and the terminal](Sessions-and-the-terminal)

@@ -1,0 +1,110 @@
+# FAQ
+
+The questions people actually ask, answered without hedging. Where the answer is "no",
+it says no.
+
+## Can I put this on the internet?
+
+**No.** Argus is remote shell access wearing a browser: anyone holding the token can run
+anything you can. Put it on a LAN, or behind a VPN, or reach it through an SSH tunnel. If
+you want it from outside, [read this first](Reaching-it-from-outside).
+
+Nothing about the design changes that. The token is compared in constant time, the file
+jail refuses `..`, absolute paths outside the roots and symlinks pointing out of them —
+but a shell is a shell.
+
+## Does it change anything about how I use tmux?
+
+No. It attaches as an ordinary client, the way a second terminal window would. Kill Argus
+and every session carries on; it keeps no state your work depends on.
+
+The one thing it can change is the *size* of a window, because two clients on one session
+cannot both pick it. That is a choice you make: `resize_policy`, and the lock button on
+each terminal.
+
+## Why is there no Docker image?
+
+Because the whole point is that it reaches your tmux socket and your filesystem. In a
+container you end up bind-mounting both, and the isolation you paid for is the isolation
+you gave away.
+
+If you want one anyway, it is a short Dockerfile and a `--pid=host --network=host` you
+should think hard about.
+
+## Does it phone home?
+
+It asks **github.com** once a day whether a newer tag exists, and says so once if there is.
+It sends nothing doing it: no identifier, no configuration, not even which version is
+running. It never updates itself.
+
+```yaml
+check_releases: false      # and it never asks
+```
+
+Nothing else leaves the machine. There is no analytics, no error reporting, no account.
+
+## Something is running and I want to know when it finishes. Can it tell me?
+
+Yes, per session, and it can tell *finished* apart from *asking you something*. The setup
+is one button for Claude Code and Codex: see [Notifications](Notifications).
+
+Browser notifications normally need HTTPS. Over plain HTTP on a LAN there is a way round
+it, and that page has it.
+
+## Why does typing in the terminal duplicate letters on my phone?
+
+That is [xterm.js #3600](https://github.com/xtermjs/xterm.js/issues/3600) and it is not
+something an app can fix from outside: Chrome on Android wraps Enter and Backspace in
+composition events of its own, and interrupting one makes the word arrive twice.
+
+So there is a way in that never meets it — the **compose box**, an ordinary text field
+where predictive typing behaves as it does everywhere else. The finished line goes to the
+session in one go.
+
+## It was working, then I logged out of SSH and it went away
+
+`systemd --user` stops your services when your last session ends, and `argus.service` is
+one of them. One command, once:
+
+```bash
+sudo loginctl enable-linger $USER
+```
+
+After that it starts with the machine and stays whether or not you are logged in.
+
+## Who can read my files?
+
+Whatever is under `roots`, and nothing else. Everything is resolved and checked against
+that list, symlinks included — a link inside the jail pointing at `/etc` is refused, which
+is the escape that catches most path checks.
+
+Writing is off unless you ask for it with `--allow-write`.
+
+## Can two people use it?
+
+Not really. One token, one machine, one person's work. Two browsers can attach to the same
+session — tmux allows that, and they will fight over the window size unless one of them
+locks — but there are no accounts and no per-user anything.
+
+## Which browsers?
+
+Anything current. Chrome, Firefox and Safari are all used; the terminal is xterm.js and
+the PDF viewer is pdf.js, both of which Argus ships rather than relying on the browser's.
+
+The PDF viewer is drawn by Argus precisely so the answer does not depend on which browser
+you have.
+
+## I have several machines
+
+Then you want [Panoptes](https://github.com/andreaderuvo/panoptes): one board showing
+every machine, which sessions are on it and which of them is asking for you. It holds only
+*watcher* tokens — one read-only door apiece — and clicking a session sends you to that
+machine's own Argus.
+
+Argus never depends on it. Turn it off and every machine carries on alone.
+
+## Something is wrong and I want to work out what
+
+[Troubleshooting](Troubleshooting) first. If it is not there, open an issue with what you
+did, what happened, and what you expected — and say which browser, because more than one
+bug in here has turned out to be a browser doing something reasonable that nobody expected.

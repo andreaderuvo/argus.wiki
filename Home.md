@@ -34,3 +34,7 @@ An editor is built for the hours you spend writing code. More of that work is no
 an agent running for two hours in a session, and what is left for you is watching it,
 unblocking it when it asks, and judging what came out — a job an editor is not built for,
 and above all a job you often want to do from somewhere else.
+
+In a hurry, or stuck: the [FAQ](FAQ) answers the questions people actually ask —
+whether it can go on the internet (no), what happens when you log out, why there is no
+Docker image, and what it sends anywhere (almost nothing).
