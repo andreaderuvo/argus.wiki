@@ -49,15 +49,34 @@ differ only in which name the plan gives work to, so there is nothing to word di
 ### One builds, the other reviews
 
 One writes and never marks its own work correct. The other reads the diff — the diff, not
-the description of it — never edits anything, and finishes on one line:
+the description of it — and never edits the work.
+
+**Where the review goes.** Into `REVIEW.argus.md`, beside the plan, replaced each round.
+This is the question the pattern has to answer and it is worth being blunt about why: the
+two agents cannot see each other's terminals. A review printed into the reviewer's pane is
+a review nobody reads, and telling the builder it is "above" — as an earlier version of
+these prompts did — is simply false. So it is a file: one writer, one reader, and something
+still there tomorrow.
+
+Ownership, as everywhere else here, is by file:
+
+| | writes | reads |
+|---|---|---|
+| **the builder** | the code, and `## Goal` in the plan | `REVIEW.argus.md` |
+| **the reviewer** | `REVIEW.argus.md`, and `## Rounds` in the plan | the diff, the plan |
+
+The reviewer then finishes **in its terminal** with one line:
 
 ```
 "VERDICT: OK"   followed by what convinced you
 "VERDICT: REDO" followed by the single most important thing to fix first
 ```
 
-Two different jobs, so two different prompts, and the plan file records `## Who` and
-`## Rounds` instead of file ownership.
+In the terminal, not only in the file, because that line is the one thing Argus reads —
+see below.
+
+`{review}` is a placeholder like `{plan}`: filled in from the situation, always the desk's
+folder, so a prompt you write yourself can name it too.
 
 ## The desk says a pair is on it
 
@@ -98,6 +117,9 @@ feature, it is a novel way to spend money. The cap is the difference between the
   be wrong for something that runs unattended.
 - **Only the reviewer's verdict counts.** The builder quotes the review back at itself all
   the time, and a quotation is not a verdict.
+- **It does not read the review file.** The verdict line is the whole of the machine-readable
+  part; what the review *says* is between the two agents, and a program that started
+  interpreting it would be a third opinion nobody asked for.
 
 ## The prompts are yours
 
