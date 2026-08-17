@@ -37,6 +37,24 @@ browser selection, or tmux's paste buffer when there is none.
 On a phone there is no Ctrl, and Firefox keeps Ctrl+B for its bookmarks sidebar. Use the
 **^B** key in the bar.
 
+## No sessions, and every terminal is empty
+
+Look at the first lines Argus printed when it started:
+
+```
+  tmux    NOT FOUND — no sessions and no terminals until it is installed
+          (files, documents and the machine page work regardless)
+```
+
+Argus drives tmux by running it; without tmux on the machine there is nothing to attach to.
+It does not refuse to start, because the file browser, the documents and the machine page
+work perfectly well without it — but everything about sessions is dead until you
+`dnf install tmux` (or `apt`, or `brew`).
+
+If it does say a version, that line is worth quoting in a bug report: `capture-pane -p`
+crashes the server outright on some 3.3a builds, and more than one oddity here has turned
+out to be the tmux version rather than Argus.
+
 ## The terminal keeps resizing under me
 
 Two clients on one session cannot both choose the size. Press **🔒** on the one that is

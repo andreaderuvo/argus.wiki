@@ -167,12 +167,24 @@ The board asks twice, and says that in the confirmation.
 
 ## I have several machines
 
-Then you want [Panoptes](https://github.com/andreaderuvo/panoptes): one board showing
-every machine, which sessions are on it and which of them is asking for you. It holds only
-*watcher* tokens — one read-only door apiece — and clicking a session sends you to that
-machine's own Argus.
+Then you want [Panoptes](https://github.com/andreaderuvo/panoptes): one page showing every
+machine, which sessions are on each, and which one is waiting for you. Clicking a session
+sends you straight to that terminal, on that machine.
 
-Argus never depends on it. Turn it off and every machine carries on alone.
+It holds one *watcher* token per machine, in a file on its own server, and it never sends one
+to a browser — the page is told where a machine is, never how to get into it. By default each
+of those keys opens exactly one read-only door, so losing the board loses a list of session
+names rather than every box on it. You can widen that deliberately, per machine, to let the
+board start and stop things you have named or switch that Argus off; what you cannot do is
+give it a shell, because there is no request that carries a command.
+
+A machine the board **cannot reach** can announce itself instead, which covers the ordinary
+case of two boxes where only one direction through the firewall is open.
+
+Argus never depends on it. Turn the board off and every machine carries on alone.
+
+See [Security](Security#letting-a-board-do-something-without-giving-it-a-shell) for what each
+permission actually opens.
 
 ## Something is wrong and I want to work out what
 
