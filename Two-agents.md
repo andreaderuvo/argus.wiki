@@ -90,15 +90,34 @@ the pair has stopped. Clicking the note opens the plan.
 
 ## Closing the loop
 
-`VERDICT: OK` / `VERDICT: REDO` is as readable by a machine as by a person, so Argus can
-read it: on **REDO** the review goes back to the builder on its own, on **OK** it rings.
+Two sentences, one shape. The reviewer ends its turn on `VERDICT: OK` / `VERDICT: REDO`; the
+builder ends its turn on `HANDOVER: READY`, followed by one line on what changed. Both are as
+readable by a machine as by a person, which is the whole of the integration — no agent has to
+speak a protocol, only to end on a sentence it was asked to end on.
+
+Argus keeps whose turn it is:
+
+```
+builds  --HANDOVER: READY-->  reviews  --VERDICT: REDO-->  builds
+                              reviews  --VERDICT: OK---->  rings, and stops
+```
+
+Only the agent whose turn it is can end the turn. The builder quotes the review back at
+itself constantly and a quotation is not a verdict; a reviewer saying HANDOVER has misread
+its instructions. Both are ignored.
+
+**The builder goes first.** With the loop armed, starting a pair sends only the builder its
+prompt — the reviewer would otherwise review a change nobody has made yet, which it did, and
+it dutifully reviewed the empty repository. The reviewer's prompt is what it gets when there
+is something to look at.
 
 It is:
 
 - **off** unless you tick it when you start the pair,
-- **per desk**, and
-- **counted** — you set how many rounds, the note shows how many are left, and clicking
-  the note stops it there and then.
+- **per desk**,
+- **counted** — you set how many rounds, the note shows how many are left *and who it is
+  waiting on*, and clicking the note stops it there and then. Every pass costs a round, so a
+  pair that settles into agreeing with each other still runs out.
 
 Two agents bouncing a change between them for six hours while nobody is watching is not a
 feature, it is a novel way to spend money. The cap is the difference between the two.
