@@ -96,6 +96,9 @@ toolbar on a 390px phone against 802px before any of it.
   a **⋯** and only the name, that and Close are left — which is what a phone always needs
   and what a small window on a big screen needs just as much. The menu is read off the bar
   itself, so a window carrying buttons of its own needs no special case.
+- **Opening something that is already open raises it.** Click a path whose file is already
+  in a window and that window comes to the front and flashes, instead of nothing at all
+  happening because it was behind three others. Nothing is duplicated.
 - **Windows** lists every window in the desk, says which are hidden corner-to-corner behind
   another or have drifted off the edge, and brings the one you pick to the front. It
   carries the count of them on the button. For a terminal it also says **where that
