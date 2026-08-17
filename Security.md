@@ -41,3 +41,30 @@ systemctl --user restart argus
 ```
 
 Every device then has to be paired again.
+
+## A token that may only watch
+
+The token in your browser opens everything: a shell, every file under the roots, writes if
+they are on. That is the right shape for the person using the machine and the wrong shape
+for a board watching six of them, which would then be a box containing six full keys.
+
+So a machine can hand out weaker ones:
+
+```yaml
+token: <the real one, the one you use>
+watchers:
+  - name: panoptes
+    token: <a different one, at least 16 characters>
+```
+
+A watcher token opens exactly one door, `GET /api/overview`, and that door returns what a
+board needs and nothing else: the hostname, uptime, load, memory and swap, the disk in the
+most trouble, and the list of tmux sessions with which of them is ringing. No file, no
+shell, no writes, no proxy. Asked for anything else it answers **403** rather than 401,
+because the token is real and the request is not.
+
+It is refused a WebSocket outright, which is the one that would matter.
+
+Argus will not start if a watcher token is the same as the main one, or shorter than 16
+characters. Both mistakes turn the weak key back into the strong one.
+
