@@ -8,6 +8,8 @@ several times a day.
 Under it is a real pseudo-terminal (`pty.openpty` → `login_tty` → `tmux attach`), not a
 poll of `capture-pane`, so full-screen programs, colour and mouse mode all work.
 
+- **Every session says how long it has been up** rather than the day it started. "Aug 03" answers a question nobody asks; what you want to know is whether something has been going for ten minutes or for two months. The exact moment is still there, on hover.
+
 ## The key bar
 
 A phone has no Ctrl, no Esc and no arrows. The bar under the terminal has them, plus:
