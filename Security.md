@@ -32,6 +32,34 @@ running Argus can run. Treat it exactly like an SSH private key.
 - Anyone with the token can read every file under the configured roots, and with
   `--allow-write`, change them.
 
+## The journal
+
+*Journal*, in the sidebar, answers one question: **has somebody been in here.**
+
+In it: everything that **changed** something, and everything that was **refused**, whatever
+method it used. Not in it: successful reads. Listing a folder every four seconds while you
+scroll is most of the traffic and none of the interesting part, and a file full of it is a file
+nobody opens. A break-in does not look like a suspicious write — it looks like a run of 401s
+from an address you do not recognise, and a scanner sends GETs.
+
+Each line carries the action, which key did it (the config token, a device by name, or a
+board), the address, the status and the time. Behind a reverse proxy the peer is always
+loopback and the real client is in a header, so both are kept and shown apart: a header is
+whatever the sender wrote.
+
+Refusals from one address are collapsed — a scanner can produce thousands a minute — but the
+count is kept, so twelve knocks read as twelve.
+
+Only the token from the config can read it: a record a stolen device can read is a record that
+tells whoever took it what you can see.
+
+**It is not tamper-proof and does not pretend to be.** Anything with the master token can
+delete the file, and a shell on the machine certainly can. It answers "what happened" for a
+person looking back, which is the question that comes up; it is not evidence.
+
+[Panoptes](https://github.com/andreaderuvo/panoptes#the-journal) keeps its own, for the three
+things that happen only on a board.
+
 ## A token per device
 
 One token means losing a phone costs you every device, because the only remedy is rotating the

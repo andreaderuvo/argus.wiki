@@ -81,6 +81,18 @@ If it was using the token from the config, then yes — rotating that one signs 
 which is exactly the reason per-device tokens exist. Worth setting up before you need it:
 [Security](Security#a-token-per-device).
 
+## How would I know if somebody had been in?
+
+*Journal*, in the sidebar. It keeps everything that changed something and everything that was
+refused, with the address each came from — and refusals are the signal. A handful from your own
+machines is ordinary; a run of them from an address you do not recognise is not.
+
+Successful reads are not kept, on purpose: a log full of folder listings is a log nobody opens,
+and it would push the interesting lines out of the file.
+
+It is not tamper-proof. Anything holding the main token can delete it. See
+[Security](Security#the-journal).
+
 ## Who can read my files?
 
 Whatever is under `roots`, and nothing else. Everything is resolved and checked against

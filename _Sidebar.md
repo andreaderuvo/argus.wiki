@@ -11,6 +11,7 @@
 - [Documents](Documents)
 - [Desks and windows](Desks-and-windows)
 - [The machine](The-machine)
+- [The journal](Security#the-journal)
 - [Notifications](Notifications)
 - [Keyboard shortcuts](Keyboard)
 
