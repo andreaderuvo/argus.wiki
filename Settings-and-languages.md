@@ -29,6 +29,7 @@ built:
 | **Documents** | line wrapping, which PDF viewer, and how a PDF you have not read before opens. |
 | **Interruptions** | the sound, and the one button that wires your agents to ring. |
 | **Placeholders** | how one is written, whether typing one in a session expands it, whether a prompt may take a value from another set. |
+| **Devices** | a token per device, when it was last used, and revoking one on its own. Only visible to the token from the config. |
 | **This copy** | the version, and whether a newer one exists. |
 
 ### Which PDF viewer

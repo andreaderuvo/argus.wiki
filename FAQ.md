@@ -72,6 +72,15 @@ sudo loginctl enable-linger $USER
 
 After that it starts with the machine and stays whether or not you are logged in.
 
+## I lost my phone. Do I have to change the token everywhere?
+
+Not if that phone had its own. *Settings* → *Devices* → **Revoke**, and it is out on its next
+request; every other device carries on untouched.
+
+If it was using the token from the config, then yes — rotating that one signs out everything,
+which is exactly the reason per-device tokens exist. Worth setting up before you need it:
+[Security](Security#a-token-per-device).
+
 ## Who can read my files?
 
 Whatever is under `roots`, and nothing else. Everything is resolved and checked against
