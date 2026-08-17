@@ -46,6 +46,15 @@ One prompt goes to both, through the chain — chained on for the send and off i
 because leaving it on is the one way this could quietly ruin an afternoon. The two agents
 differ only in which name the plan gives work to, so there is nothing to word differently.
 
+**They talk through the bridge as well**, the same file the reviewing pattern uses, with the
+same markers and the same rules. Between peers the statuses mean what you would expect: `DONE`
+for a finished piece, `ASK` for something you need from the other one — and then you get on
+with something else rather than waiting — `BLOCKED`, and `OK` when you think the whole goal is
+met, which the other answers with its own `OK` or with what is still missing. Nobody owns the
+turn: they work at once, and the file is where they say what they have finished and what they
+need. Turns are signed with each agent's own tmux session name rather than WORKER and
+REVIEWER.
+
 ### One builds, the other reviews
 
 One writes and never marks its own work correct. The other reads the diff — the diff, not the
@@ -57,26 +66,39 @@ cannot see each other's terminals. A review printed into the reviewer's pane is 
 nobody reads.
 
 ```
-## 2026-08-18T09:14:02Z WORKER: DONE
+@TURN who=WORKER at=2026-08-18T09:14:02Z status=DONE
 Added the cache and a test for the empty case. 48 tests pass.
-<!-- /turn -->
+@END at=2026-08-18T09:15:30Z
 
-## 2026-08-18T09:21:40Z REVIEWER: REDO
+@TURN who=REVIEWER at=2026-08-18T09:21:40Z status=REDO round=2
 src/pipeline.py:88 — the cache key ignores the scheme version, so a stale entry
 survives an update. The test passes because it never updates the scheme.
-<!-- /turn -->
+@END at=2026-08-18T09:26:02Z
 ```
 
-Timestamp, actor, status, text. **The last heading says whose turn it is**, so there is no
-state anywhere else — not in Argus, not in either agent's head.
+Timestamp, actor, status, text — all four **inside the opening marker**, named rather than
+positional, so a field left out is visible instead of shifting the others along. Extra fields
+are allowed and ignored: `round=2`, `tests=16/0`, whatever a pair finds worth carrying. **The
+last turn says whose move it is**, so there is no state anywhere else — not in Argus, not in
+either agent's head.
+
+It began as a markdown heading, `## <timestamp> WORKER: DONE`, and the first real run showed
+why that is not enough: the agent wrote `## WORKER: DONE`, without the timestamp. A heading is
+prose a parser reads over its shoulder, so every part of it looks optional; a sentinel is a
+line you either wrote or did not. The shape is FASTQ's, and so is the reason for it.
 
 | status | written by | means |
 |---|---|---|
 | `DONE` | worker | a pass is finished — the reviewer's turn |
 | `REDO` | reviewer | not right yet, and why — the worker's turn |
 | `OK` | reviewer | it is right. Both stop. |
+| `ASK` | either | a question for the other one, which answers before doing anything else |
 | `BLOCKED` | either | stuck, or a person is needed. Both stop. |
 | `STOP` | argus | out of rounds or out of time. Both stop. |
+
+`ASK` is worth its own line. Neither of them can see the other's screen, so a review that was
+misread becomes a REDO for something that is not broken, and an afternoon spent solving
+different problems. A question costs one round; a wrong guess costs the afternoon.
 
 Three rules make it work, and all three are written into the top of the file itself, so an
 agent that reads it cold needs nothing else:
@@ -127,6 +149,24 @@ Worth knowing, because none of this is new and one of them may suit you better:
 
 The bridge is the small readable end of that family: one file, both directions, markdown.
 
+## Both of them write at once — what stops that from being a mess
+
+Nothing takes a lock, and nothing needs to. Every writer appends, and the kernel will not let
+two appends land on top of each other: whoever gets there first is first, the other follows,
+and the timestamps say which was which. Nobody's turn can overwrite anybody's.
+
+What is not safe is writing a turn in *pieces*. The other one's turn can land in the middle of
+yours, and then the tail of yours belongs to nothing — the parser drops it rather than
+attributing it to the wrong agent, which is the least bad outcome and still a loss. Hence the
+rule the header states and the command it gives: one append per turn, both markers and the
+text together. If what you have to say is long, build it in a scratch file and `cat` it in
+between the markers in that one append.
+
+The other race is creating the file. In the reviewing pattern the worker creates it and the
+reviewer waits; between peers either may find it missing, so they are told to create it with
+the shell's noclobber (`set -C`, then a plain `>`) and, if that fails because it now exists,
+to read what the other one wrote instead of overwriting it.
+
 ## The prompts are yours
 
 They arrive in your [prompt library](Sessions-and-the-terminal#prompts) in two groups —
@@ -134,10 +174,17 @@ They arrive in your [prompt library](Sessions-and-the-terminal#prompts) in two g
 Open them, read exactly what your agents are being told, change the wording, keep your own
 version.
 
-There are only two prompts in the reviewing group, plus a nudge. There is no "answer the
-review" prompt and there does not need to be: the worker is already in its sixty-second
-loop, sees `REVIEWER: REDO` in the bridge, and gets on with it. The nudge is for the one
-case that is left — one of them has stopped reading the file, and you want to point at it.
+**One prompt per pattern**, plus a nudge: *Start (send to both)* for peers, and *You build* /
+*You review* for the reviewing pair. There is no "answer the review", no "your turn" and no
+"converge" — all three were ways of saying out loud something the file now says, back when a
+person had to notice whose move it was. The nudge is for the one case left: one of them has
+stopped reading the file and you want to point at it.
+
+Four numbers reach the prompts as placeholders, so none of them is written into a sentence:
+`{every}` how often they read the bridge, `{limit}` how long the whole run may take, `{tries}`
+how many reads before giving up on something that is not coming, and `{bridge}` and `{plan}`
+themselves. The durations carry their unit — "every 60 seconds", "30 minutes" — because
+"every 60" is an instruction with a hole in it.
 
 One thing to keep if you rewrite them: **never put a runnable command at the start of a
 line.** Argus types a prompt into a terminal, and if that terminal is a shell rather than an
