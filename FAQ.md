@@ -94,6 +94,41 @@ the PDF viewer is pdf.js, both of which Argus ships rather than relying on the b
 The PDF viewer is drawn by Argus precisely so the answer does not depend on which browser
 you have.
 
+## It is not in my language. How much work is adding one?
+
+One file. A catalogue is a flat JSON object whose keys are the English strings — no gettext,
+no `.po`, no extraction step, no build, and nothing to register:
+
+```json
+{
+  "code": "de",
+  "name": "Deutsch",
+  "strings": {
+    "Sessions": "Sitzungen",
+    "up {age}": "läuft seit {age}"
+  }
+}
+```
+
+Two ways to install it, either is enough:
+
+- Drop it at `~/.config/argus/lang/de.json`. It is picked up on its own.
+- Settings → *Language* → *Add a language*, which puts it in the same place. That is the one
+  that works from a phone, where you have no shell.
+
+**A missing entry falls back to English**, so a translation is useful the day it is started
+— there is no broken half. Copy `static/lang/en.json` to see every key. The only rule is
+that `{age}`, `{n}`, `{path}` and friends have to survive into the translation: they are
+filled in at the point of use, and one that is dropped leaves a hole in the sentence.
+
+A file you drop in **overrides one that ships**, so a wording you disagree with can be fixed
+without a fork.
+
+To send it back, open a pull request with the file in `static/lang/`. A test checks that
+every catalogue covers every string and keeps its placeholders, so a stale one cannot slip
+through. [Panoptes](https://github.com/andreaderuvo/panoptes#translating-it) works the same
+way, file for file.
+
 ## I have several machines
 
 Then you want [Panoptes](https://github.com/andreaderuvo/panoptes): one board showing
