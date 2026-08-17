@@ -5,7 +5,8 @@ where you watch them, answer them, and look at what they produced — from a des
 phone.
 
 - [Getting started](Getting-started) — install it, run it, configure it
-- [Reaching it from outside](Reaching-it-from-outside) — Tailscale, SSH tunnels, a reverse proxy
+- [Reaching it from outside](Reaching-it-from-outside) — Tailscale, SSH tunnels, a reverse
+  proxy, and the case where the network only goes one way
 - [Sessions and the terminal](Sessions-and-the-terminal) — attaching, typing, copying, sizing
 - [Files](Files) — browsing, editing, uploading, pasting screenshots
 - [Documents](Documents) — markdown, PDF, Word, logs
@@ -38,3 +39,10 @@ and above all a job you often want to do from somewhere else.
 In a hurry, or stuck: the [FAQ](FAQ) answers the questions people actually ask —
 whether it can go on the internet (no), what happens when you log out, why there is no
 Docker image, and what it sends anywhere (almost nothing).
+
+---
+
+**Several machines?** [Panoptes](https://github.com/andreaderuvo/panoptes) is the board: every
+machine on one page, which sessions are on each, and which one is waiting for you. It holds
+one read-only key per machine and never gives a browser any of them. Argus does not depend on
+it — turn it off and every machine carries on alone.
