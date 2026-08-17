@@ -51,6 +51,19 @@ is one button for Claude Code and Codex: see [Notifications](Notifications).
 Browser notifications normally need HTTPS. Over plain HTTP on a LAN there is a way round
 it, and that page has it.
 
+## Can two agents work on the same thing without me in the middle?
+
+Two patterns, one button — **Two agents**, in the desk's toolbar. Either they work towards
+one goal with a plan file saying who owns which file, or one builds and the other reviews
+and never edits. Argus writes the plan and sends each of them the prompt that points at
+it; nothing is installed inside the agent, so it works with whatever you run.
+
+The reviewing one ends on `VERDICT: OK` or `VERDICT: REDO`, and Argus can read that line
+and hand a REDO straight back — **off unless you switch it on**, per desk, and counting
+down, because two agents bouncing a change between them for six hours unattended is a
+novel way to spend money rather than a feature. [Two agents on one job](Two-agents) has
+the lot, including what it deliberately will not do.
+
 ## Why does typing in the terminal duplicate letters on my phone?
 
 That is [xterm.js #3600](https://github.com/xtermjs/xterm.js/issues/3600) and it is not

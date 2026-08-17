@@ -10,6 +10,7 @@
 - [Files](Files)
 - [Documents](Documents)
 - [Desks and windows](Desks-and-windows)
+- [Two agents on one job](Two-agents)
 - [The machine](The-machine)
 - [The journal](Security#the-journal)
 - [Notifications](Notifications)

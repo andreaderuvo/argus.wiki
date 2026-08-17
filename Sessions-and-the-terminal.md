@@ -329,12 +329,17 @@ the box and goes across written as `{like_this}`, where you or the agent will no
 
 And the sheet shows **what will actually be typed**, filled in, before anything is sent.
 
-### What this deliberately is not
+### Where this stops, and what carries on
 
-A loop. Automating the round trip is easy and is the part that should come last: a wrong
-baton repeated six times is only a faster way to be wrong.
+Sending a baton is a deliberate act and stays one: it goes into the other agent's prompt
+without an Enter, and you decide.
 
-Three things worth knowing before you use it in anger:
+The round trip *can* run on its own, but only in one place and only if you ask for it —
+the reviewing pattern on [Two agents on one job](Two-agents), where a `VERDICT: REDO` can
+go back to the builder by itself, switched off by default and counted down so it ends.
+That page is also where the plan file, the two patterns and the pair note live.
+
+Three things worth knowing before you use any of it in anger:
 
 - **The referee that matters is not the other model.** An LLM judging an LLM is a weak
   judge. Ground the round in something that cannot be talked round — your test suite, the

@@ -1,8 +1,9 @@
 # Argus
 
-**The cockpit for work you no longer type yourself.** Your agents run in tmux; Argus is
-where you watch them, answer them, and look at what they produced — from a desk or from a
-phone.
+**Watch your AI agents work. From anywhere.** They already run in tmux — Claude Code,
+Codex, Gemini, a script that takes two hours. Argus puts those sessions, the files they
+are writing and the report they just produced in one browser tab, and the same thing on
+your phone. Nothing to install inside the agent: if it runs in a terminal, it works.
 
 - [Getting started](Getting-started) — install it, run it, configure it
 - [Reaching it from outside](Reaching-it-from-outside) — Tailscale, SSH tunnels, a reverse
@@ -11,6 +12,8 @@ phone.
 - [Files](Files) — browsing, editing, uploading, pasting screenshots
 - [Documents](Documents) — markdown, PDF, Word, logs
 - [Desks and windows](Desks-and-windows) — workspaces, layout, the link tray
+- [Two agents on one job](Two-agents) — the two patterns, the plan file, and the review
+  loop that closes itself
 - [Notifications](Notifications) — being told when it has finished, or when it wants you
 - [Keyboard shortcuts](Keyboard) — the keys, and how to change them
 - [The machine](The-machine) — health, disks, listening ports
