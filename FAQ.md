@@ -129,6 +129,42 @@ every catalogue covers every string and keeps its placeholders, so a stale one c
 through. [Panoptes](https://github.com/andreaderuvo/panoptes#translating-it) works the same
 way, file for file.
 
+## Can a board start and stop things on this machine?
+
+Only if you write down what it may touch, and it can never do more than that. A board sends
+a **name**, never a command:
+
+```yaml
+runnable:
+  - name: nightly
+    run: python3 nightly.py
+    cwd: /srv/work
+
+watchers:
+  - name: panoptes
+    token: …
+    may_run: true
+```
+
+There is no field in any request where a shell line could go. A name that is not on that
+list is refused, and `stop` can only kill a session that is on it — so a board cannot touch
+the work you did not list. See [Security](Security#letting-a-board-do-something-without-giving-it-a-shell).
+
+## Can I turn Argus off from the board?
+
+Yes, with `may_stop_argus: true` on that watcher — and it is the one action on a board that
+cannot be undone from there.
+
+Your tmux sessions carry on: Argus attaches as an ordinary client and is not their parent.
+What you lose is the way in. Bringing it back takes a shell on that machine
+(`systemctl --user restart argus`, if that is how it runs), so it is worth having a service
+that supervises it before you turn this on for a machine you cannot easily reach.
+
+The board asks twice, and says that in the confirmation.
+
+`may_stop_argus` does not need `may_run`: a machine with nothing worth publishing as
+`runnable` can still be one you want to be able to switch off.
+
 ## I have several machines
 
 Then you want [Panoptes](https://github.com/andreaderuvo/panoptes): one board showing

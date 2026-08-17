@@ -68,3 +68,64 @@ It is refused a WebSocket outright, which is the one that would matter.
 Argus will not start if a watcher token is the same as the main one, or shorter than 16
 characters. Both mistakes turn the weak key back into the strong one.
 
+## Letting a board do something, without giving it a shell
+
+By default a watcher token can only look. It can be allowed to start and stop things too,
+and the way that is done is the whole reason it stays safe: **no command ever arrives in a
+request.**
+
+The machine publishes a list of names. A board may ask for one of those names and nothing
+else — there is no field in any request where a shell line could go, and there never will
+be.
+
+```yaml
+runnable:
+  - name: nightly
+    run: python3 nightly.py       # this is only ever read from here
+    cwd: /srv/work
+
+watchers:
+  - name: panoptes
+    token: <the weak one>
+    may_run: true                 # otherwise the token stays read-only
+    may_stop_argus: false         # a separate permission; see below
+```
+
+- `GET /api/runnable` — the names, and whether each is up. **Not** the commands: a board has
+  no use for the shell line, and every extra thing on the wire is one more thing a leaked
+  board leaks.
+- `POST /api/runnable/<name>/<start|stop>` — does it. `stop` kills that session by exact
+  name, and **only a session on the list can be killed**, so a board can never touch the work
+  you did not write down. Asking twice is not an error.
+
+Anything else still answers 403. With both permissions on, that key is refused files,
+sessions, the machine page, the config, ports, documents and every write — so the worst
+anything holding your board's config can do is start or stop what you listed.
+
+### Turning Argus off from a board
+
+`may_stop_argus` allows one more thing, and it is the only action that cannot be reversed
+from the board: afterwards nothing is listening there.
+
+Every tmux session carries on untouched — Argus attaches as a client, it is not their parent
+— but the way back to the page is a shell on that machine, or whatever supervises it. The
+reply says so, and the board asks twice before sending it.
+
+It stands on its own: a machine with nothing worth publishing as `runnable` can still be one
+you want to be able to switch off.
+
+### For a machine the board cannot reach
+
+Two boxes on one wire where only one direction is open is the case
+[announcing](Reaching-it-from-outside) exists for, and there the same two actions arrive in
+the reply to the machine's own announcement — the only channel there is.
+
+```yaml
+obey_board: true                  # off by default
+board_may_stop_argus: false
+```
+
+`obey_board` is deliberately not implied by `report_to`: **telling a board what you are doing
+is not agreeing to take orders from it.** Even on, the answer is bounded by the same list —
+a reply can name one of your `runnable` entries, or ask for the server itself, and nothing
+else.
