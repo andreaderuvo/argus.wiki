@@ -3,6 +3,32 @@
 Argus listens on plain HTTP and has one token. That is fine on a LAN or a VPN and not fine
 on the open internet, so the question is how the phone gets to the machine.
 
+## The short answer: not by opening a port
+
+This is worth stating first, because it is where the whole field landed and it is easy to
+mistake for a dodge.
+
+A single-user tool should **not** implement identity. It should listen on loopback or on a
+private network, and let *who you are* be decided by a layer that does that for a living —
+Tailscale, Cloudflare Access, Teleport, Pomerium, oauth2-proxy, Authelia. Argus's own token
+then stops being the front door and becomes defence in depth, which is the right job for a
+shared secret.
+
+Every comparable tool has arrived at some version of this:
+
+- **Jupyter** prints exactly the link Argus prints, token and all, and its documentation is
+  emphatic about not exposing it; it moved to a session cookie after first use, and had to add
+  XSRF tokens to pay for it.
+- **Syncthing** binds to `127.0.0.1` by default and refuses to be remotely reachable until you
+  say so, with a password behind it and a reverse proxy in the instructions.
+- **Home Assistant** has real accounts and still does not tell you to forward a port: it sells
+  you a relay instead. That is the commercial conclusion of the project with the most users.
+- **code-server** is a shell in a browser, like this, and its answer is a password in a file,
+  `--auth none` behind a proxy, and documentation pointing at SSH tunnels and Tailscale.
+
+So the sections below are not five equal options. The first two are the answer; the rest are
+for when something about your situation rules them out.
+
 ## Tailscale — the one to pick for a phone
 
 Install it on the machine and on the phone and they are on the same private network
@@ -25,6 +51,30 @@ ssh -N -L 8090:127.0.0.1:8090 you@machine    # then open http://127.0.0.1:8090
 ```
 
 Perfect from a laptop, awkward from a phone.
+
+## An identity-aware proxy — the answer when you need a public name
+
+If you want a real hostname on the internet, put something in front that decides *who* before
+Argus is ever reached. Cloudflare Tunnel with Access is the least work: no open port at all —
+the machine dials out — and an identity check (email code, Google, whatever your organisation
+uses) in front of it.
+
+```bash
+cloudflared tunnel --url http://127.0.0.1:8090
+```
+
+Then require an Access policy on that hostname. Teleport, Pomerium, oauth2-proxy and Authelia
+all do the same job if you would rather host it yourself; the shape is identical — the proxy
+authenticates, and Argus sees a request that has already been vouched for.
+
+The reason this is better than putting Argus behind plain TLS with a password is not
+encryption, which both give you. It is that the thing between the internet and a shell becomes
+an identity system somebody maintains, instead of one shared secret. And Argus's token still
+sits behind it, so a hole in the proxy is not immediately a shell.
+
+**Do not** simply forward a port to it. A public address with a shell behind it is found by
+scanners in hours, and from then on any future weakness in Argus, in uvicorn or in anything it
+imports is exploitable by everyone rather than by people already inside your network.
 
 ## A reverse proxy with TLS
 
@@ -53,11 +103,6 @@ Serve it at the **root of a name**, not under a path: the app asks for `/api/...
 absolutely, so `example.com/argus/` will not work. If the proxy is reachable from the
 internet, put a second lock in front — basic auth, an identity provider, Cloudflare Access
 — because Argus's own lock is a single token with no rate limiting behind it.
-
-## Cloudflare Tunnel
-
-`cloudflared tunnel --url http://127.0.0.1:8090` works and takes a minute, but it publishes
-a shell to the whole internet behind that one token. Put Cloudflare Access in front of it.
 
 ## When only one direction works
 

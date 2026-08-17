@@ -32,6 +32,27 @@ running Argus can run. Treat it exactly like an SSH private key.
 - Anyone with the token can read every file under the configured roots, and with
   `--allow-write`, change them.
 
+## A token per device
+
+One token means losing a phone costs you every device, because the only remedy is rotating the
+secret they all share. *Settings* → *Devices* gives each one its own.
+
+The token is shown **once**, in a link and a QR code; only a `sha256` of it is kept in
+`~/.config/argus/devices.json` (mode 600), so losing that file does not hand anyone a working
+key. There is no bcrypt or argon2 on it deliberately: slow hashes exist to make *guessable*
+secrets expensive to attack, and these are 256 bits of randomness.
+
+Two properties worth knowing:
+
+- **Revoking one leaves the others.** It takes effect on that device's next request — the file
+  is re-read every time a token is presented, so there is nothing to restart.
+- **A device may work but may not manage devices.** Only the token in the config can add or
+  revoke, and the middleware enforces that rather than the interface hiding it. A phone that is
+  lost cannot mint itself a second key, and cannot lock you out of your own machine.
+
+What this does *not* give you is an audit trail. The list says when each device was last used,
+and nothing records which of them did what.
+
 ## Rotating the token
 
 ```bash
