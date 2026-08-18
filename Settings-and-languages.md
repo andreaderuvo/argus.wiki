@@ -41,6 +41,7 @@ built:
 | **Interruptions** | the sound, and the one button that wires your agents to ring. |
 | **Placeholders** | how one is written, whether typing one in a session expands it, whether a prompt may take a value from another set. |
 | **Sending** | the pause before the Enter that follows a prompt, and a switch for pressing it twice. |
+| **Sessions** | the key bar under a session, and letting your agents say which folder they are in. |
 | **Devices** | a token per device, when it was last used, and revoking one on its own. Only visible to the token from the config. |
 | **This copy** | the version, whether a newer one exists, and emptying the journal. |
 
@@ -56,6 +57,29 @@ Half a second suits every agent tried here. Nothing is lost by making it longer 
 is already in front of the agent — and *Press Enter twice* is there as a last resort for a
 box that still will not take it. It is off, and worth leaving off: a return pressed a
 second time is also a return pressed on whatever dialog the first one opened.
+
+### The key bar under a session
+
+Esc, Tab, the arrows and the control codes a touch keyboard cannot send. The device decides
+by default — a coarse pointer gets it, a mouse does not — and the two other settings are for
+what a media query cannot see: a laptop with a touchscreen you drive with the trackpad, and a
+tablet with a keyboard on it.
+
+### Letting your agents say where they are
+
+The same bargain as the bell, for a different fact: it writes a status line hook into Claude
+Code's own configuration, and from then on every turn tells Argus which folder that agent
+considers current. Only Claude Code can — Codex has no equivalent and is listed as unable
+rather than offered a switch that does nothing. See
+[What each agent can do](Agents).
+
+### How often System reads
+
+`/api/system` every four seconds while the screen is in front of you, and nothing at all
+while the tab is in the background. The row over the readings — **4s · 15s · 1m · 5m ·
+manual** — is remembered, with a button to read again and how old the reading is, which
+matters most on *manual*, where that line is the only thing telling you the age of the
+numbers you are looking at.
 
 ### Emptying the journal
 

@@ -28,6 +28,9 @@ So the modifier says which question you are asking:
 
 - **Ctrl+Alt is the sidebar** — the screens down the side, which is a place you *go*.
 - **Ctrl+Shift is the desk you are on** — a window opened in it, or moving between desks.
+- **Ctrl+Alt+Shift is how the desk is arranged** — grid, columns, rows, your own. A third
+  modifier because they are a third kind of thing, and because two are no longer enough:
+  every pair a browser has not taken is one it has.
 
 | | |
 |---|---|
@@ -45,6 +48,19 @@ So the modifier says which question you are asking:
 | `Ctrl+Shift+Y` | the prompts window |
 | `Ctrl+Shift+]` `Ctrl+Shift+[` | next and previous desk — the arrows `→` `←` do the same |
 | `Ctrl+Shift+1…9` | that desk, by its number. `Alt+1…9` as well |
+| `Ctrl+Alt+Shift+G` | arrange as a grid |
+| `Ctrl+Alt+Shift+K` | as columns |
+| `Ctrl+Alt+Shift+J` | as rows |
+| `Ctrl+Alt+Shift+U` | back to your own arrangement |
+
+C for columns and R for rows are the obvious letters and both are spoken for — Ctrl+Shift+C
+is the element picker, Ctrl+Shift+R is a hard reload — so J and K, where a vim hand already
+is.
+
+**AltGr** is understood too, and is not the default. It is genuinely the one modifier nobody
+has claimed, and it is also not one key: Linux sends `AltGraph`, Windows sends Ctrl+Alt, and
+some keyboards have none. Press it in the list and it records `altgr+…`, so a keyboard that
+sends it cleanly can have it in five seconds.
 
 Two ways to a desk by number is not indecision: Ctrl+1…9 belongs to the browser's tabs and
 Ctrl+Shift+1…9 does not, while Alt+1…9 is free nearly everywhere — between them, one of the
@@ -53,12 +69,23 @@ address bar to focus, and very nearly all of them arrive.
 
 If yours still swallows one, change it: nothing here is fixed.
 
-## Three groups, and a box to search them
+## Four groups, two columns, and a box to search them
 
-The list is grouped the way the scheme is — *Everywhere*, *The sidebar*, *This desk* —
-because fourteen rows in one column read as fourteen unrelated facts, and three short lists
-read as a rule you can remember without opening the sheet again. The box at the top hides
-what does not match, headings included, for when you know the word and not the key.
+The list is grouped the way the scheme is — *Everywhere*, *The sidebar*, *This desk*,
+*Arrangements* — because eighteen rows in one column read as eighteen unrelated facts, and
+four short lists read as a rule you can remember without opening the sheet again. Over 820px
+it is two columns, with the headings spanning both. The box at the top hides what does not
+match, headings included, for when you know the word and not the key.
+
+## Switching one off
+
+The cross at the end of a row switches that shortcut off: it says `off`, and the key does
+nothing until you give it one again — the same cross puts its usual key back. Backspace does
+it too, while a row is listening.
+
+It stores *nothing* rather than deleting your choice, and the difference matters: deleting a
+choice restores the shipped key, which is how a shortcut you thought you had cleared went on
+firing. *Put the original keys back* still undoes the lot.
 
 ## Changing one
 

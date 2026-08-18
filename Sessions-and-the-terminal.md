@@ -171,6 +171,34 @@ The button is in the title bar of every terminal, and it lights up when that ses
 bell says it has finished. It opens the sentence for you to read before it goes, and puts
 it into the other agent's prompt **without an Enter**.
 
+### What is true about a session, under its title bar
+
+The `i` beside a terminal's name opens a strip of five facts — open by default, and one press
+closes it on every terminal at once:
+
+```
+[model Opus 5] [tmux ~/argus] [codex ~/phd_thesis] [desk ~/test_argus] [values Trading]
+```
+
+| | |
+|---|---|
+| **model** | what the agent says it is running. Nothing outside it can know: the process is called `claude` whatever is behind it, and a model named in a config is the one it started with rather than the one `/model` chose since |
+| **tmux** | where tmux sees the session, which for an agent is where it was launched. Shown only when it disagrees with the next one — when they agree, one chip carries both |
+| **the agent's name** | where the agent itself says it is working. `claude:` and `codex:` rather than "process", because on a desk holding both that is the distinction that matters |
+| **desk** | the folder this desk opens in — what a browser lands on and what `{folder}` fills in |
+| **values** | the set of placeholders this desk fills from |
+
+The folders are places you can go: press one and a file browser opens there; press *values*
+and the placeholder set opens. Only the agent's folder is ever coloured — green when it
+agrees with the desk, amber when it does not — because that is the one a prompt full of
+`{folder}` will act on.
+
+Which agent is in a pane is worked out from the terminal itself rather than from
+`pane_current_command`, which reports the pane's *first* process: a Codex started through its
+npm shim is `node`, with the real binary two processes down. The command name is matched, or
+the program a wrapper was pointed at — and only by basename, so a folder called
+`codex-andrea` in a `vim` command line is not an agent.
+
 ### An agent that moves without moving
 
 The folder on a terminal's title bar is **the pane's process directory** — what tmux reports
