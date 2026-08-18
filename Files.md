@@ -22,6 +22,11 @@ started with `--allow-write`.
   at. The star pins *the folder you are in*; the ✕ on a row removes that row.
 - **Two panes** side by side, and the second pane is the default destination for a move or
   a copy.
+- **Drag a row where you want it.** Onto the other pane, or onto any folder you can see —
+  in either pane, including the one you are dragging from. The folder under the pointer
+  wins over the pane behind it, which is the commonest move there is and the one every
+  file manager has done since 1984. What is under the pointer is outlined, and the chip
+  travelling with the row says what will happen when you let go.
 - A listing **notices files it did not create**: a job writing output from tmux never
   passes through Argus, so the folder is re-read every few seconds and redrawn only when
   something actually changed. Trees are left to the ↻ button — re-running one would close
@@ -32,6 +37,19 @@ started with `--allow-write`.
 Rename, move, copy, delete, new folder, upload. Nothing is ever overwritten silently: a
 name that already exists is refused rather than replaced, and a delete of a non-empty
 folder has to be confirmed.
+
+**Three of them are on the row itself** — copy the path, rename, delete. Everything else
+lives behind the ⋮, which is right for moving, copying and downloading: you do those
+thinking about it. These three are not those. They are what you do to the thing you are
+already looking at, and going through a sheet to reach them is three taps for a two-tap
+thought.
+
+Only where there is a pointer. On a phone, three targets in a row is a lottery, and the ⋮
+is one honest target with all of it behind it.
+
+**Copying says that it copied.** The clipboard button becomes a tick for a moment, because
+a button that copies and then looks exactly as it did is a button you press again to be
+sure. Same everywhere a path is copied — the address bar, the link tray, a desk's link.
 
 **Uploading** takes drag-and-drop onto a pane, or the ↑ button. Files are streamed to a
 dotted part-file and renamed into place only once complete, so an interrupted upload never

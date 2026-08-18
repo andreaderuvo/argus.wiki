@@ -16,7 +16,18 @@ Settings is the sliders icon in the header.
 | tmux configuration | edit `~/.tmux.conf` and hand it to every session |
 | Open on another device | a QR code with the address and the token |
 
-## Seven groups, not one list
+## Getting to one of them
+
+The screen has grown to nine groups and forty-odd rows, and the way to a setting was to
+scroll and read headings. Two things fix that, and neither is a redesign:
+
+- **The headings are chips at the top.** Press one and you are at that group. They are
+  built from the finished page rather than from a list kept beside it, so a group added
+  next month appears up there without anybody remembering to add it.
+- **A box that hides what does not match.** Type `pdf`, or `token`, or `enter`, and what
+  is left is the rows that say it — with any heading left holding nothing hidden too.
+
+## Nine groups, not one list
 
 Settings is grouped by the question you arrived with rather than by the order things were
 built:
@@ -29,8 +40,29 @@ built:
 | **Documents** | line wrapping, which PDF viewer, and how a PDF you have not read before opens. |
 | **Interruptions** | the sound, and the one button that wires your agents to ring. |
 | **Placeholders** | how one is written, whether typing one in a session expands it, whether a prompt may take a value from another set. |
+| **Sending** | the pause before the Enter that follows a prompt, and a switch for pressing it twice. |
 | **Devices** | a token per device, when it was last used, and revoking one on its own. Only visible to the token from the config. |
-| **This copy** | the version, and whether a newer one exists. |
+| **This copy** | the version, whether a newer one exists, and emptying the journal. |
+
+### The pause before the Enter
+
+A prompt is written into the session and the return follows it as a **separate write**, a
+moment later. That gap is the setting, and it exists because an input box does not read
+lines, it reads writes: a box that gathers a paste takes everything arriving in one read as
+part of the paste, so a return sent along with the text lands *in* the box and the prompt
+sits there, complete and unsent.
+
+Half a second suits every agent tried here. Nothing is lost by making it longer — the text
+is already in front of the agent — and *Press Enter twice* is there as a last resort for a
+box that still will not take it. It is off, and worth leaving off: a return pressed a
+second time is also a return pressed on whatever dialog the first one opened.
+
+### Emptying the journal
+
+*This copy* → **Clear the journal**, with a choice of how much: everything, or only what is
+older than a day, two days, or a week. It says how many entries went. The journal is what
+tells you whether anybody has been in, so it is deliberately not something that empties
+itself on a schedule you forgot you set — see [Security](Security#the-journal).
 
 ### Which PDF viewer
 

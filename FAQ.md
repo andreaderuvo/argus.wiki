@@ -64,6 +64,18 @@ down, because two agents bouncing a change between them for six hours unattended
 novel way to spend money rather than a feature. [Two agents on one job](Two-agents) has
 the lot, including what it deliberately will not do.
 
+## Can a prompt press Enter for me?
+
+Yes — a prompt carries a ↵ mark if it should send itself, and the ones that hand work over
+deliberately do not: what to do with a handover is the point of handing it over.
+
+The return goes as a **separate write** half a second after the text, which sounds like a
+detail and is the whole thing. An input box does not read lines, it reads writes: a box
+that assembles a paste treats everything arriving in one read as part of the paste, so a
+return sent along with the text lands in the box and the prompt sits there unsent. Claude
+Code submits it anyway, Codex does not, and that difference was the bug. The gap is in
+Settings if one of your agents wants longer.
+
 ## Why does typing in the terminal duplicate letters on my phone?
 
 That is [xterm.js #3600](https://github.com/xtermjs/xterm.js/issues/3600) and it is not

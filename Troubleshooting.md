@@ -32,6 +32,20 @@ it, the link says so rather than opening a dead tab.
 In a terminal Ctrl+C is SIGINT and has to stay SIGINT. Use the **⧉** button: it takes the
 browser selection, or tmux's paste buffer when there is none.
 
+## A prompt lands in the agent's box but does not send
+
+It should not any more — but if it happens, it is nearly always the pause. The text goes in
+one write and the return follows in another, and an agent that assembles a paste needs a
+gap between the two or it takes the return as more of the paste.
+
+*Settings* → *Sending* → **Pause before the Enter**. Half a second suits everything tried
+here; make it longer for an agent that wants longer. **Press Enter twice** is the last
+resort, and it is off on purpose: a second return also answers whatever dialog the first
+one opened.
+
+If the prompt is not meant to send itself, there is nothing wrong — a prompt sends itself
+only when it carries the ↵ mark, which is set where the prompt is written.
+
 ## Ctrl+B does nothing
 
 On a phone there is no Ctrl, and Firefox keeps Ctrl+B for its bookmarks sidebar. Use the
@@ -54,6 +68,13 @@ work perfectly well without it — but everything about sessions is dead until y
 If it does say a version, that line is worth quoting in a bug report: `capture-pane -p`
 crashes the server outright on some 3.3a builds, and more than one oddity here has turned
 out to be the tmux version rather than Argus.
+
+## A shortcut opens something while I am reading
+
+Every default now takes Ctrl — `Ctrl+F` for Files, `Ctrl+G` for Windows — because a bare
+letter fires anywhere that is not a terminal or a text box, and a listing, a document and
+the journal are none of those. If yours are still bare letters, they are the ones you set:
+open the list with `?` and *Put the original keys back*.
 
 ## The terminal keeps resizing under me
 

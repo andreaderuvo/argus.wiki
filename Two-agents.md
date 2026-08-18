@@ -103,9 +103,9 @@ different problems. A question costs one round; a wrong guess costs the afternoo
 Three rules make it work, and all three are written into the top of the file itself, so an
 agent that reads it cold needs nothing else:
 
-- **A turn is finished only when it says so.** The `<!-- /turn -->` line is the difference
-  between "they have said their piece" and "they are halfway through typing it". Act only on
-  a finished turn; otherwise wait sixty seconds and read again.
+- **A turn is finished only when it says so.** The `@END` line is the difference between
+  "they have said their piece" and "they are halfway through typing it". Act only on a
+  finished turn; otherwise wait and read again.
 - **Append, never rewrite.** One command per turn — heading, text and end line together — so
   nothing is lost when both write at once.
 - **There is a deadline**, in the first turn. Two agents who cannot agree will not start

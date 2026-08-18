@@ -49,10 +49,32 @@ It answers two questions, and it is ruled into two to say so. On the left, flat,
 **on the desk**: Session, Windows, Links, Prompts, Browser — the ones that open a window or
 count what is already there. Then a divider, and on the right the ones that say **how it is
 arranged**, gathered into controls rather than left loose: `Grid │ Columns │ Rows` and
-`Keep │ Mine`.
+`Custom │ 🖫`.
 
 Nine items of equal weight in a flat row read as an undifferentiated list, and on a phone
 whichever ones happened not to fit scrolled away. Now what scrolls off is a whole group.
+
+#### The arrangement that is yours
+
+**Custom** is a fourth arrangement beside the three the machine picks, and it behaves like
+them: press it and you are in it, and it stays lit while you are. It restores the desk
+rather than only the geometry — a window closed since comes back, a window opened since
+goes away, the one you were working in comes back on top — with six seconds to undo it.
+
+Saving is the smaller button held inside the same control, because saving is not a fourth
+way to arrange a desk; it is something you do *to* this one. It writes down what is on
+screen, over whatever was there before, and goes out when there is nothing to write —
+when what you are looking at is already what is saved.
+
+**A dot on the corner means there is something saved here**, which is the question you ask
+from across the room. Nothing saved: Custom is dimmed and the save button is the only live
+thing in the control. Saved but you have moved on: outlined, with the dot. Saved and you
+are in it: lit, and the tiling button goes out, because two claims of "this is the
+arrangement you are in" would be one too many.
+
+It was two buttons of equal weight, Keep and Mine, and equals raise a question the toolbar
+could not then answer: press Grid, then Keep, and Grid is still lit while the thing you
+just saved sits behind a button that looks exactly as it did a moment ago.
 Below 560px wide the tiling buttons drop their words — their icons *are* the drawing of a
 grid, of columns, of rows — which buys back more than the outlines cost: measured, 750px of
 toolbar on a 390px phone against 802px before any of it.

@@ -262,8 +262,35 @@ Each folder carries **Add here** (which asks for the name before the message exi
 rather than taking them along. The box under an open message says which folder it is in;
 type another name and it moves there.
 
-In the window on the desk the groups come first and only the prompts inside the one you
-picked are shown; with a single group there is nothing extra to look at.
+#### The window on the desk
+
+The screen is for writing prompts; the window is for using them, and everything about it is
+shaped by that.
+
+**Everything starts shut.** Groups, prompts, placeholder lists — a window three hundred
+pixels wide holding forty open rows is a window you scroll rather than read. What you open
+stays open while the window is there.
+
+**Counts sit beside the names**, so a shut group still says how much is in it, and a prompt
+says how many placeholders it will fill before you open it.
+
+**A ↵ beside a prompt means it sends itself** — it is a mark, not a button. It says what
+will happen when you press the row; it is not a second thing to press.
+
+**Send to more than one session at once.** The chips at the top say where a prompt is
+going, and you tap them on and off: two agents, three, or one. Sending the same instruction
+to a pair is the ordinary case with two agents on one job, and doing it twice by hand was
+the sort of thing you notice you are doing on the fourth round.
+
+**Placeholder values can be edited in place.** Open a prompt and it lists what it takes and
+what each one is worth on this desk right now; a value is a box, and typing in it writes
+the set. A prompt that needs a name you have not filled in is a prompt you want to fix
+where you noticed it, not two screens away.
+
+**Ordering is not here.** Groups and prompts are dragged into order on the Prompts screen
+and nowhere else: this window is where you send from, in a hurry, and a list whose rows can
+be picked up is a list where a press that travels three pixels moves something instead of
+sending it.
 
 Which one comes up when you open the sheet is **the one you last sent from that
 session**. That is how a referee's outward and return sentences sort themselves out
@@ -329,10 +356,20 @@ the box and goes across written as `{like_this}`, where you or the agent will no
 
 And the sheet shows **what will actually be typed**, filled in, before anything is sent.
 
-### Where this stops, and what carries on
+### Sending, and the Enter
 
-Sending a baton is a deliberate act and stays one: it goes into the other agent's prompt
-without an Enter, and you decide.
+A prompt goes into the other agent's box and, unless it is marked with ↵, stops there: what
+to do with it is the point of handing it over.
+
+For the ones marked to send themselves, the return is a **separate write** half a second
+later, and that detail is the whole of why it works. An input box does not read lines, it
+reads writes: a box that assembles a paste treats everything arriving in one read as part
+of the paste, so a return sent along with the text lands in the box and the prompt sits
+there, complete and unsent. Claude Code submits it anyway; Codex does not — which is what
+"on one it starts by itself and on the other I have to press Enter" was. The pause is in
+Settings if an agent of yours wants longer.
+
+### Where this stops, and what carries on
 
 The round trip *can* run on its own, but only in one place and only if you ask for it —
 the reviewing pattern on [Two agents on one job](Two-agents), where a `VERDICT: REDO` can
