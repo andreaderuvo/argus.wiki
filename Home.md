@@ -21,6 +21,9 @@ your phone. Nothing to install inside the agent: if it runs in a terminal, it wo
 - [Settings and languages](Settings-and-languages)
 - [Security](Security) — what protects it, and what does not
 - [Troubleshooting](Troubleshooting) — the things that surprise people
+- [Everything it does](Everything-it-does) — the whole catalogue, one page, searchable
+- [The API](The-API) — the browser is one client of it, not a privileged one
+- [Development](Development) — the tests, the three scripts, the vendored code
 
 ## What it is
 

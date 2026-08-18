@@ -23,4 +23,9 @@
 
 - [Troubleshooting](Troubleshooting)
 
+**All of it**
+- [Everything it does](Everything-it-does)
+- [The API](The-API)
+- [Development](Development)
+
 [github.com/andreaderuvo/argus](https://github.com/andreaderuvo/argus)
