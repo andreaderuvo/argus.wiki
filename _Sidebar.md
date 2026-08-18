@@ -14,6 +14,7 @@
 - [The machine](The-machine)
 - [The journal](Security#the-journal)
 - [Notifications](Notifications)
+- [What each agent can do](Agents)
 - [Keyboard shortcuts](Keyboard)
 
 **Setting it up**
