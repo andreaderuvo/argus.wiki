@@ -171,6 +171,44 @@ The button is in the title bar of every terminal, and it lights up when that ses
 bell says it has finished. It opens the sentence for you to read before it goes, and puts
 it into the other agent's prompt **without an Enter**.
 
+### An agent that moves without moving
+
+The folder on a terminal's title bar is **the pane's process directory** — what tmux reports
+as `#{pane_current_path}`, which is `/proc/<pid>/cwd` of whatever is running in that pane.
+For a shell that is exactly right: `cd` really does `chdir()`, and the mark follows within
+ten seconds.
+
+For an agent it is right and useless. Claude Code and Codex run your commands in children
+and keep their own idea of where they are; the agent's own process never calls `chdir()`, so
+it stays where it was started whatever it is working on. Measured: a `claude` started in
+`/tmp/agente-qui` reports that path from both `pane_current_path` and `/proc/<pid>/cwd`, and
+nothing at the tmux level can see otherwise, because nothing has changed.
+
+So whatever *does* know can write it down, and Argus will believe it:
+
+```bash
+tmux set -p @argus_cwd /the/folder      # -p: this pane only
+```
+
+Claude Code can do that on every turn, from its own status line hook, which is handed the
+live directory and inherits `$TMUX_PANE`. In `~/.claude/settings.json`:
+
+```json
+{ "statusLine": { "type": "command", "command": "~/.claude/where.sh" } }
+```
+
+```bash
+#!/bin/bash
+# Tell tmux where this agent is actually working, and print a status line while we are here.
+read -r payload
+dir=$(printf '%s' "$payload" | python3 -c 'import json,sys; print(json.load(sys.stdin)["workspace"]["current_dir"])')
+[ -n "$TMUX_PANE" ] && tmux set -p -t "$TMUX_PANE" @argus_cwd "$dir"
+printf '%s' "${dir/#$HOME/~}"
+```
+
+With nothing set, the pane's own directory is used, which is the honest answer rather than a
+guessed one.
+
 ### Which folder it points at
 
 `{folder}` in the sentence is **the sending session's own working directory**, the one
