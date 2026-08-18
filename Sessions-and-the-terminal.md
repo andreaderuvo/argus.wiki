@@ -353,6 +353,10 @@ what each one is worth on this desk right now; a value is a box, and typing in i
 the set. A prompt that needs a name you have not filled in is a prompt you want to fix
 where you noticed it, not two screens away.
 
+**What you leave open stays open.** Which groups and which prompts are unfolded is
+remembered across a reload — it is a place in a library rather than a mood, and shutting
+everything makes the third prompt in the fourth group a hunt again.
+
 **Ordering is not here.** Groups and prompts are dragged into order on the Prompts screen
 and nowhere else: this window is where you send from, in a hurry, and a list whose rows can
 be picked up is a list where a press that travels three pixels moves something instead of

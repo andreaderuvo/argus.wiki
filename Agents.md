@@ -41,7 +41,22 @@ working elsewhere still reported its start directory from both `pane_current_pat
 
 The only cure is the agent saying so, and Claude Code has the place to say it: its status line
 hook is handed `workspace.current_dir` on every turn, and the script Argus installs writes
-that into a tmux pane option (`@argus_cwd`) that Argus prefers over anything it can observe.
+that into a tmux pane option that Argus prefers over anything it can observe. Three options,
+in fact, and each is a thing nothing outside the agent can work out:
+
+| | |
+|---|---|
+| `@argus_cwd` | the folder it considers current |
+| `@argus_model` | the model it is running — the process is called `claude` whatever is behind it, and a model named in a config is the one it *started* with |
+| `@argus_agent` | its own name, which matters on a board: a tile has no process tree to read and no business running `ps` on somebody else's machine |
+
+Anything can write them — `tmux set -p @argus_cwd /the/folder` — so a wrapper script or a
+shell prompt can do for another agent what the hook does for Claude Code.
+
+**They reach a board too.** [Panoptes](https://github.com/andreaderuvo/panoptes) shows the
+agent's name on the session chip and the model in its tooltip, taken from what the session
+declared and never inferred: what a session says is what a tile shows, and one that says
+nothing shows nothing.
 
 Codex has no equivalent, so its window shows where it started and says "started in" rather
 than pretending. See [Sessions and the terminal](Sessions-and-the-terminal#an-agent-that-moves-without-moving).
