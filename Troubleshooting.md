@@ -71,10 +71,11 @@ out to be the tmux version rather than Argus.
 
 ## A shortcut opens something while I am reading
 
-Every default now takes Ctrl — `Ctrl+F` for Files, `Ctrl+G` for Windows — because a bare
-letter fires anywhere that is not a terminal or a text box, and a listing, a document and
-the journal are none of those. If yours are still bare letters, they are the ones you set:
-open the list with `?` and *Put the original keys back*.
+Every default now takes two modifiers — `Ctrl+Alt` for the screens down the side,
+`Ctrl+Shift` for the desk you are on — because a bare letter fires anywhere that is not a
+terminal or a text box, and a listing, a document and the journal are none of those. If
+yours are still bare letters, or single-Ctrl ones the browser eats, they are what an older
+version set: open the list with `?` and *Put the original keys back*.
 
 ## The terminal keeps resizing under me
 
