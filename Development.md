@@ -23,6 +23,8 @@ Vendored under `static/vendor/`, unmodified, each keeping its own copyright head
 - [xterm.js](https://github.com/xtermjs/xterm.js) 6.0.0 — MIT
 - [marked](https://github.com/markedjs/marked) 18.0.7 — MIT
 - [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 2.0.4 — MIT
+- [highlight.js](https://github.com/highlightjs/highlight.js) 11.12.0 — BSD-3-Clause, the ESM
+  build: the core and 27 languages, imported only when a file of code is opened
 
 Optional at runtime: [pandoc](https://pandoc.org) for Word documents, and `pdftotext`
 (poppler) to search inside PDFs. Without either, those files still open — they are just

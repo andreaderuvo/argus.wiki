@@ -34,6 +34,38 @@ Saving from the viewer keeps the real name. Files served to be *read* rather tha
 carry `Content-Disposition: inline` with their filename, or the browser's own save button
 names every download after the URL — which is how everything used to arrive as `file.pdf`.
 
+## Code, coloured
+
+A file of code opens coloured — 27 languages, chosen from the name — and the highlighter is
+**loaded the first time you open one**, never before: somebody who reads logs and markdown
+all day pays nothing for it, and the app's first paint is unchanged. It is vendored like
+everything else here, so nothing reaches a CDN.
+
+Two limits, both deliberate. Above 260KB of text the file stays plain: highlighting it takes
+longer than reading it does, and a frozen tab is worse than grey code. And the colours are
+this app's, not a theme downloaded with the library — a borrowed theme brings its own
+background and its own greens, and two palettes in one window is a collage.
+
+## Which viewer, by extension
+
+The guess is: markdown rendered, code coloured, everything else plain. It is right nearly
+always, and wrong exactly where it matters to the person it is wrong for — a `.log` that is
+really JSON, a `.txt` that is a config, a `.md` you want to read as source because it is a
+template.
+
+So it is only a default. *Settings → Documents → **Which viewer, by extension*** takes a row
+per extension you disagree about:
+
+| | |
+|---|---|
+| `auto` | let Argus decide, which is the behaviour above |
+| `code` | colour it, whatever it is called |
+| `plain` | text, and nothing else |
+| `markdown` | render it |
+
+An empty row waits at the bottom: adding one is typing, not finding a button. The ✕ forgets
+a row and puts that extension back to `auto`.
+
 ## PDFs, and keeping your place
 
 Argus **draws PDFs itself**, with pdf.js, rather than handing them to the browser's viewer.

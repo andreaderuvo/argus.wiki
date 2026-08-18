@@ -37,7 +37,7 @@ built:
 | **Go to** | the keyboard list, the tmux configuration, prompts and placeholders, the QR code for another device, and the language. Not settings — doors. They are first because three of them are why people open this screen. |
 | **Look** | the theme. |
 | **Files** | hidden files, the sidebar, split panes, tree view, whether a file opened from a desk stays in the desk. |
-| **Documents** | line wrapping, which PDF viewer, and how a PDF you have not read before opens. |
+| **Documents** | line wrapping, which viewer each extension gets, which PDF viewer, and how a PDF you have not read before opens. |
 | **Interruptions** | the sound, and the one button that wires your agents to ring. |
 | **Placeholders** | how one is written, whether typing one in a session expands it, whether a prompt may take a value from another set. |
 | **Sending** | the pause before the Enter that follows a prompt, and a switch for pressing it twice. |

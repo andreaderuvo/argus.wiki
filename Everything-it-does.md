@@ -266,6 +266,12 @@ services.</sub>
 
 ### Documents
 
+- **Code is coloured** — 27 languages, chosen from the file's name, with the highlighter
+  vendored and loaded the first time you open one rather than on every visit. Above 260KB it
+  stays plain, because highlighting a file that size takes longer than reading it.
+- **Which viewer an extension gets is a setting**: markdown rendered, code coloured, the
+  rest plain is only the default, and a `.log` that is really JSON can say so.
+
 - **Markdown** rendered, with a source toggle, and the figures beside it on disk shown
   where they belong — `![](results/plot.png)` resolves against the document's own folder.
 - **PDFs are drawn by Argus**, with pdf.js, and **open where you left them** — the page,
