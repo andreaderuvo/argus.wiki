@@ -57,10 +57,12 @@ C for columns and R for rows are the obvious letters and both are spoken for —
 is the element picker, Ctrl+Shift+R is a hard reload — so J and K, where a vim hand already
 is.
 
-**AltGr** is understood too, and is not the default. It is genuinely the one modifier nobody
-has claimed, and it is also not one key: Linux sends `AltGraph`, Windows sends Ctrl+Alt, and
-some keyboards have none. Press it in the list and it records `altgr+…`, so a keyboard that
-sends it cleanly can have it in five seconds.
+**AltGr was tried and taken out.** It is the one modifier no browser has claimed, and it is
+also not one key — Linux sends `AltGraph`, Windows sends Ctrl+Alt, some keyboards have none —
+so reading it meant dropping the ctrl and alt reported alongside it, and an ordinary Ctrl+Alt
+shortcut could have stopped working on a keyboard where right-Alt is AltGr. It could not be
+tested either: that modifier cannot be produced by anything except a real key. Three
+modifiers it is.
 
 Two ways to a desk by number is not indecision: Ctrl+1…9 belongs to the browser's tabs and
 Ctrl+Shift+1…9 does not, while Alt+1…9 is free nearly everywhere — between them, one of the
