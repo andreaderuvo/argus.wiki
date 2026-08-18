@@ -25,6 +25,12 @@ Vendored under `static/vendor/`, unmodified, each keeping its own copyright head
 - [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 2.0.4 — MIT
 - [highlight.js](https://github.com/highlightjs/highlight.js) 11.12.0 — BSD-3-Clause, the ESM
   build: the core and 27 languages, imported only when a file of code is opened
+- [pdf.js](https://github.com/mozilla/pdf.js) 4.10.38 — Apache-2.0, the build Argus draws
+  every PDF with
+- [mermaid](https://github.com/mermaid-js/mermaid) 11.16.1 — MIT, the minified ESM build with
+  its chunks and without its source maps: 3.7MB on disk and none of it fetched until a
+  document with a ```mermaid fence in it is opened, at which point the entry and the chunks
+  for that one kind of diagram are what load
 
 Optional at runtime: [pandoc](https://pandoc.org) for Word documents, and `pdftotext`
 (poppler) to search inside PDFs. Without either, those files still open — they are just

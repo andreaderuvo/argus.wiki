@@ -5,6 +5,8 @@ Everything opens where it is, rather than being downloaded first.
 - **Markdown** rendered, with a toggle to see the source — and **the figures next to it on
   disk are shown**: `![](results/plot.png)` resolves against the document's own folder and
   is fetched like any other file, so the jail still decides what can be read.
+- **```mermaid diagrams drawn**, not left as three lines of arrows in a grey box — see
+  below.
 - **PDF** drawn by Argus itself, so it opens where you left it and page width means page
   width — see below. A finder folds into a button over the page: the browser's Ctrl+F
   searches the page *around* a document, and a phone has no Ctrl+F at all.
@@ -45,6 +47,31 @@ Two limits, both deliberate. Above 260KB of text the file stays plain: highlight
 longer than reading it does, and a frozen tab is worse than grey code. And the colours are
 this app's, not a theme downloaded with the library — a borrowed theme brings its own
 background and its own greens, and two palettes in one window is a collage.
+
+## Diagrams in a document
+
+A fenced block whose language is `mermaid` is a diagram everywhere else it is read — GitHub,
+GitLab, the editor it was written in — and here it used to be its own source in a grey box,
+which is the one place a reader was worse off than running `cat` on the file. Now it is
+drawn: flowcharts, sequences, state, class, ER, gantt, pie, git graphs, and the rest of what
+mermaid 11 knows.
+
+Three things about how:
+
+- **It wears this app's palette**, not mermaid's own dark and light themes: the same two
+  greens, the same greys, the same lines as the document around it. And it *follows a theme
+  switch* — the colours are written into the drawing rather than read from a variable, so
+  changing theme redraws every diagram on screen rather than leaving a black box on a white
+  page.
+- **Loaded only when a document actually has one.** It is by far the largest thing vendored
+  here, and the overwhelming majority of documents are not diagrams. Nothing reaches a CDN,
+  as with everything else in `static/vendor/`.
+- **A diagram that will not parse stays as its source**, with one line under it saying what
+  the parser objected to. Hiding it would lose the very text you are trying to fix, and
+  mermaid's own red error box is not put on the page.
+
+Labels go through mermaid's sanitiser (`securityLevel: strict`): no scripts, and no click
+handlers, in a document somebody else wrote.
 
 ## Which viewer, by extension
 
