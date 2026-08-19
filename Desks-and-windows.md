@@ -114,10 +114,12 @@ toolbar on a 390px phone against 802px before any of it.
   for six seconds.
 
   The desk's **⋮** menu carries the same two, and **Forget the saved arrangement** as well.
-- **A narrow window folds its title bar.** Below about 340px wide, the buttons move into
-  a **⋯** and only the name, that and Close are left — which is what a phone always needs
-  and what a small window on a big screen needs just as much. The menu is read off the bar
-  itself, so a window carrying buttons of its own needs no special case.
+- **A narrow window folds its title bar.** Below 520px wide, the buttons move into a **⋯**
+  and the name, the `i`, that and Close are left — which is what a phone always needs and
+  what a small window on a big screen needs just as much. It was 340px once, which on a
+  phone never triggered at all: a window there is about 380 wide, so nine buttons stayed on
+  the bar and ate the session's name. The menu is read off the bar itself, so a window
+  carrying buttons of its own needs no special case. See [On a phone](On-a-phone).
 - **Opening something that is already open raises it.** Click a path whose file is already
   in a window and that window comes to the front and flashes, instead of nothing at all
   happening because it was behind three others. Nothing is duplicated.

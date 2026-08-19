@@ -187,6 +187,12 @@ services.</sub>
   instruction reaches two agents, or three, in one press — the ordinary case with two
   agents on one job, and something you notice you are doing by hand on the fourth round.
 
+  **Star the ones you use.** A library grows into folders, and folders are where a thing is
+  *kept* rather than where you reach for the four prompts you send forty times an afternoon —
+  which are, always, in three different groups. A star on the Prompts screen puts a prompt in
+  one line at the top of every desk's Prompts window: flat, without its group, open unless you
+  shut it. It stays in its folder too; starring is a shortcut, not a move.
+
   **It opens shut and says how much is in it.** Groups, prompts and their placeholder
   lists all start collapsed, with a count beside each name, because a window three hundred
   pixels wide holding forty open rows is a window you scroll rather than read. What you
@@ -274,6 +280,10 @@ services.</sub>
 
 - **Markdown** rendered, with a source toggle, and the figures beside it on disk shown
   where they belong — `![](results/plot.png)` resolves against the document's own folder.
+- **```mermaid fences are drawn**, in this app's palette rather than mermaid's own themes,
+  and they follow a theme switch. Loaded only when a document actually has one: it is the
+  largest thing vendored here and most documents are not diagrams. One that will not parse
+  keeps its source, with a line saying what the parser objected to.
 - **PDFs are drawn by Argus**, with pdf.js, and **open where you left them** — the page,
   the scroll position to the pixel, the zoom you chose, across reloads and across days. The
   browser's own viewer cannot do this and never could: measured, it says nothing at all

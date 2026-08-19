@@ -132,6 +132,31 @@ Not really. One token, one machine, one person's work. Two browsers can attach t
 session — tmux allows that, and they will fight over the window size unless one of them
 locks — but there are no accounts and no per-user anything.
 
+## Does it draw mermaid diagrams in a markdown file?
+
+Yes. A fenced block whose language is `mermaid` is drawn, in this app's palette rather than
+mermaid's own themes, and it redraws when you switch theme. The library is vendored like
+everything else and loaded only when a document actually has a diagram in it.
+
+If one does not appear: reload the page — `app.js` is fetched when the page loads, so an old
+tab keeps running yesterday's copy however many times the server is restarted. If after a
+reload you see neither the diagram nor a line saying **the diagram library did not load**,
+the copy you are looking at is older than this feature.
+
+## My phone will not offer to install it. Can I have two Argus apps installed at once?
+
+Two, or ten. A browser identifies an installed app by its origin — scheme, host and port — so
+each machine is its own app and installing one has nothing to do with the others. Since each
+manifest now carries the address it was asked for, they are told apart on the home screen
+instead of being three icons called Argus.
+
+Being *offered* is a different matter: a browser decides on its own, decides once, and Safari
+never offers at all. So the offer is a button — *Settings → Go to → **Install it on this
+device*** — which also reports the three things it can check (a secure origin, a running
+service worker, a manifest that arrives) and, if all three are fine, says that the browser has
+simply made up its mind and where its own install command lives. See
+[On a phone](On-a-phone#installing-it).
+
 ## Which browsers?
 
 Anything current. Chrome, Firefox and Safari are all used; the terminal is xterm.js and

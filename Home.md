@@ -17,6 +17,7 @@ your phone. Nothing to install inside the agent: if it runs in a terminal, it wo
 - [Notifications](Notifications) — being told when it has finished, or when it wants you
 - [What each agent can do](Agents) — the matrix: who rings, who can say where it is
 - [Keyboard shortcuts](Keyboard) — the keys, and how to change them
+- [On a phone](On-a-phone) — the drawer, the window sheet, and what a thumb can reach
 - [The machine](The-machine) — health, disks, listening ports
 - [tmux configuration](tmux-configuration) — editing it from the app, safely
 - [Settings and languages](Settings-and-languages)

@@ -16,6 +16,7 @@
 - [Notifications](Notifications)
 - [What each agent can do](Agents)
 - [Keyboard shortcuts](Keyboard)
+- [On a phone](On-a-phone)
 
 **Setting it up**
 - [tmux configuration](tmux-configuration)
