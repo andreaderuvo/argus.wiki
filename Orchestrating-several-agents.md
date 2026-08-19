@@ -1,35 +1,70 @@
 # Orchestrating several agents
 
 Argus does not ship an orchestrator and is not going to. What it ships is the substrate one is
-made of — start a thing, see who is there, hand a sentence over, ring a person — and three
-worked examples in [`scripts/`](https://github.com/andreaderuvo/argus/blob/master/scripts), each about two hundred commented lines, each **run against real
-tmux before being committed**. Copy one and change the middle.
+made of — start a thing, see who is there, hand a sentence over, ring a person — a **framework**
+that owns the plumbing, and three worked examples that are twenty lines each because of it.
 
-The reason for examples rather than a feature: every orchestrator anybody actually wants is
-shaped like their work. A fan-out for one person is a review pipeline for another and a nightly
-sweep for a third, and a product that guesses which produces a wizard with nine options. Forty
-lines of Python you can read is a better answer than a wizard.
+## The framework
+
+[`tools/argus_orchestra.py`](https://github.com/andreaderuvo/argus/blob/master/tools/argus_orchestra.py). One standard-library file, beside the
+client, importable or copyable.
+
+```python
+from argus_orchestra import Orchestra
+
+o = Orchestra("~/work/api")
+
+tries = o.fan_out(["a cache in front of the query", "an index on the join column"],
+                  say="Try this approach: {each}",
+                  worktree="try/{each}",
+                  until="RESULT.md")
+
+o.step(name="judge", until="DECISION.md",
+       say=f"Read these and say which to keep:\n{tries.files}")
+o.report()
+```
+
+That is a whole orchestration. It used to be two hundred lines, and the two hundred were all
+plumbing — which is the point: `argus_client.py` gives you the *verbs*, and that was enough to
+write an orchestrator and not enough to stop every orchestrator rewriting the same machinery.
+
+**What the framework owns**
+
+| | |
+|---|---|
+| **the contract** | you write `until="RESULT.md"` and the prompt gains *"when it is written, run `argus-say ring --why done --session <its own name>`"*. That sentence has to name the right session, in every prompt, every time, and it is the thing everyone gets wrong. |
+| **the waiting** | one implementation of *bell wakes it, file decides it*, with the deadline checked inside the stream and a look at the disk every ten seconds — because an agent that writes its result and forgets to ring is explicitly not a failure. |
+| **the names** | slugs, an optional `prefix`, and every name checked against what is already running **before anything starts**. |
+| **the worktrees** | one checkout per idea, on its own branch, the prefix reaching the branch too so two runs never fight over one path. |
+| **what comes back** | `tries.files`, `tries.done`, `tries.lost`; `Result.says("ALL GREEN")`, `Result.split_by("backend:", "frontend:")`. |
+| **the rehearsal** | `run=False` types every prompt in and leaves the return to you — once, rather than reimplemented per script. |
+
+**What it deliberately does not own.** It is ordinary Python: a `while` is a `while` and an `if`
+is an `if`. It is blocking on purpose — `fan_out` starts N agents and returns when they are
+done — so a script reads top to bottom and a conditional loop is a `for`, not a feature request.
+That is why `fullstack.py` below can exist at all.
 
 ## The three shapes
 
 | | |
 |---|---|
-| **[`orchestra.py`](https://github.com/andreaderuvo/argus/blob/master/scripts/orchestra.py)** | *N attempts at the same problem, then a judge.* One git worktree per idea so they never edit one checkout, an agent in each, and a fourth reading the results to say which won. |
-| **[`referee.py`](https://github.com/andreaderuvo/argus/blob/master/scripts/referee.py)** | *N pairs of eyes on the same artefact, then an editor, then a rebuttal.* Four referees with four different lenses on a paper, an editor who reconciles them, and — with `--rebuttal` — an author agent that answers the decision. |
-| **[`fullstack.py`](https://github.com/andreaderuvo/argus/blob/master/scripts/fullstack.py)** | *Roles that stay alive and hand work to each other in order.* A backend, a frontend and a tester in one checkout: nobody builds against an API that has not been described, and the tester's failures go back to whichever side owns them, up to a cap. |
+| **[`orchestra.py`](https://github.com/andreaderuvo/argus/blob/master/scripts/orchestra.py)** | *N attempts at the same problem, then a judge.* One worktree per idea so they never edit one checkout, an agent in each, and one more reading the results. |
+| **[`referee.py`](https://github.com/andreaderuvo/argus/blob/master/scripts/referee.py)** | *N pairs of eyes on the same artefact, then an editor, then a rebuttal.* Four referees with four different lenses, an editor who reconciles them, and — with `--rebuttal` — an author who answers. |
+| **[`fullstack.py`](https://github.com/andreaderuvo/argus/blob/master/scripts/fullstack.py)** | *Roles that stay alive and hand work to each other in order.* A backend, a frontend and a tester in one checkout, with a capped loop: the tester's failures go back to whichever side owns them. |
 
 ```bash
 python3 scripts/orchestra.py --repo ~/work/api \
     --try "a cache in front of the query" --try "an index on the join column"
 
-python3 scripts/referee.py --paper ~/work/cgdist-paper --rebuttal
+python3 scripts/referee.py --paper ~/work/paper --rebuttal
 
 python3 scripts/fullstack.py --repo ~/work/shop --task "saved baskets, endpoint and page"
 ```
 
 Every one takes `--no-run`, which types each prompt into its agent and **leaves the return to
-you**. Run them that way first: you see exactly what each agent was told, and nothing starts
-working until you press Enter.
+you**. Run them that way first: you see exactly what each agent was told — the contract
+included — and nothing starts working until you press Enter. `--watch` puts each session on
+your desk as it starts.
 
 ## Actually running one
 
@@ -80,10 +115,10 @@ started it goes back to its own work, and neither is waiting on the other. Tell 
 in its `CLAUDE.md` and it will reach for it.
 
 **When the names are taken.** Every script uses fixed session names — `judge`, `editor`,
-`backend` — and a machine that has been worked on for a week already has one of those. They
-check up front and refuse with the list, rather than finding out on the third launch and
-leaving half an orchestra running. `--prefix` is the answer, and it makes two runs of the same
-thing live side by side:
+`backend` — and a machine that has been worked on for a week already has one of those. The
+framework checks every name up front and refuses with the list, rather than finding out on the
+third launch and leaving half an orchestra running. `--prefix` is the answer, and it reaches
+the branch names too, so two runs of the same thing live side by side:
 
 ```bash
 python3 scripts/fullstack.py --repo ~/work/shop --task "saved baskets" --prefix shop
@@ -143,7 +178,10 @@ for bell in argus.bells(since, until=deadline):     # the open connection
 argus.call("POST", "/api/relay", {"to": "frontend", "text": "the contract is written"})
 ```
 
-The client is [`tools/argus_client.py`](https://github.com/andreaderuvo/argus/blob/master/tools/argus_client.py) — one standard-library file, which all three import rather than copy. It reads `~/.config/argus/config.yaml` itself and prefers the [agent key](An-agent-driving-Argus) if there is one, so no token is ever passed around, and the three bugs below are fixed inside it rather than in each script.
+Underneath is [`tools/argus_client.py`](https://github.com/andreaderuvo/argus/blob/master/tools/argus_client.py), the transport: it reads
+`~/.config/argus/config.yaml` itself and prefers the [agent key](An-agent-driving-Argus) if
+there is one, so no token is ever passed around. The framework sits on top of it, and the three
+bugs below are fixed in there rather than in each script.
 
 ## The bugs these examples cost, which are worth knowing
 

@@ -96,6 +96,12 @@ are not obvious, each of which cost an afternoon of somebody's week:
 It is not on PyPI on purpose: this project says its API can change between commits, and
 publishing a versioned client promises a surface it cannot hold still yet.
 
+[`tools/argus_orchestra.py`](https://github.com/andreaderuvo/argus/blob/master/tools/argus_orchestra.py) sits on top of it when what you are
+writing is not one call but a shape: several agents, a wait, then another agent. It owns the
+part that is always the same — the "write this file and then ring" contract appended to each
+prompt, one correct waiting loop, the naming, the worktrees — and leaves the shape to you. See
+[Orchestrating several agents](Orchestrating-several-agents#the-framework).
+
 ## Without handling a token at all
 
 [`tools/argus-say`](https://github.com/andreaderuvo/argus/blob/master/tools/argus-say) reads the configuration itself, prefers the `agents:` key and falls back to
