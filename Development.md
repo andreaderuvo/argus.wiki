@@ -27,6 +27,8 @@ Vendored under `static/vendor/`, unmodified, each keeping its own copyright head
   build: the core and 27 languages, imported only when a file of code is opened
 - [pdf.js](https://github.com/mozilla/pdf.js) 4.10.38 — Apache-2.0, the build Argus draws
   every PDF with
+- [swagger-ui](https://github.com/swagger-api/swagger-ui) 5.32.14 — Apache-2.0, the bundle and
+  its stylesheet, served at `/api/docs`; FastAPI's own one-liner would fetch it from a CDN
 - [mermaid](https://github.com/mermaid-js/mermaid) 11.16.1 — MIT, the minified ESM build with
   its chunks and without its source maps: 3.7MB on disk and none of it fetched until a
   document with a ```mermaid fence in it is opened, at which point the entry and the chunks

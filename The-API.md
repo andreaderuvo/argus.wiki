@@ -1,5 +1,20 @@
 # The API
 
+## Swagger, on your own machine
+
+`Settings → Go to → **The API, live**`, or `/api/docs` with your token. Every route with its
+shape, a box to find one among fifty, and **Try it out** that really calls it — carrying the
+token the page was opened with, so it answers rather than 401s.
+
+Two decisions in it. It is **behind the token**, under `/api/` like everything else, because
+the route list of a server that holds a shell is not a thing to publish. And the bundle is
+**vendored**, like xterm and pdf.js: FastAPI will serve this in one line and that line fetches
+its JavaScript from a CDN, which is no use on the machines Argus usually lives on. The token
+never appears on the page — it travels in a header, not in the spec's address, so a screenshot
+of this page is not a leak.
+
+For an agent rather than a person, see [An agent driving Argus](An-agent-driving-Argus).
+
 Everything Argus does, it does through its API — the browser is one client of it, not a
 privileged one. That is the extension story: a script, a cron job, an agent hook or another
 machine can do anything the app can, with no plugin to install and nothing running inside
