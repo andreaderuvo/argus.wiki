@@ -79,6 +79,11 @@ is thirty seconds late.
 `main()` is the command-line front door, and
 [`tools/argus-say`](https://github.com/andreaderuvo/argus/blob/master/tools/argus-say) is three lines over it.
 
+> Both tables above are checked. [`scripts/surface.py`](https://github.com/andreaderuvo/argus/blob/master/scripts/surface.py) enumerates every
+> public name in `tools/` from the code and the test suite fails if one has no docstring — or,
+> with a checkout of this wiki, if one is named nowhere on it. CI clones the wiki so that second
+> check is real. It exists because this page was once eight methods out of fourteen.
+
 ## Orchestra
 
 ```python
