@@ -31,6 +31,70 @@ Every one takes `--no-run`, which types each prompt into its agent and **leaves 
 you**. Run them that way first: you see exactly what each agent was told, and nothing starts
 working until you press Enter.
 
+## Actually running one
+
+**Where.** On the machine Argus runs on. The scripts call `127.0.0.1` and read
+`~/.config/argus/config.yaml` themselves, so there is no address to pass and no token to
+handle — and no way to drive another machine's Argus from here, which is deliberate.
+
+**One thing to check first.** The prompts these scripts write all end *"then run: `argus-say
+ring --why done`"*, so `argus-say` has to be a command the agents can actually run.
+`install.sh` puts it on the PATH beside `argus`; if you are running from a clone, one line:
+
+```bash
+ln -s ~/argus/tools/argus-say ~/.local/bin/argus-say
+argus-say who        # should list your sessions and end with "can start: …"
+```
+
+The last line of `argus-say who` is the launcher list, and `--launcher` has to be one of those
+names exactly — the scripts check it before starting anything and tell you the list if it is
+wrong.
+
+**From a shell.** Open a shell session in Argus — or `tmux new -s orchestra` — and run it
+there rather than in a terminal on your laptop. It stays in the foreground for as long as
+`--minutes` allows, printing each agent as it starts and each result as it lands; run it inside
+tmux and you can shut the laptop, and watch the whole thing from a phone.
+
+```bash
+cd ~/argus
+python3 scripts/orchestra.py --repo ~/work/api \
+    --try "a cache in front of the query" \
+    --try "an index on the join column" --no-run
+```
+
+`--no-run` types every prompt into its agent and leaves the return to you. **Do this first.**
+You see exactly what each one was told, nothing has started, and you press Enter in the panes
+you actually want.
+
+**From an agent.** It is a shell command, so an agent can run it — but an agent that runs a
+thirty-minute blocking command is an agent that is gone for thirty minutes. Hand it to a
+session of its own instead, which is one call:
+
+```bash
+argus-say start "A shell" --name orchestra --in ~/argus --run \
+  --prompt 'python3 scripts/orchestra.py --repo ~/work/api --try "a cache" --try "an index"'
+```
+
+The orchestrator now has a pane in Argus like everything else: you watch it, the agent that
+started it goes back to its own work, and neither is waiting on the other. Tell your agent that
+in its `CLAUDE.md` and it will reach for it.
+
+**When the names are taken.** Every script uses fixed session names — `judge`, `editor`,
+`backend` — and a machine that has been worked on for a week already has one of those. They
+check up front and refuse with the list, rather than finding out on the third launch and
+leaving half an orchestra running. `--prefix` is the answer, and it makes two runs of the same
+thing live side by side:
+
+```bash
+python3 scripts/fullstack.py --repo ~/work/shop --task "saved baskets" --prefix shop
+#   -> shop-backend, shop-frontend, shop-tests
+```
+
+**What you get back.** Nothing is closed and nothing is deleted. `orchestra.py` leaves a
+worktree per attempt (`git -C <repo> worktree list`) with its `RESULT.md`; `referee.py` leaves
+`<paper>/reviews/<today>/`; `fullstack.py` leaves `<repo>/.handover/`. Every session is still
+open, so the useful next move is usually to go and ask one of them something.
+
 ## Three constraints that shape all of them
 
 These are properties of the substrate, not shortcuts, and anything you write will meet them.
