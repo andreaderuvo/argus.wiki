@@ -6,6 +6,7 @@
 - [FAQ](FAQ)
 
 **Using it**
+- [Starting an agent](Starting-an-agent)
 - [Sessions and the terminal](Sessions-and-the-terminal)
 - [Files](Files)
 - [Documents](Documents)

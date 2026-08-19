@@ -8,6 +8,8 @@ your phone. Nothing to install inside the agent: if it runs in a terminal, it wo
 - [Getting started](Getting-started) — install it, run it, configure it
 - [Reaching it from outside](Reaching-it-from-outside) — Tailscale, SSH tunnels, a reverse
   proxy, and the case where the network only goes one way
+- [Starting an agent](Starting-an-agent) — a shell or an agent, in a folder or a fresh git
+  worktree, with its first instruction already typed
 - [Sessions and the terminal](Sessions-and-the-terminal) — attaching, typing, copying, sizing
 - [Files](Files) — browsing, editing, uploading, pasting screenshots
 - [Documents](Documents) — markdown, PDF, Word, logs

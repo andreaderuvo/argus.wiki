@@ -157,6 +157,22 @@ service worker, a manifest that arrives) and, if all three are fine, says that t
 simply made up its mind and where its own install command lives. See
 [On a phone](On-a-phone#installing-it).
 
+## Can I start an agent from Argus, or only watch one?
+
+Start one. *New session* on a desk asks what to run — a shell, or an agent from a list in your
+config — in which folder, and what to say to it first; then it waits for the thing to finish
+starting and types the prompt in. It does not press Enter unless you say so, and never into
+something still drawing its banner.
+
+If the folder is a git repository it will also make a **worktree** on a new branch and start the
+agent in there, which is how you get a second agent on the same code without the two of them
+editing one checkout.
+
+Two consequences worth knowing: what it may start is a list you write (so this endpoint is not
+"run anything", unlike the terminal beside it), and each entry is a shell line run through your
+login shell, so `conda activate x && claude` is a valid launcher. See
+[Starting an agent](Starting-an-agent).
+
 ## Which browsers?
 
 Anything current. Chrome, Firefox and Safari are all used; the terminal is xterm.js and

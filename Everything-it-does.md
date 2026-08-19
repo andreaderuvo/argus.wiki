@@ -270,6 +270,26 @@ services.</sub>
 - **Text files are editable**, with a save that refuses if the file changed underneath —
   the normal case when a job is writing to it.
 
+### Starting work
+
+- **Start a shell or an agent from the app**, in a folder, with its **first instruction already
+  typed in** — from the prompt library, filled in for this desk. The same button that used to
+  ask only for a name. On a phone this is the difference between watching an agent and beginning
+  one, since beginning one used to need a shell.
+- **What it may start is a list in your configuration**: a name and a shell line each, run
+  through your login shell so `conda activate x && claude` works, and checked for existence the
+  same way — a `which` on a systemd-started server misses everything your profile puts on the
+  PATH. The API can start a launcher **by name from that list and nothing else**, which is one
+  of the few places here where a feature narrows what a token can do.
+- **It waits for the thing to stop drawing before typing**, because an agent is not ready when
+  its process starts — it has a banner to print and often a question to ask. Stillness rather
+  than a marker per agent, which would rot at their next release; and the return is not pressed
+  unless you asked, nor ever into something still moving. The answer says which of those
+  happened.
+- **A git worktree per job**, when the folder is a repository: a second checkout on its own
+  branch, beside the first, so two agents are not editing one tree. New branch or existing one,
+  inside the configured roots, and removal refused while there is uncommitted work in it.
+
 ### Documents
 
 - **Code is coloured** — 27 languages, chosen from the file's name, with the highlighter
