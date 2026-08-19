@@ -1,5 +1,71 @@
 # Getting started
 
+Three ways in. They end at the same place — a URL with a token in it — and none of them needs
+`sudo`.
+
+## One line
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/andreaderuvo/argus/master/install.sh | bash
+argus --allow-write
+```
+
+Everything it does, all of it:
+
+| | |
+|---|---|
+| `~/.local/share/argus` | the code, downloaded as a tarball — no git needed |
+| `~/.local/share/argus/venv` | a virtual environment with the five runtime dependencies |
+| `~/.local/bin/argus` | a three-line launcher |
+
+What it does **not** do: touch anything outside your home, use `sudo`, install a system
+package, add a repository, or start anything in the background unless you ask. There is
+nothing to consent to, which is why it does not ask — a `curl | bash` that cannot prompt (its
+standard input is the script) and asks anyway is theatre.
+
+- **Run the same line again to update.** The code is replaced, the virtual environment
+  refreshed, and `~/.config/argus` — your token, your devices, your journal — is not touched.
+- `… | bash -s -- --service` also writes a **systemd user service** and starts it. It stops
+  when you log out unless lingering is on: `sudo loginctl enable-linger $USER`.
+- `… | bash -s -- uninstall` takes the code and the launcher away and **leaves your
+  configuration**, because a token you may still have on three phones is not the
+  uninstaller's to throw away.
+- `--dir` puts it somewhere else, `--branch` follows a different branch.
+
+It is checked on every change, on Linux and macOS, by installing into an empty home, starting
+it, listing a real tmux session through the API, updating in place, and uninstalling.
+
+## In a container
+
+For Windows-through-WSL, or for anyone who would rather not install Python:
+
+```bash
+git clone https://github.com/andreaderuvo/argus && cd argus
+UID=$(id -u) GID=$(id -g) docker compose up -d
+docker compose logs            # the URL with the token is in here
+```
+
+**This container is a way to get the runtime, not a sandbox.** Argus's whole job is to attach
+to the tmux sessions and read the files of the machine it runs on, so it has to be handed that
+machine, and `docker-compose.yml` spells out each thing it needs and why:
+
+| | |
+|---|---|
+| `pid: host` | the lookups that say which agent is in a pane, and what folder it is really in, read `/proc`. Without this every session lists and none of them says anything about itself. |
+| the same uid as you | or the tmux socket will not talk, and the files it reads are root's |
+| `$HOME` at the same path | a pane reports `/home/you/project`; mounted at `/work` that is a path Argus cannot find |
+| `/tmp/tmux-<uid>` | how a tmux client reaches a tmux server. This is what makes it *your* sessions rather than an empty server in a container. |
+
+One caveat before it bites: tmux's client and server speak a versioned protocol. The image
+ships Debian's tmux, and a host running a much older or newer one can be refused — mount your
+own binary over the image's (`- /usr/bin/tmux:/usr/bin/tmux:ro`) or install natively, which
+cannot have the problem at all.
+
+`ARGUS_PORT=8100 docker compose up -d` when 8090 is taken, which it will be if you already run
+one natively.
+
+## By hand
+
 ```bash
 git clone https://github.com/andreaderuvo/argus && cd argus
 pip install -r requirements.txt
@@ -11,6 +77,39 @@ Open the URL it prints. On first run it writes `~/.config/argus/config.yaml` wit
 
 `--qr` prints a QR code to photograph with a phone. Settings → *Open on another device*
 shows the same code from inside the app.
+
+## Which machines it runs on
+
+The thing you look at runs in a browser, so that side is any operating system with one. The
+*server* side is a different question, and the honest answer is short: **tmux is a Unix
+program and there is no native Windows build of it.**
+
+| | |
+|---|---|
+| **Linux** | natively, or in the container |
+| **macOS** | natively — `brew install tmux python@3.13`. No systemd, so the service flag says so and stops rather than pretending |
+| **Windows** | **inside WSL**, which is a Linux machine: the one-line installer works there unchanged. Not in Windows itself, and not because of Argus |
+| **A phone, a tablet, anything** | as the browser, which is the whole point |
+
+Linux and macOS are checked on every change; WSL is Linux and is not separately tested.
+
+## Every flag
+
+`argus --help` is the authority — it is on the machine and cannot be out of date, and a test
+fails if a flag ever ships without its sentence. The same list, to read here:
+
+| | |
+|---|---|
+| `--version` | what is installed, without starting anything |
+| `-c, --config PATH` | somewhere other than `~/.config/argus/config.yaml` |
+| `-l, --listen HOST:PORT` | override `listen` for this run — usually because a port is taken |
+| `-r, --root PATH` | override `roots`; repeat it for several |
+| `--socket NAME` | drive a specific tmux server: a socket name (`-L`), or a path if it contains `/` (`-S`). Use a throwaway one when testing — a crashing tmux server takes every session on its socket with it |
+| `--allow-write` | permit mkdir, rename, move, copy, delete and upload through the API. Off by default: a read-only viewer is a safe thing to leave listening |
+| `--allow-proxy` | permit reverse-proxying one loopback port at a time, and only after you open it. Off by default: a service on `127.0.0.1` is there on purpose |
+| `--mounts` | add every real filesystem on the machine to the browsable roots |
+| `--print-url` | print the URL with the token and exit |
+| `--qr` | print a QR code of the URL for every address this machine answers on, and exit |
 
 ## Requirements
 
