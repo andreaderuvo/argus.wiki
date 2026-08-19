@@ -20,6 +20,65 @@ Both are standard library only, one file each, importable or copyable. Neither i
 purpose: this project says its API can change between commits, and a versioned client would be
 promising a surface it cannot hold still yet.
 
+## The client, in full
+
+Everything `argus_client.py` offers. Every method is one HTTP call unless it says otherwise,
+and every one of them raises `ArgusError` on a refusal rather than returning something empty.
+
+```python
+from argus_client import Argus, ArgusError, TooFast, credentials, config_path
+
+a = Argus()                       # reads the config, prefers the agent key
+a = Argus(base="http://…", token="…")   # or say so yourself
+```
+
+**Looking**
+
+| | |
+|---|---|
+| `a.who()` | sessions, who is in each, in which folder, and **which are waiting for a person** — the four questions the browser asks separately, in one answer. The first call an agent should make |
+| `a.sessions()` | the raw session list, when `who()` is more than you need |
+| `a.launchers(versions=False)` | what this machine can start, and whether each is really installed. `versions=True` also asks each one what version it is, which costs about two seconds |
+| `a.prefs()` | what the browser remembers, as the machine has it: the desks, the windows, and — the reason a script wants it — the prompt library and the placeholder sets |
+| `a.prompts()` | the prompt library alone, or `[]` if no browser has synced yet |
+| `a.worktrees(path)` | the repository that path is in, and every checkout of it |
+
+**Doing**
+
+| | |
+|---|---|
+| `a.launch(launcher, name, where=".", prompt="", run=False, worktree=None, wait=True, wait_seconds=None, desk=False)` | start something from the launcher list. `run=False` types the prompt in and leaves the return to a person; `worktree="branch"` cuts a checkout first and starts in it; `desk=True` puts a window for it on whoever has Argus open. The answer says whether it **settled** before the prompt went in, which is the failure this is designed around |
+| `a.relay(to, text, run=False)` | a sentence into a session that is already running — what dragging a prompt onto a terminal does, offered to a program |
+| `a.ring(text="", why="asking", session="")` | call the person. `asking` waits for one; `done` and `failed` only report. `session` defaults to `$ARGUS_SESSION` |
+| `a.worktree(repo, branch, to=None)` | a second checkout on its own branch. Refuses a path that already exists, and never removes one |
+
+**Waiting**
+
+| | |
+|---|---|
+| `a.bells(until, since=0)` | bells as they ring, over one open connection, until `until` (a `time.monotonic()` value). A generator |
+| `a.wait_for(paths, until, on_bell=None)` | wait for files to appear, woken by bells. Returns `(arrived, missing)` |
+
+`bells` takes a deadline rather than letting you check the clock between yields, and that is the
+whole reason it is worth a library: the stream sends a **heartbeat every twenty-five seconds and
+never ends**, so a `for` loop that checks the time between bells never gets the chance. Measured,
+before it was fixed: an orchestrator asked to wait ninety seconds was still waiting after five
+minutes. The socket timeout tracks what is left, too — forty seconds of patience when ten remain
+is thirty seconds late.
+
+**The awkward corners**
+
+| | |
+|---|---|
+| `a.call(method, path, body=None, timeout=60)` | any route at all, with the token attached and the errors unwrapped. Use it for anything the methods above do not cover — nothing is hidden behind them |
+| `credentials()` | `(base, token)` read out of `~/.config/argus/config.yaml`. Prefers the `agents:` key over the master one, and `$ARGUS_TOKEN` over both |
+| `config_path()` | where it looked. `$ARGUS_CONFIG` overrides it, which is how you point a script at a second Argus on the same machine |
+| `ArgusError` | something Argus refused, carrying `.status` and the server's own sentence |
+| `TooFast` | a subclass, for 429 only, so a script can back off rather than die. The message names the config key to raise |
+
+`main()` is the command-line front door, and
+[`tools/argus-say`]({B}tools/argus-say) is three lines over it.
+
 ## Orchestra
 
 ```python
