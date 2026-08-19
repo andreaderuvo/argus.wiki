@@ -20,6 +20,7 @@
 - [On a phone](On-a-phone)
 - [An agent driving Argus](An-agent-driving-Argus)
 - [Orchestrating several agents](Orchestrating-several-agents)
+- [Writing an orchestrator](Writing-an-orchestrator)
 
 **Setting it up**
 - [tmux configuration](tmux-configuration)

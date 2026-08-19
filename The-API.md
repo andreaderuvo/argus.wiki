@@ -110,3 +110,28 @@ is that it is still there when you finally think to look.
 It is not tamper-proof, and does not pretend to be. Anything holding the master token can
 delete the file, and a shell on the machine certainly can. It answers "what happened" for a
 person looking back, which is the question that actually comes up.
+
+## Orchestrations
+
+`GET /api/runs` · `POST /api/runs`
+
+A noticeboard, and only that: what the machine is orchestrating right now, so a browser can
+draw it and a board can count it. Held in memory, sixteen at a time, dropping finished ones
+before running ones — a cap that drops by age alone throws away the run you are watching in
+favour of one that ended twenty minutes ago.
+
+Nothing here starts, stops or reaches an agent. Posting to it changes nothing about the work;
+the orchestration goes on unchanged with every browser shut, which is why an
+[agent key](An-agent-driving-Argus) may write to it.
+
+A run that claims to be running and has not been heard from in five minutes reads as `gone`
+rather than `running`. The framework beats once a minute while it waits, so the silence means
+the *watcher* stopped — not the agents, which nothing here ever reached.
+
+It also appears, as a count rather than a graph, under `runs` in `GET /api/overview`, so a
+board sweeping ten machines learns that one of them is orchestrating without asking twice. The
+key is absent entirely when nothing is running.
+
+`POST /api/tmux/launch` takes one more field for the same reason: **`desk: true`** tells
+whoever has the app open that a session started, so it lands on their desk instead of waiting
+to be found in a list. It reaches only pages open at that moment; nothing is queued.

@@ -39,10 +39,37 @@ write an orchestrator and not enough to stop every orchestrator rewriting the sa
 | **what comes back** | `tries.files`, `tries.done`, `tries.lost`; `Result.says("ALL GREEN")`, `Result.split_by("backend:", "frontend:")`. |
 | **the rehearsal** | `run=False` types every prompt in and leaves the return to you — once, rather than reimplemented per script. |
 
+The whole surface — every argument, what each call returns, and the prompt an agent actually
+receives — is in **[Writing an orchestrator](Writing-an-orchestrator)**.
+
 **What it deliberately does not own.** It is ordinary Python: a `while` is a `while` and an `if`
 is an `if`. It is blocking on purpose — `fan_out` starts N agents and returns when they are
 done — so a script reads top to bottom and a conditional loop is a `for`, not a feature request.
 That is why `fullstack.py` below can exist at all.
+
+## Watching it happen
+
+`--watch` on any of the three, or `watch=True` on an `Orchestra`, does two things: each session
+appears on the desk of whatever browser has Argus open, and the run posts its shape as it goes,
+so a window draws it — a node per agent, an arrow per dependency, and the four states in the
+same colours they wear everywhere else here.
+
+- **green** finished · **accent** working · **amber** an agent has stopped to ask for a person ·
+  **red** the clock ran out on it, and no arrow from it into whatever came next, because
+  whatever came next was given what came *back*.
+
+Each node also says its state in a word under the name, which is the half that survives being
+colour-blind or printed.
+
+The window opens itself the first time a run speaks and does not move you off the page you are
+reading. Nothing is queued for a browser that is not open — "show me this now" only means
+something while somebody is looking — and the orchestration runs exactly the same with every
+browser shut. If the script is killed, the run says `lost touch` rather than claiming to run
+for ever: it beats once a minute while it waits, and five minutes of silence is not believed.
+
+On a board of several machines, [Panoptes](https://github.com/andreaderuvo/panoptes) shows the
+same run as one line on that machine's tile — how far along, and amber if an agent inside it is
+waiting for a person. The picture stays on the machine you can act on.
 
 ## The three shapes
 
