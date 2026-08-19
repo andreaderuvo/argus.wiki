@@ -204,14 +204,14 @@ Two ways to install it, either is enough:
   that works from a phone, where you have no shell.
 
 **A missing entry falls back to English**, so a translation is useful the day it is started
-— there is no broken half. Copy `static/lang/en.json` to see every key. The only rule is
+— there is no broken half. Copy [`static/lang/en.json`](https://github.com/andreaderuvo/argus/blob/master/static/lang/en.json) to see every key. The only rule is
 that `{age}`, `{n}`, `{path}` and friends have to survive into the translation: they are
 filled in at the point of use, and one that is dropped leaves a hole in the sentence.
 
 A file you drop in **overrides one that ships**, so a wording you disagree with can be fixed
 without a fork.
 
-To send it back, open a pull request with the file in `static/lang/`. A test checks that
+To send it back, open a pull request with the file in [`static/lang/`](https://github.com/andreaderuvo/argus/blob/master/static/lang/). A test checks that
 every catalogue covers every string and keeps its placeholders, so a stale one cannot slip
 through. [Panoptes](https://github.com/andreaderuvo/panoptes#translating-it) works the same
 way, file for file.

@@ -138,6 +138,9 @@ Everything is a config key and a command-line flag with the same name.
 | `allow_proxy` | `false` | reverse-proxy a loopback port |
 | `include_mounts` | `false` | add every mount point to the roots |
 | `launchers` | Claude Code, Codex, Gemini, a shell | what *Start something here* may start: a name and a shell line each. Yours replaces the shipped list — see [Starting an agent](Starting-an-agent) |
+| `agents` | none | keys for the agents running here: a name and a token each, able to do [five things](An-agent-driving-Argus) and nothing else |
+| `launches_a_minute` | 12 | the brake on starting things — a fan-out is a dozen in seconds, a runaway loop is hundreds |
+| `relay_a_minute` | 30 | the same, for sentences pushed into other sessions |
 | `tmux_socket` | tmux's default | which tmux server to drive |
 | `resize_policy` | `adapt` | `adapt`, `preserve`, `auto` — who sets the window size |
 | `max_preview_bytes` | 2 MiB | past this a text file arrives as its tail |

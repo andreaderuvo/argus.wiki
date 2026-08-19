@@ -24,7 +24,7 @@ yourself or the button found a hook of yours in the way.
 Both agents people run in here can call a program when a turn ends, and the hook knows
 which of the two cases it is. It posts to Argus:
 
-`tools/argus-bell` in the repository is this script, ready to copy into `~/bin`. It reads
+[`tools/argus-bell`](https://github.com/andreaderuvo/argus/blob/master/tools/argus-bell) in the repository is this script, ready to copy into `~/bin`. It reads
 the token from the Argus config rather than keeping a copy, finds the tmux session by
 itself, and unwraps the JSON codex passes to its notify program. In outline:
 

@@ -56,14 +56,49 @@ working will make none.
 ```
 
 `POST /api/relay` is what you do when you drag a prompt onto a terminal, offered to the thing
-already in a session: *I have finished, go and look.* It carries text rather than a prompt from
-the library, because the library lives in the browser — and writing the sentence is the one
-thing an agent is unambiguously good at. The care is the same as everywhere else here:
-bracketed paste, and the return as a separate write a moment later.
+already in a session: *I have finished, go and look.* It carries text rather than the name of a
+prompt — writing the sentence is the one thing an agent is unambiguously good at — but the
+library is readable now that [the workspace lives on the machine](The-API#the-workspace):
+`GET /api/prefs` has `templates` in it, and the Python client wraps that as `a.prompts()`. The
+care is the same as everywhere else here: bracketed paste, and the return as a separate write a
+moment later.
+
+## From Python, in one file
+
+[`tools/argus_client.py`](https://github.com/andreaderuvo/argus/blob/master/tools/argus_client.py) is the supported way to drive this from
+Python: standard library only, importable, and small enough to copy into your own project
+instead of depending on it.
+
+```python
+from argus_client import Argus, TooFast
+
+a = Argus()                                    # reads the config, prefers the agent key
+a.who()                                        # who is here, who is waiting
+a.launch("Claude Code", "fix", where=repo, prompt=brief, worktree="fix/42")
+a.relay("reviewer", "the diff is on main", run=True)
+for bell in a.bells(until=time.monotonic() + 600):
+    ...
+got, missing = a.wait_for([repo / "RESULT.md"], until=deadline)
+```
+
+Wrapping `POST /api/…` would not be worth a file. What is worth a file is the four things that
+are not obvious, each of which cost an afternoon of somebody's week:
+
+- **A heartbeat is not a bell.** The stream sends one every twenty-five seconds and never ends,
+  so a deadline checked between events is never checked at all. `bells(until=…)` checks the
+  clock inside the reader.
+- **A flat socket timeout overshoots** — forty seconds of patience when ten remain is thirty
+  seconds late.
+- **429 is a brake, not a failure**, so it raises `TooFast`, its own class, naming the key to
+  raise.
+- **The token is a decision**, and this prefers the narrow one.
+
+It is not on PyPI on purpose: this project says its API can change between commits, and
+publishing a versioned client promises a surface it cannot hold still yet.
 
 ## Without handling a token at all
 
-`tools/argus-say` reads the configuration itself, prefers the `agents:` key and falls back to
+[`tools/argus-say`](https://github.com/andreaderuvo/argus/blob/master/tools/argus-say) reads the configuration itself, prefers the `agents:` key and falls back to
 the master token only when there is none:
 
 ```bash
@@ -91,9 +126,14 @@ There is a tool called `argus-say` on this machine.
 Two counters, and they are not a security boundary — the launcher list and the key's scope are
 that. They are a brake on the failure this arrangement invites:
 
-- **30 relays a minute**, after which the answer is 429 and nothing is sent. A pokes B, B pokes
-  A, and by morning there are nine hundred lines of two robots talking.
-- **6 launches a minute.** A machine fills up quietly.
+- **`relay_a_minute`**, thirty by default. A pokes B, B pokes A, and by morning there are nine
+  hundred lines of two robots talking.
+- **`launches_a_minute`**, twelve. It was six, which is a runaway loop by nobody's definition: a
+  deliberate fan-out of four referees and an editor is five in as many seconds, and two of the
+  three worked examples tripped it halfway through and left half an orchestra running.
+
+Both are config keys, and the 429 names the one to raise — a brake that cannot be released is a
+wall.
 
 ## What is still true afterwards
 

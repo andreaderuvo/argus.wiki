@@ -51,6 +51,16 @@ is one honest target with all of it behind it.
 a button that copies and then looks exactly as it did is a button you press again to be
 sure. Same everywhere a path is copied — the address bar, the link tray, a desk's link.
 
+**A link is also a way to upload.** The 🔗 button next to ↑ takes an address and the machine
+fetches it straight into the folder you are looking at — no coming down to this device and going
+back up again, which from a phone is the whole journey twice. It streams to a part-file and
+renames only when complete, like any other upload, and nothing is ever overwritten.
+
+A link behind a login works: there is a box for headers, one per line, and **pasting a whole
+`curl` command** — the thing every browser's network panel offers as *Copy as cURL* — fills in
+the address, the `-H` headers, `-b` cookies and `-u` credentials from it. Nothing is stored;
+they are used for that one request.
+
 **Uploading** takes drag-and-drop onto a pane, or the ↑ button. Files are streamed to a
 dotted part-file and renamed into place only once complete, so an interrupted upload never
 leaves a truncated file wearing the real name.

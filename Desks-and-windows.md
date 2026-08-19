@@ -120,6 +120,10 @@ toolbar on a 390px phone against 802px before any of it.
   phone never triggered at all: a window there is about 380 wide, so nine buttons stayed on
   the bar and ate the session's name. The menu is read off the bar itself, so a window
   carrying buttons of its own needs no special case. See [On a phone](On-a-phone).
+- **A window can go behind the others.** Everything in a desk raises — clicking it, typing in
+  it, opening something in it — and nothing lowered, so getting one out of the way meant
+  clicking every other one in turn. The button on the title bar renumbers the stack with this
+  one at the bottom and everything else in the order it was.
 - **Opening something that is already open raises it.** Click a path whose file is already
   in a window and that window comes to the front and flashes, instead of nothing at all
   happening because it was behind three others. Nothing is duplicated.

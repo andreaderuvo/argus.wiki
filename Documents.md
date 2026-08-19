@@ -36,6 +36,17 @@ Saving from the viewer keeps the real name. Files served to be *read* rather tha
 carry `Content-Disposition: inline` with their filename, or the browser's own save button
 names every download after the URL — which is how everything used to arrive as `file.pdf`.
 
+## Where the file is
+
+Under the title of anything you open — on the screen and in a window — a strip says which folder
+it is in. The path opens Files there, one button puts a file browser on that folder **in the desk
+you are on**, and one copies the file's absolute path with the tick every other copy in this app
+gives you.
+
+It is there because the header says the file's name and nothing else, which is right until the
+moment you want to see what is beside it or paste the path into a terminal — and both of those
+were three moves away.
+
 ## Code, coloured
 
 A file of code opens coloured — 27 languages, chosen from the name — and the highlighter is
@@ -65,7 +76,7 @@ Three things about how:
   page.
 - **Loaded only when a document actually has one.** It is by far the largest thing vendored
   here, and the overwhelming majority of documents are not diagrams. Nothing reaches a CDN,
-  as with everything else in `static/vendor/`.
+  as with everything else in [`static/vendor/`](https://github.com/andreaderuvo/argus/blob/master/static/vendor/).
 - **A diagram that will not parse stays as its source**, with one line under it saying what
   the parser objected to. Hiding it would lose the very text you are trying to fix, and
   mermaid's own red error box is not put on the page.

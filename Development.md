@@ -12,14 +12,14 @@ Three scripts, since a folder of unexplained tooling is worse than no folder:
 
 | | |
 |---|---|
-| `scripts/openapi.py` | rewrites `docs/openapi.json` from the code. The test suite runs it with `--check` and fails if the published description has drifted, so this one is not optional. |
-| `scripts/demo.py` | builds the instance every screenshot and clip is made from — fabricated sessions, fabricated files, on its own tmux socket. It exists so the pictures can be remade when the interface moves, and so that "none of this is a real machine" is something you can verify rather than take on trust. |
-| `scripts/orchestra.py`, `scripts/referee.py`, `scripts/fullstack.py` | three worked orchestrators, each run against real tmux before being committed — see [Orchestrating several agents](Orchestrating-several-agents) |
-| `scripts/record.mjs` | drives a Chromium over the debugging protocol to record those clips, from the demo instance. |
+| [`scripts/openapi.py`](https://github.com/andreaderuvo/argus/blob/master/scripts/openapi.py) | rewrites `docs/openapi.json` from the code. The test suite runs it with `--check` and fails if the published description has drifted, so this one is not optional. |
+| [`scripts/demo.py`](https://github.com/andreaderuvo/argus/blob/master/scripts/demo.py) | builds the instance every screenshot and clip is made from — fabricated sessions, fabricated files, on its own tmux socket. It exists so the pictures can be remade when the interface moves, and so that "none of this is a real machine" is something you can verify rather than take on trust. |
+| [`scripts/orchestra.py`](https://github.com/andreaderuvo/argus/blob/master/scripts/orchestra.py), [`scripts/referee.py`](https://github.com/andreaderuvo/argus/blob/master/scripts/referee.py), [`scripts/fullstack.py`](https://github.com/andreaderuvo/argus/blob/master/scripts/fullstack.py) | three worked orchestrators, each run against real tmux before being committed — see [Orchestrating several agents](Orchestrating-several-agents) |
+| [`scripts/record.mjs`](https://github.com/andreaderuvo/argus/blob/master/scripts/record.mjs) | drives a Chromium over the debugging protocol to record those clips, from the demo instance. |
 
 ## Third-party code
 
-Vendored under `static/vendor/`, unmodified, each keeping its own copyright header:
+Vendored under [`static/vendor/`](https://github.com/andreaderuvo/argus/blob/master/static/vendor/), unmodified, each keeping its own copyright header:
 
 - [xterm.js](https://github.com/xtermjs/xterm.js) 6.0.0 — MIT
 - [marked](https://github.com/markedjs/marked) 18.0.7 — MIT

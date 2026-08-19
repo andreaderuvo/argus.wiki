@@ -269,6 +269,9 @@ services.</sub>
   presenting a partial sum as the total.
 - **Text files are editable**, with a save that refuses if the file changed underneath —
   the normal case when a job is writing to it.
+- **A link is a way to upload**: give an address and the machine fetches it into the folder you
+  are looking at, headers and all — a pasted `curl` command is read for its address, cookies and
+  credentials — so a file never has to come down to a phone to go back up again.
 
 ### Starting work
 
@@ -289,6 +292,17 @@ services.</sub>
 - **A git worktree per job**, when the folder is a repository: a second checkout on its own
   branch, beside the first, so two agents are not editing one tree. New branch or existing one,
   inside the configured roots, and removal refused while there is uncommitted work in it.
+
+### The list, and the workspace
+
+- **A short list of things to do**, on the machine rather than in the browser: a date, a line of
+  text, one of three states, and a filter. The state is a button that cycles and the words are a
+  button that edits; the cap drops the oldest *finished* one and never an open one.
+- **The workspace lives on the machine too.** The desks, where every window sits, the prompt
+  library, the placeholder sets, the shortcuts — sixty keys that used to be in one browser's
+  storage. A desk made at the desk is on the phone, and a script or an agent can read the
+  library it sends from. The browser pushes only the keys it changed, so two devices editing
+  different things both keep their change.
 
 ### Documents
 
@@ -528,7 +542,7 @@ date when the wording improves without ever overwriting words you wrote.
   a copy of each file as it was before Argus first touched it is kept beside it, and the
   same button takes it all back out. Agents read their configuration at startup, so it
   counts from the next one you open.
-  `tools/argus-bell` in this repository is that one line: it reads the token from the
+  [`tools/argus-bell`](https://github.com/andreaderuvo/argus/blob/master/tools/argus-bell) in this repository is that one line: it reads the token from the
   config so no copy of it ends up in a hook, works out the tmux session by itself, and
   unwraps the JSON codex hands its notify program.
 - **For everything that is not an agent**, the escape sequence every modern terminal

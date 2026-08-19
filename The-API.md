@@ -1,5 +1,29 @@
 # The API
 
+## The workspace
+
+`GET /api/prefs` is the sixty keys the browser used to keep to itself: the desks, where every
+window sits, the prompt library, the placeholder sets, the shortcuts, which viewer each
+extension gets. It moved because of two things people ask for — a desk made at the desk should
+exist on the phone, and something that is not a browser should be able to read the workspace:
+an agent that has just started three jobs could lay out a desk to watch them in, and a script
+that sends prompts should be able to read the library they come from.
+
+| | |
+|---|---|
+| `GET /api/prefs` | `{version, prefs}` |
+| `PATCH /api/prefs` | `{changes: {key: value}}` — merges those keys and leaves the rest; a `null` removes one |
+| `PUT /api/prefs` | `{version, prefs}` — the whole document, refused with 409 if the version has moved |
+
+**Why a merge and not a replacement.** Last-write-wins on the whole document loses the desk made
+on the phone the moment a laptop saves an older copy of everything, which is exactly the case
+this exists for. The browser therefore sends only the keys it has touched since it loaded. Two
+devices editing different things both keep their change; the same key still resolves to whoever
+wrote last, and there is no honest way around that without asking a person which they meant.
+
+Agents may **read** it and not write it. The prompt library is worth reading; an agent quietly
+rearranging your windows is a different proposition, and one line away if it is ever wanted.
+
 ## Swagger, on your own machine
 
 `Settings → Go to → **The API, live**`, or `/api/docs` with your token. Every route with its
