@@ -158,6 +158,9 @@ result.says("ALL GREEN")
 result.split_by("backend:", "frontend:")   # {"backend:": [...], "frontend:": [...], "": [...]}
 ```
 
+`fan_out` gives you a **`Group`**, `start`/`step` give you an **`Agent`**, and `wait_for` gives
+you a **`Result`** — or `None` when nothing wrote the file.
+
 ```python
 for agent in group: ...        # a Group iterates, and has a len()
 len(group)
