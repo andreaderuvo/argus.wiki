@@ -14,6 +14,7 @@ Three scripts, since a folder of unexplained tooling is worse than no folder:
 |---|---|
 | `scripts/openapi.py` | rewrites `docs/openapi.json` from the code. The test suite runs it with `--check` and fails if the published description has drifted, so this one is not optional. |
 | `scripts/demo.py` | builds the instance every screenshot and clip is made from — fabricated sessions, fabricated files, on its own tmux socket. It exists so the pictures can be remade when the interface moves, and so that "none of this is a real machine" is something you can verify rather than take on trust. |
+| `scripts/orchestra.py`, `scripts/referee.py`, `scripts/fullstack.py` | three worked orchestrators, each run against real tmux before being committed — see [Orchestrating several agents](Orchestrating-several-agents) |
 | `scripts/record.mjs` | drives a Chromium over the debugging protocol to record those clips, from the demo instance. |
 
 ## Third-party code

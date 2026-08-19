@@ -19,6 +19,7 @@
 - [Keyboard shortcuts](Keyboard)
 - [On a phone](On-a-phone)
 - [An agent driving Argus](An-agent-driving-Argus)
+- [Orchestrating several agents](Orchestrating-several-agents)
 
 **Setting it up**
 - [tmux configuration](tmux-configuration)
