@@ -41,9 +41,13 @@ For Windows-through-WSL, or for anyone who would rather not install Python:
 
 ```bash
 git clone https://github.com/andreaderuvo/argus && cd argus
-UID=$(id -u) GID=$(id -g) docker compose up -d
+ARGUS_UID=$(id -u) ARGUS_GID=$(id -g) docker compose up -d
 docker compose logs            # the URL with the token is in here
 ```
+
+Those two variables are not called `UID` and `GID` for a reason worth one sentence: bash makes
+`UID` **readonly**, so `UID=$(id -u) docker compose up` fails with "readonly variable" — which
+is what this page said to type until CI pointed at it.
 
 **This container is a way to get the runtime, not a sandbox.** Argus's whole job is to attach
 to the tmux sessions and read the files of the machine it runs on, so it has to be handed that
