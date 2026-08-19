@@ -77,7 +77,7 @@ is thirty seconds late.
 | `TooFast` | a subclass, for 429 only, so a script can back off rather than die. The message names the config key to raise |
 
 `main()` is the command-line front door, and
-[`tools/argus-say`]({B}tools/argus-say) is three lines over it.
+[`tools/argus-say`](https://github.com/andreaderuvo/argus/blob/master/tools/argus-say) is three lines over it.
 
 ## Orchestra
 
@@ -158,12 +158,49 @@ result.says("ALL GREEN")
 result.split_by("backend:", "frontend:")   # {"backend:": [...], "frontend:": [...], "": [...]}
 ```
 
+```python
+for agent in group: ...        # a Group iterates, and has a len()
+len(group)
+
+agent.name      # the tmux session, prefix and all — the address `tell` writes to
+agent.label     # what you called it: the idea, the lens, the role. What the diagram shows
+agent.branch    # the worktree's branch, or None
+agent.state     # "waiting" · "working" · "asking" · "done" · "lost" — what colours the diagram
+agent.arrived() # is the file there *now*, regardless of what was decided earlier
+
+result.path     # where it was
+bool(result)    # false when the file is empty, so `if said:` means what it looks like
+```
+
 `group.files` is the method that earns its class. Every orchestrator ends up interpolating
 *"here is what the others produced"* into the next agent's instructions, and doing it by hand is
 a loop, a join and a formatting decision in the middle of the interesting part.
 
 `split_by` keeps the lines that matched nothing under `""` — a failure nobody owns is still a
 failure, and dropping it is how it never gets fixed.
+
+### The rest of it
+
+Small, and here because a reference that lists twelve of twenty-one methods is a reference you
+stop trusting.
+
+| | |
+|---|---|
+| `o.say(line="")` | print through the framework, so your own lines sit in the same stream as its report rather than racing it |
+| `o.named(name)` | the session name this run would use for `name` — the prefix rule, in case you need to build one yourself |
+| `o.free(names)` | refuse now if any of those names is already running. Called for you by `start` and `fan_out`; call it yourself before doing something expensive |
+| `slug(text, n=24)` | the sentence-to-name rule, trimmed at both ends and after the cut |
+| `o.argus` | **the client underneath**. Nothing is hidden behind the framework: when it does not cover something, `o.argus.call(...)` is right there, holding the same token |
+| `o.started` | every `Agent` this run has started, in order |
+| `o.stages` | the shape the diagram is drawn from: `[{"name": …, "agents": [Agent, …]}, …]` |
+| `o.here` | the answer to `who()` from when the run began — the machine, its sessions, its launchers |
+| `o.id`, `o.state`, `o.name` | how the run appears on the noticeboard |
+| `Orchestra.LOOK_EVERY` | 10 seconds — how often the waiting loop looks at the disk regardless of bells |
+| `Orchestra.BEAT_EVERY` | 60 seconds — how often a watched run says "still here", so five minutes of silence can mean something |
+
+Both constants are class attributes: change them on the class, or on one instance, if you have
+a reason. The defaults are chosen so that a file appearing with no bell costs you ten seconds
+and a killed script is noticed in five minutes.
 
 ## The prompt an agent actually receives
 
