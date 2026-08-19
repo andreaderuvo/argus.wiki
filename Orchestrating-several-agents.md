@@ -2,7 +2,7 @@
 
 Argus does not ship an orchestrator and is not going to. What it ships is the substrate one is
 made of — start a thing, see who is there, hand a sentence over, ring a person — and three
-worked examples in `scripts/`, each about two hundred commented lines, each **run against real
+worked examples in [`scripts/`](https://github.com/andreaderuvo/argus/blob/master/scripts), each about two hundred commented lines, each **run against real
 tmux before being committed**. Copy one and change the middle.
 
 The reason for examples rather than a feature: every orchestrator anybody actually wants is
@@ -14,9 +14,9 @@ lines of Python you can read is a better answer than a wizard.
 
 | | |
 |---|---|
-| **`orchestra.py`** | *N attempts at the same problem, then a judge.* One git worktree per idea so they never edit one checkout, an agent in each, and a fourth reading the results to say which won. |
-| **`referee.py`** | *N pairs of eyes on the same artefact, then an editor, then a rebuttal.* Four referees with four different lenses on a paper, an editor who reconciles them, and — with `--rebuttal` — an author agent that answers the decision. |
-| **`fullstack.py`** | *Roles that stay alive and hand work to each other in order.* A backend, a frontend and a tester in one checkout: nobody builds against an API that has not been described, and the tester's failures go back to whichever side owns them, up to a cap. |
+| **[`orchestra.py`](https://github.com/andreaderuvo/argus/blob/master/scripts/orchestra.py)** | *N attempts at the same problem, then a judge.* One git worktree per idea so they never edit one checkout, an agent in each, and a fourth reading the results to say which won. |
+| **[`referee.py`](https://github.com/andreaderuvo/argus/blob/master/scripts/referee.py)** | *N pairs of eyes on the same artefact, then an editor, then a rebuttal.* Four referees with four different lenses on a paper, an editor who reconciles them, and — with `--rebuttal` — an author agent that answers the decision. |
+| **[`fullstack.py`](https://github.com/andreaderuvo/argus/blob/master/scripts/fullstack.py)** | *Roles that stay alive and hand work to each other in order.* A backend, a frontend and a tester in one checkout: nobody builds against an API that has not been described, and the tester's failures go back to whichever side owns them, up to a cap. |
 
 ```bash
 python3 scripts/orchestra.py --repo ~/work/api \
@@ -79,9 +79,7 @@ for bell in argus.bells(since, until=deadline):     # the open connection
 argus.call("POST", "/api/relay", {"to": "frontend", "text": "the contract is written"})
 ```
 
-The client is thirty lines of `urllib` at the top of `orchestra.py`; the other two import it
-rather than copying it. It reads `~/.config/argus/config.yaml` itself and prefers the
-[agent key](An-agent-driving-Argus) if there is one, so no token is ever passed around.
+The client is [`tools/argus_client.py`](https://github.com/andreaderuvo/argus/blob/master/tools/argus_client.py) — one standard-library file, which all three import rather than copy. It reads `~/.config/argus/config.yaml` itself and prefers the [agent key](An-agent-driving-Argus) if there is one, so no token is ever passed around, and the three bugs below are fixed inside it rather than in each script.
 
 ## The bugs these examples cost, which are worth knowing
 
