@@ -54,6 +54,16 @@ than shown as a wall of arrows, which is the one case where a reader is worse of
 `cat`. It is the same engine that draws fenced diagrams inside a document, so it costs nothing
 until the first one is opened.
 
+**The colours are a choice**, in Settings. `auto` follows the app — which is what any other
+mermaid tool does, and which on a dark page means mermaid's *dark* theme, greys. The colourful
+one everybody recognises from mermaid.live is `default`, offered here as **colourful**, and it
+can be chosen against a dark app because wanting a colourful diagram on a dark page is not a
+contradiction. **forest** is greens, **flat** is the old behaviour: the app's own two greys and
+one green, restrained inside a document and dull on a diagram you are working on.
+
+Whichever is chosen, a diagram's own `classDef` and `style` lines win. The theme decides what
+an *unstyled* node looks like, never what a styled one does.
+
 `<>` switches to the source, as it does for markdown. And a diagram that will not parse keeps
 its source **and** says what mermaid objected to, with the line number: half-written is the
 normal state of a diagram you are working on, and an empty box would hide the very thing you
