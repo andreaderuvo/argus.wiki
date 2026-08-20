@@ -141,6 +141,7 @@ Everything is a config key and a command-line flag with the same name.
 | `agents` | none | keys for the agents running here: a name and a token each, able to do [five things](An-agent-driving-Argus) and nothing else |
 | `launches_a_minute` | 12 | the brake on starting things — a fan-out is a dozen in seconds, a runaway loop is hundreds |
 | `relay_a_minute` | 30 | the same, for sentences pushed into other sessions |
+| `ask_outside` | true | whether the System screen may *offer* to ask a stranger what this machine's public address is. Nothing happens without a press; `false` removes the button |
 | `tmux_socket` | tmux's default | which tmux server to drive |
 | `resize_policy` | `adapt` | `adapt`, `preserve`, `auto` — who sets the window size |
 | `max_preview_bytes` | 2 MiB | past this a text file arrives as its tail |

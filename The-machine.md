@@ -9,6 +9,25 @@ One screen that answers "is anything about to go wrong":
 - **Every disk**, with a plain reading of how close each is to full.
 - **Uptime**, and the busiest thing on the box at the top.
 
+## Where it is
+
+At the top, because "which address do I type" is the question people arrive with:
+
+- **the hostname**, and the user you would `ssh` in as
+- **every address it answers on**, the one on the default route first and marked as such. Found
+  by asking the kernel which source it would use for a route to nowhere — no packet is sent, it
+  works with the cable out, and it is right where `gethostbyname(gethostname())` says
+  `127.0.1.1` and means nothing
+- **your own address**, as the socket saw it. Behind a reverse proxy that is the proxy, so what
+  the proxy *claims* about you is shown beside it and separately: one is a fact, the other is a
+  header
+- **what the world sees**, only if you press it. The button names the service before you press,
+  because asking somebody what your address is *is* telling them. `ask_outside: false` in the
+  config removes the offer altogether
+
+Every value has a copy button. All of them exist to be typed somewhere else, and an address
+read off a screen and retyped is an address with a digit wrong in it.
+
 ## Listening ports
 
 Every port with something listening, and what is holding it. A service bound to `127.0.0.1`
@@ -20,6 +39,35 @@ terminal does the same thing on the spot.
 
 Nothing is proxied unless the server was started with `--allow-proxy` *and* that particular
 port was opened by hand. A port bound to loopback was bound there on purpose.
+
+### The address, written out
+
+Every port has a twist that opens three lines under it, whether or not it has been opened yet —
+because the way to *see* the address should not be to open the port.
+
+| | |
+|---|---|
+| **the link** | `https://this-machine:8090/proxy/11000/?token=…`, ready to paste into a new tab on the laptop you are actually working on. It carries the key, exactly like the address Argus itself is opened with, because otherwise it works in this browser and nowhere else. Clicking it opens the port on the way — the same intent as pressing *Reach it*, and still a decision a person makes rather than something the server does when asked |
+| **the ssh line** | `ssh -N -L 11000:127.0.0.1:11000 you@this-machine`, for the two things a proxy in front of HTTP cannot do: a socket that is not HTTP at all, and a page that talks over a WebSocket. One line and not one per platform — the flags differ by client, not by operating system, and Linux, macOS and every Windows since 10 all ship OpenSSH |
+| **the command** | what is actually holding the port |
+
+### What the service sees, and does not
+
+Your credentials stop at Argus. The token is taken out of the query before the request is
+passed on, the cookie and the `Authorization` header are dropped, and the `Referer` is rewritten
+to the service's own address without its query — that last one because a page opened at
+`/proxy/11000/?token=…` puts the whole address, token and all, into the referer of every
+request it makes, and a referer is not hop-by-hop. It would have gone into the service's access
+log.
+
+What the service does get is a `Host` of `127.0.0.1:<port>`, so it cannot tell it is being
+stood in front of, and — if it answers HTML — a `<base>` tag so its relative links work.
+
+**Absolute paths are handled too.** A `<base>` cannot fix `/static/app.js` or `/api/dashboard`:
+those ask the root of *Argus*. The referer says which proxied page asked, so they are sent home
+— including paths Argus itself has a file for, and including the ones under `/api/` that Argus
+would otherwise refuse before looking. Without that a dashboard renders as bare markup with no
+script, no style and no data, which is the shape this bug arrives in.
 
 ### Reaching a port nobody found
 

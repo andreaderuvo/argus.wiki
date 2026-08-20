@@ -135,3 +135,19 @@ key is absent entirely when nothing is running.
 `POST /api/tmux/launch` takes one more field for the same reason: **`desk: true`** tells
 whoever has the app open that a session started, so it lands on their desk instead of waiting
 to be found in a list. It reaches only pages open at that moment; nothing is queued.
+
+## Where it is
+
+`GET /api/network`
+
+The hostname, the user, every address this machine answers on with the routed one first, the
+address the request came from, and the ssh line for reaching a loopback port. Read entirely
+from this machine and this request: no network call is made, ever.
+
+`POST /api/network/outside`
+
+The only thing in Argus that tells somebody else anything, and a `POST` for that reason — it is
+an action with a consequence rather than a reading. It asks one of two public services what
+this machine's address looks like from outside, and asking that *is* telling them. Nothing does
+it on a timer or on anybody's behalf, the answer is not written down, and `ask_outside: false`
+refuses it outright.
