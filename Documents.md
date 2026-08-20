@@ -47,6 +47,18 @@ It is there because the header says the file's name and nothing else, which is r
 moment you want to see what is beside it or paste the path into a terminal — and both of those
 were three moves away.
 
+## Diagrams on their own
+
+A `.mmd` or `.mermaid` file — what the mermaid command line reads and writes — is drawn rather
+than shown as a wall of arrows, which is the one case where a reader is worse off than running
+`cat`. It is the same engine that draws fenced diagrams inside a document, so it costs nothing
+until the first one is opened.
+
+`<>` switches to the source, as it does for markdown. And a diagram that will not parse keeps
+its source **and** says what mermaid objected to, with the line number: half-written is the
+normal state of a diagram you are working on, and an empty box would hide the very thing you
+need to fix.
+
 ## Code, coloured
 
 A file of code opens coloured — 27 languages, chosen from the name — and the highlighter is
