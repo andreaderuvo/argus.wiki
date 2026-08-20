@@ -120,6 +120,18 @@ toolbar on a 390px phone against 802px before any of it.
   phone never triggered at all: a window there is about 380 wide, so nine buttons stayed on
   the bar and ate the session's name. The menu is read off the bar itself, so a window
   carrying buttons of its own needs no special case. See [On a phone](On-a-phone).
+- **A desk can be put away.** Hold its tab, *Put it away*, and it leaves the strip for the
+  rail — between the places the app can go and the windows you have open, with its colour, its
+  name and how many windows it holds. Clicking it brings it back and takes you there: parking
+  is somewhere to leave a desk, not a state it lives in, and a desk you use but cannot find in
+  the strip is worse than a crowded strip.
+
+  Three things make it a park rather than a hiding place. It **stays visible wherever you
+  are** — the windows below vanish when you leave the wall, rightly, but the reason to glance
+  at a parked desk is that something in it might want you. It **wears the same halo** a tab
+  does when a session in it is asking, worked out from the desk's own list rather than from
+  windows on screen, because a desk parked since the page loaded has no windows on screen at
+  all. And you cannot put away the desk you are standing on, or the last one left.
 - **A window can go behind the others.** Everything in a desk raises — clicking it, typing in
   it, opening something in it — and nothing lowered, so getting one out of the way meant
   clicking every other one in turn. The button on the title bar renumbers the stack with this
