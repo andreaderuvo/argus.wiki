@@ -38,8 +38,11 @@ names every download after the URL — which is how everything used to arrive as
 
 ## Where the file is
 
-Under the title of anything you open — on the screen and in a window — a strip says which folder
-it is in. The path opens Files there, one button puts a file browser on that folder **in the desk
+Behind the `i` — the same one a terminal wears, meaning the same thing — a strip says which
+folder the document is in. Hidden until you ask, because most of the time you already know, and
+it is one answer for every document rather than a state per window. Where a document has
+controls of its own, the strip goes *under* them: a PDF's page and zoom buttons stay the first
+row. The path opens Files there, one button puts a file browser on that folder **in the desk
 you are on**, and two copy: one a **link** to the file — its http address, with the token, the
 thing you paste into a browser or a message — and one its **absolute path**, the thing you paste
 into a terminal. Both wear the tick every other copy in this app gives you.
