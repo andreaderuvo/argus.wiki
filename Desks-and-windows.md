@@ -120,7 +120,9 @@ toolbar on a 390px phone against 802px before any of it.
   phone never triggered at all: a window there is about 380 wide, so nine buttons stayed on
   the bar and ate the session's name. The menu is read off the bar itself, so a window
   carrying buttons of its own needs no special case. See [On a phone](On-a-phone).
-- **A desk can be put away.** Hold its tab, *Put it away*, and it leaves the strip for the
+- **A desk can be put away.** The `_` on its tab — beside the cross, because those are the
+  two ways a desk leaves the strip and only one of them is final — or *Put it away* in its
+  menu. It leaves the strip for the
   rail — between the places the app can go and the windows you have open, with its colour, its
   name and how many windows it holds. Clicking it brings it back and takes you there: parking
   is somewhere to leave a desk, not a state it lives in, and a desk you use but cannot find in
