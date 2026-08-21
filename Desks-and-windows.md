@@ -207,3 +207,10 @@ Each line also has a **copy** button, for when the clipboard is where you wanted
 Only what arrives while you are attached. The history from before lives in tmux's own
 scrollback, not in the browser's terminal, so a path printed yesterday is not there.
 Scrolling back through it in copy mode repaints the pane, and what is repainted is read.
+
+**Which desk you are on stays in this browser.** The desks themselves and everything on them
+live on the machine and follow you to any device — that is the whole point of keeping the
+workspace there. *Which one you are looking at right now* does not: two devices are never on
+the same desk, the phone watching a build while the laptop reads a paper, so sharing it would
+mean whichever moved last dragged the other one with it. Found the hard way, by a second
+browser quietly moving the first one mid-sentence.
