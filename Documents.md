@@ -40,8 +40,12 @@ names every download after the URL — which is how everything used to arrive as
 
 Under the title of anything you open — on the screen and in a window — a strip says which folder
 it is in. The path opens Files there, one button puts a file browser on that folder **in the desk
-you are on**, and one copies the file's absolute path with the tick every other copy in this app
-gives you.
+you are on**, and two copy: one a **link** to the file — its http address, with the token, the
+thing you paste into a browser or a message — and one its **absolute path**, the thing you paste
+into a terminal. Both wear the tick every other copy in this app gives you.
+
+Two buttons because they are two different answers. For a PDF especially, what is useful to
+hand somebody is a link that opens the document, not a filename they cannot reach.
 
 It is there because the header says the file's name and nothing else, which is right until the
 moment you want to see what is beside it or paste the path into a terminal — and both of those
