@@ -72,7 +72,10 @@ because only one can be on and being adjacent is the whole explanation.
 - **The tree** expands folders in place, for following a path down without losing where you
   came from.
 
-Same click and the same menu in all three, on a right-click or a long press. A browser in a
+Same click and the same menu in all three: a right-click where there is a right button, a
+**long press** where there is not — half a second, with enough slack for a hand that is never
+quite still, and the tap that would otherwise follow it is swallowed so the menu does not also
+open the folder behind itself. A browser in a
 window remembers its own arrangement; the panes and the sidebar share one.
 
 **Uploading** takes drag-and-drop onto a pane, or the ↑ button. Files are streamed to a
