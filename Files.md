@@ -61,13 +61,19 @@ A link behind a login works: there is a box for headers, one per line, and **pas
 the address, the `-H` headers, `-b` cookies and `-u` credentials from it. Nothing is stored;
 they are used for that one request.
 
-**Icons or a list.** The grid button lays a folder out the way every desktop has laid one out
-for forty years: a glyph and a name, in rows that wrap. The list is right when you are reading
-— sizes, dates, forty lines at a glance — and wrong when you are finding your way, which is
-most of what a folder of folders is for: names in a column all look alike, and the eye that
-knows a project by where its folder sits has nothing to work with. Same click, and the same
-menu on a right-click or a long press. A browser in a window remembers its own arrangement;
-the panes and the sidebar share one.
+**Three arrangements, one choice.** Icons, a list, or the tree — three buttons in a set,
+because only one can be on and being adjacent is the whole explanation.
+
+- **Icons** lay a folder out the way every desktop has for forty years: a glyph and a name, in
+  rows that wrap. For *finding your way*, which is most of what a folder of folders is for —
+  names in a column all look alike, and an eye that knows a project by where its folder sits
+  has nothing to work with.
+- **A list** is for reading: sizes, dates, forty lines at a glance.
+- **The tree** expands folders in place, for following a path down without losing where you
+  came from.
+
+Same click and the same menu in all three, on a right-click or a long press. A browser in a
+window remembers its own arrangement; the panes and the sidebar share one.
 
 **Uploading** takes drag-and-drop onto a pane, or the ↑ button. Files are streamed to a
 dotted part-file and renamed into place only once complete, so an interrupted upload never
