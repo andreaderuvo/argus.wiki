@@ -39,7 +39,11 @@ names every download after the URL — which is how everything used to arrive as
 ## Where the file is
 
 Behind the `i` — the same one a terminal wears, meaning the same thing — a strip says which
-folder the document is in. Hidden until you ask, because most of the time you already know, and
+folder the document is in and **when it last changed, to the minute**. The listing says
+`18:04` for today and `25 Aug` for anything older, which is right in a column of forty files
+and wrong here: a document being rewritten while you read it is one whose *time* you want, and
+`25 Aug` does not tell you whether the run that was meant to update it has finished. Its size
+is in the tooltip, which is the other half of that question. Hidden until you ask, because most of the time you already know, and
 it is one answer for every document rather than a state per window. Where a document has
 controls of its own, the strip goes *under* them: a PDF's page and zoom buttons stay the first
 row. The path opens Files there, one button puts a file browser on that folder **in the desk
