@@ -80,6 +80,23 @@ its source **and** says what mermaid objected to, with the line number: half-wri
 normal state of a diagram you are working on, and an empty box would hide the very thing you
 need to fix.
 
+## A document that is being rewritten
+
+In a window — not on the full screen, where there is nothing to follow with — a document wears
+two buttons. The **circular arrow** reads it again now, whatever the disk says. The **eye**
+beside it is the switch: while it is on, the file is checked every three seconds and reloaded
+when it changes, which is what you want in front of a report a job is regenerating.
+
+A PDF reloads with the rest, and **comes back to the page, the scroll and the zoom you were
+on**. It used to offer instead — *this file has changed, [Reload]* — on the reasoning that a
+document rebuilt while you read page thirty must not throw you to page one. That stopped being
+true when this viewer learned to remember the place, and what was left was a notice standing
+between you and the new version you had already asked to see.
+
+A reload that lands mid-write draws a broken document for one tick and then fixes itself: a
+file still being written keeps changing, so the next check reloads it again, and the last
+reload is the finished one.
+
 ## Code, coloured
 
 A file of code opens coloured — 27 languages, chosen from the name — and the highlighter is
