@@ -70,6 +70,8 @@ the filesystem are the same room here:
   search box, Word, images, a log that starts at the end
 - a screenshot you paste lands in the folder you are looking at and **hands you back its
   path**, ready to paste into the session as the next instruction
+- a file you **drag onto the session itself** is uploaded and its absolute path goes to
+  your clipboard — the shortest way to get something off your laptop and into a prompt
 
 None of this runs the agent or knows anything about it. Argus attaches to the tmux session
 it already lives in, the way another terminal window would.
@@ -248,6 +250,9 @@ services.</sub>
 - **Paste a screenshot straight into a folder.** Ctrl+V in a listing writes the clipboard
   image where you are looking, named `screenshot-1.png`, `screenshot-2.png` — the number
   is the server's, so nothing is ever overwritten and two devices cannot collide.
+- **Drop a file on a terminal** and it lands in `drop_dir` with its absolute path on your
+  clipboard. A terminal is not a folder, so the server picks the one place drops go and
+  makes it the first time it is needed.
 - **Video and audio play in the window**, streamed with range requests so the scrubber
   works from the first second, and they keep your place across a reload.
 - **Type a path where the path is shown.** Click the address and write in it, `~` included,

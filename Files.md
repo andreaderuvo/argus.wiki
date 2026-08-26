@@ -82,6 +82,10 @@ window remembers its own arrangement; the panes and the sidebar share one.
 dotted part-file and renamed into place only once complete, so an interrupted upload never
 leaves a truncated file wearing the real name.
 
+**Dropping onto a session** instead of a pane puts the file in one folder the server keeps
+for that and hands you its absolute path, which is what a terminal wants — see [dropping a
+file onto a session](Sessions-and-the-terminal#dropping-a-file-onto-a-session).
+
 **Pasting a screenshot** — Ctrl+V in a listing — writes the clipboard image into the folder
 you are looking at, named `screenshot-1.png`, `screenshot-2.png`, and hands the path back
 to the clipboard so you can paste it into a session as the next instruction. The number is
