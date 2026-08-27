@@ -46,8 +46,19 @@ OSC 52 escape, which Argus also honours.
 ## Dropping a file onto a session
 
 Drag a file from your desktop onto a terminal — in a window or filling the screen — and it
-is uploaded and **its absolute path goes to your clipboard**. Paste it into whatever is
-running there: `read /home/you/argus-drops/paper.pdf` and the agent has it.
+is uploaded and **its path is typed into that session**. Not sent: it sits at the prompt, or
+in the agent's input box, waiting for you to say what to do with it. `read` in front of it,
+Enter, and the agent has the file.
+
+The path was always going to be typed there — that is what the drop was for — and handing it
+over through the clipboard left you to do the last step by hand, which on a phone is two taps
+and a long press. It goes to the clipboard as well, quietly, for when the file is meant for
+something other than that session.
+
+**How you know it worked:** the frame the drag drew comes back for a moment, solid and green,
+and the path appears where your cursor is. A file whose name has a space in it arrives
+quoted, so the shell still sees one argument, and each drop ends with a space so a second one
+does not begin where the first ended.
 
 This is the same move as pasting a screenshot into a listing, from the other end. The
 alternative was `scp` from your laptop and then working out where it went, or opening a
@@ -60,9 +71,10 @@ before. The name it arrived with is kept; the second `report.pdf` becomes `repor
 rather than being refused, because the second version of a report is the normal case and
 you were not looking at that folder anyway. Nothing in there is ever deleted for you.
 
-Over plain HTTP the clipboard API does not exist, so the path arrives as a message you can
-tap to copy — which counts as the gesture the browser wanted. Several files at once copy
-one path per line.
+Several files at once are typed as a list, ready for a command that takes several.
+
+None of this depends on the clipboard, which matters: over plain HTTP the clipboard API does
+not exist at all, and this is the one path into a session that never needed it.
 
 It needs `--allow-write`; a read-only Argus does not light a session up as somewhere a file
 can land. And nothing dropped anywhere on the page can navigate the tab away from the app
