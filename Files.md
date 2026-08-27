@@ -86,8 +86,9 @@ leaves a truncated file wearing the real name.
 for that and hands you its absolute path, which is what a terminal wants — see [dropping a
 file onto a session](Sessions-and-the-terminal#dropping-a-file-onto-a-session).
 
-**Text you have, rather than a file you have**, is the third button in the row: paste a large
-piece of text and it is written into this folder as a file, with the path handed back — see
+**Text you have, rather than a file you have**, is the third button in the row: it opens a
+window you paste into, and what you paste is written into this folder as a file, with the
+path handed back — see
 [text you have, as a file you can name](Sessions-and-the-terminal#text-you-have-as-a-file-you-can-name).
 
 **Pasting a screenshot** — Ctrl+V in a listing — writes the clipboard image into the folder

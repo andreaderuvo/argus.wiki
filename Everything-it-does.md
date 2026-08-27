@@ -72,7 +72,7 @@ the filesystem are the same room here:
   path**, ready to paste into the session as the next instruction
 - a file you **drag onto the session itself** is uploaded and its absolute path goes to
   your clipboard — the shortest way to get something off your laptop and into a prompt
-- and a large piece of **text** you paste into a box becomes a file the same way, for when
+- and a large piece of **text** you paste into a window becomes a file the same way, for when
   what you have is not a file yet
 
 None of this runs the agent or knows anything about it. Argus attaches to the tmux session
@@ -255,8 +255,9 @@ services.</sub>
 - **Drop a file on a terminal** and it lands in `drop_dir` with its absolute path on your
   clipboard. A terminal is not a folder, so the server picks the one place drops go and
   makes it the first time it is needed.
-- **Text into a file.** Paste a wall of text into a box and get a path to it — in the drop
-  folder from the desk's row, or in the folder you are looking at from the browser's.
+- **Text into a file.** A window you paste a wall of text into, and get a path to it — in the
+  drop folder from the desk's row, or in the folder you are looking at from the browser's. It
+  stays open beside the session the text is for, and an unsaved draft survives a reload.
 - **Video and audio play in the window**, streamed with range requests so the scrubber
   works from the first second, and they keep your place across a reload.
 - **Type a path where the path is shown.** Click the address and write in it, `~` included,

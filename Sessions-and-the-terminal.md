@@ -70,9 +70,14 @@ any more, which used to be one slip of the hand while dragging towards a folder.
 
 ## Text you have, as a file you can name
 
-**Text** in the desk's row opens a box: paste, and it is saved as a file whose path comes
-back on your clipboard. Same errand as the drop, for the case where what you have is not a
-file yet — eight thousand characters of log, a schema, somebody's email.
+**Text** in the desk's row opens a **window**: paste, and it is saved as a file whose path
+comes back on your clipboard. Same errand as the drop, for the case where what you have is
+not a file yet — eight thousand characters of log, a schema, somebody's email.
+
+A window and not a box that takes over the screen, because of what it is for: the text is
+going to somebody in the terminal beside it, and you want to see both. It sits on the desk
+like everything else, is moved and resized like everything else, and stays open while you
+paste the next thing.
 
 The terminal is the wrong shape for that text. Pasted into a prompt it is a wall an agent
 reads badly and a pane redraws slowly; pasted into `cat > file` it is at the mercy of
@@ -80,9 +85,17 @@ bracketed paste and of whatever the text does to the shell. A path is one line, 
 agent opens the file itself.
 
 It lands where drops land and is called `note.txt` unless you say otherwise — the name is a
-box, so `schema.json` or `mail.eml` if the extension matters to whatever reads it next. A
-name already taken becomes `note-2.txt`. **Ctrl+Enter** saves; Enter cannot, because the
-whole point is text with a great many newlines in it.
+box, and the window's title follows it, so `schema.json` or `mail.eml` if the extension
+matters to whatever reads it next. A name already taken becomes `note-2.txt`. **Ctrl+Enter**
+saves; Enter cannot, because the whole point is text with a great many newlines in it.
+
+Where it went stays **on the window**, with its own copy button: a clipboard holds one thing
+and the next thing you copy is the next thing you copy, while the path on the window is still
+readable in an hour, which is when you want it again.
+
+An unsaved draft survives a reload — kept in the tab, never sent anywhere and never written
+into your preferences, which are one document every device fetches and no place for a
+scratch pad's contents.
 
 The same button sits in the file browser's toolbar beside ↑ and 🔗, and there it writes into
 **the folder you are looking at**: when a folder is in front of you, that is where you mean
