@@ -80,6 +80,21 @@ It needs `--allow-write`; a read-only Argus does not light a session up as somew
 can land. And nothing dropped anywhere on the page can navigate the tab away from the app
 any more, which used to be one slip of the hand while dragging towards a folder.
 
+## Ctrl+V an image into a session
+
+Copy a screenshot and paste it **with the cursor still in the prompt**. It becomes a file in
+the drop folder — `screenshot-1.png`, numbered by the server, because the clipboard calls
+every one of them `image.png` — and its path is typed into the session, exactly as a dropped
+file's is.
+
+A terminal owns its paste, so the rule is narrow: Argus takes only a clipboard carrying an
+*image file*. Text of every kind still goes to tmux untouched, including the HTML flavour
+that rides along with a copied picture. That is what lets both live on one keystroke.
+
+Pasting where no folder is open used to say "open a folder first". Now it goes to the drop
+folder and hands back the path. A file listing in front of you still wins: you were looking
+at that folder, so the image goes there.
+
 ## Text you have, as a file you can name
 
 **Text** in the desk's row opens a **window**: paste, and it is saved as a file whose path

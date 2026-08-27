@@ -74,6 +74,8 @@ the filesystem are the same room here:
   your clipboard — the shortest way to get something off your laptop and into a prompt
 - and a large piece of **text** you paste into a window becomes a file the same way, for when
   what you have is not a file yet
+- **Ctrl+V a screenshot into the session itself**, cursor still in the prompt: it becomes a
+  file and its path is typed there
 
 None of this runs the agent or knows anything about it. Argus attaches to the tmux session
 it already lives in, the way another terminal window would.
