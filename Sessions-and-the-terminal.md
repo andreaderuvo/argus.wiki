@@ -91,6 +91,15 @@ A terminal owns its paste, so the rule is narrow: Argus takes only a clipboard c
 *image file*. Text of every kind still goes to tmux untouched, including the HTML flavour
 that rides along with a copied picture. That is what lets both live on one keystroke.
 
+**Ctrl+V is a paste here, not a `^V` sent onward.** xterm hands that key to the far end as a
+control code, which through a browser can only disappoint: an agent that receives it goes
+looking through the *server's* clipboard, and your image is on the machine with the keyboard.
+Measured — with the key pressed for real, no paste event reached the page at all. So the
+terminal gives the key up and the browser does what it does everywhere else.
+
+A literal `^V` — readline's quoted-insert, vim's visual block — is still there: tap **Ctrl**
+on the key bar, then V.
+
 Pasting where no folder is open used to say "open a folder first". Now it goes to the drop
 folder and hands back the path. A file listing in front of you still wins: you were looking
 at that folder, so the image goes there.
