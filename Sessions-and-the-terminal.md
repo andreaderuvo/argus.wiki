@@ -68,6 +68,26 @@ It needs `--allow-write`; a read-only Argus does not light a session up as somew
 can land. And nothing dropped anywhere on the page can navigate the tab away from the app
 any more, which used to be one slip of the hand while dragging towards a folder.
 
+## Text you have, as a file you can name
+
+**Text** in the desk's row opens a box: paste, and it is saved as a file whose path comes
+back on your clipboard. Same errand as the drop, for the case where what you have is not a
+file yet — eight thousand characters of log, a schema, somebody's email.
+
+The terminal is the wrong shape for that text. Pasted into a prompt it is a wall an agent
+reads badly and a pane redraws slowly; pasted into `cat > file` it is at the mercy of
+bracketed paste and of whatever the text does to the shell. A path is one line, and the
+agent opens the file itself.
+
+It lands where drops land and is called `note.txt` unless you say otherwise — the name is a
+box, so `schema.json` or `mail.eml` if the extension matters to whatever reads it next. A
+name already taken becomes `note-2.txt`. **Ctrl+Enter** saves; Enter cannot, because the
+whole point is text with a great many newlines in it.
+
+The same button sits in the file browser's toolbar beside ↑ and 🔗, and there it writes into
+**the folder you are looking at**: when a folder is in front of you, that is where you mean
+it to go. The drop folder is for when there is no folder in front of you.
+
 ## Paths and URLs are clickable
 
 Hovering a line asks the server which of its words are real files. Those get underlined;
