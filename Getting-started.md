@@ -146,6 +146,7 @@ Everything is a config key and a command-line flag with the same name.
 | `resize_policy` | `adapt` | `adapt`, `preserve`, `auto` — who sets the window size |
 | `max_preview_bytes` | 2 MiB | past this a text file arrives as its tail |
 | `max_upload_bytes` | 2 GiB | per-file upload cap, 0 for none |
+| `drop_keep_days` | 0 | delete drops older than this many days, swept at startup and once a day. 0 keeps them for ever. Also `--drop-keep-days N`, and *Keep dropped files for* in Settings |
 | `drop_dir` | `argus-drops` | where a file [dropped on a session](Sessions-and-the-terminal#dropping-a-file-onto-a-session) lands. Relative means inside the first root, which is what keeps the default inside the jail on a machine serving `/data` rather than a home directory. An absolute path is taken as written and must sit inside `roots`. Empty and a session takes no drops |
 
 ## Running it as a service

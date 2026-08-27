@@ -69,7 +69,21 @@ folder the server keeps for exactly this, `drop_dir` in the config. By default t
 `argus-drops` inside the first root, made the first time you drop something and never
 before. The name it arrived with is kept; the second `report.pdf` becomes `report-2.pdf`
 rather than being refused, because the second version of a report is the normal case and
-you were not looking at that folder anyway. Nothing in there is ever deleted for you.
+you were not looking at that folder anyway.
+
+**Nothing in there is deleted unless you ask.** `drop_keep_days` — in the config, as
+`--drop-keep-days N`, or as *Keep dropped files for* in Settings → Files — sweeps it when the
+server starts and once a day after that: files older than N days, by when they were last
+written, and nothing else. Folders in there are left alone, and so are symlinks: a tidy-up
+that recursed would be a recursive delete, and following a link would reach outside the
+folder entirely. Every file it removes is named in the log, because this deletes without
+asking. **0, the default, keeps everything for ever** — a path handed to an agent yesterday
+has to still resolve today, and choosing which of your files have expired is not something to
+do quietly.
+
+Setting it from Settings sweeps immediately and says how many went: a number whose effect you
+only see tomorrow is one you cannot tell you set correctly. It writes the one line into the
+config file and leaves the rest of it, comments included, exactly as you wrote it.
 
 Several files at once are typed as a list, ready for a command that takes several.
 
