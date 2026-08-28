@@ -214,3 +214,38 @@ hook at **ntfy** (self-hosted or not), Gotify or Pushover *as well as* at Argus.
 line in the same script, a native app on the phone, and no certificate needed on this
 side. Argus deliberately does not do this itself: it would be a worse version of a tool
 that already exists.
+
+## While you were away
+
+Every other screen here answers *what is happening*. **Since** answers the one you open a
+phone for: **did anything happen, and does it need me.**
+
+It is the interval, not the state. Since you last looked at it — this device's own idea of
+"last", because a phone checked at breakfast has no business telling the desk it has already
+seen the night's work — four kinds of news, in the order they have a claim on you:
+
+- **Waiting for you.** Bells that came in `asking`, and orchestrations stuck on a question.
+  A question is a job that has stopped; everything below is news you can read or not read.
+- **Finished.** What rang `done` or `failed`, and orchestrations that ended or were lost.
+- **Started while you were away**, by name and by time.
+- **Written** — the files that appeared or were rewritten in your desks' folders and the drop
+  folder. This is the half nothing else can tell you: a bell says an agent stopped, never what
+  came out of it. At breakfast that is usually the whole question.
+
+Each line opens the thing it names: the session, or the file.
+
+**Nothing happened** is an answer, and it is printed as one. Most mornings it is the one you
+want.
+
+Seen on the way in, not on the way out: what is on the screen is what happened *before* you
+opened it, and anything arriving while you read rings on its own, as it always does. The
+count on the tab is bells this page has heard since that mark — bells that rang while the
+browser was shut are on the server and appear when you open the screen, so the badge stays
+quiet rather than inventing a number.
+
+The walk over the folders has a search's brakes on it: `.git`, `node_modules`, a conda
+install and the rest are pruned, dotfiles are somebody's tool talking to itself, folders are
+never reported — a folder's time changes whenever anything inside it does — and it stops at
+forty files. A desk whose folder has been moved is skipped rather than refused: a summary
+that fails because one desk went stale is not a summary.
+
