@@ -99,6 +99,36 @@ switch rather than staying whatever they were drawn in.
 Loaded only when a document of this kind is actually opened — three.js is by far the largest
 thing vendored for a viewer here, and the overwhelming majority of documents are not meshes.
 
+## A STEP file
+
+`.step` and `.stp` open the same way — orbitable, faceted, in this app's own colours — but
+they are a different kind of file underneath, and the difference is worth knowing.
+
+An STL is triangles; a STEP file is a **boundary representation**: curved surfaces described
+algebraically, the way the CAD program that wrote it actually thinks about the part, plus —
+often — several parts in one file, each placed where they belong in the assembly. Turning
+that into triangles for a screen is a CAD kernel's job, and this uses a real one:
+[OCCT](https://dev.opencascade.org/), the engine behind FreeCAD and much else, compiled to
+WebAssembly by [occt-import-js](https://github.com/kovacsv/occt-import-js) and loaded only
+when a `.step` is actually opened — 7.5 MB, by far the largest thing vendored here, next to
+which three.js itself is small.
+
+**Several parts stay assembled.** Centring a multi-part file the way a single STL is centred
+— each part pulled to the origin on its own — would scatter the assembly into a pile of
+disconnected shapes sitting on top of each other. Every part in the file is offset by the
+same amount instead, computed from the bounding box of the whole assembly, so a bolt through
+two plates is still a bolt through two plates.
+
+**Colour is this app's, not the file's.** A STEP file can carry a colour per part, sometimes
+per face — the same choice binary STL's extended colour byte makes, and the same answer:
+ignored, in favour of the one palette used everywhere else in here. Shape is what the file
+is asked for; colour is asked of the theme.
+
+`occt-import-js` and OCCT itself are **LGPL-2.1**, not MIT like everything else vendored
+here — noted in `static/vendor/occt-import-js-*/NOTICE.md`, along with why loading it as a
+plain fetched file rather than bundling it into `app.js` already satisfies what that licence
+asks for.
+
 ## A document that is being rewritten
 
 In a window — not on the full screen, where there is nothing to follow with — a document wears
