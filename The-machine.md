@@ -40,6 +40,13 @@ terminal does the same thing on the spot.
 Nothing is proxied unless the server was started with `--allow-proxy` *and* that particular
 port was opened by hand. A port bound to loopback was bound there on purpose.
 
+**Opening one is remembered**, in a small file beside the config, so a restart is not the
+same as closing every port that was open before it — a job left running for days should not
+need somebody to come back and press *Reach it* again each time the machine is rebooted.
+`--allow-proxy` still gates all of it on every request, on every restart: losing that flag
+is exactly as it should be, and this only restores a decision that was already made while
+it was on.
+
 ### The address, written out
 
 Every port has a twist that opens three lines under it, whether or not it has been opened yet —
