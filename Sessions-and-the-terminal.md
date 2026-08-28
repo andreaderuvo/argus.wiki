@@ -71,6 +71,13 @@ before. The name it arrived with is kept; the second `report.pdf` becomes `repor
 rather than being refused, because the second version of a report is the normal case and
 you were not looking at that folder anyway.
 
+**One tap to it from anywhere.** A folder icon in the header — hidden on a server with no
+`drop_dir` — opens a window onto that folder on the desk you are on, whichever screen you
+were looking at: a document, Settings, another desk entirely. The desk's own **Browser**
+button opens *that* desk's folder, which is a different thing; a screenshot pasted from
+Settings has nothing to do with any one desk, and until this existed, reaching it meant
+remembering the path and typing it in.
+
 **Nothing in there is deleted unless you ask.** `drop_keep_days` — in the config, as
 `--drop-keep-days N`, or as *Keep dropped files for* in Settings → Files — sweeps it when the
 server starts and once a day after that: files older than N days, by when they were last
