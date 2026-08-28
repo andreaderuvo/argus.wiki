@@ -80,6 +80,25 @@ its source **and** says what mermaid objected to, with the line number: half-wri
 normal state of a diagram you are working on, and an empty box would hide the very thing you
 need to fix.
 
+## A 3D mesh
+
+An `.stl` file is drawn as the shape it describes, orbitable with a drag — the file itself is
+just a list of triangles, and a wall of `facet normal … vertex …` is the same "worse off than
+`cat`" case a bare mermaid diagram used to be. Binary or ASCII, without being told which,
+because the format itself does not say either.
+
+**Faceted on purpose.** Each triangle's normal is computed from its own geometry rather than
+trusted from the file, which is both the conventional look for a printed or milled part —
+edges, not a smooth blend across them — and the safer choice: a bad or absent normal in the
+file is a real thing that happens, and a computed one cannot be wrong in the same way.
+
+**Wears this app's palette**, the same bargain a mermaid diagram already made: the model's
+colour and the space around it are the accent and the background, and both follow a theme
+switch rather than staying whatever they were drawn in.
+
+Loaded only when a document of this kind is actually opened — three.js is by far the largest
+thing vendored for a viewer here, and the overwhelming majority of documents are not meshes.
+
 ## A document that is being rewritten
 
 In a window — not on the full screen, where there is nothing to follow with — a document wears
