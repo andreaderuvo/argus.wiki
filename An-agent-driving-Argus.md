@@ -161,3 +161,33 @@ that holds a shell is not a thing to publish — and the bundle is vendored like
 so it works on a machine with no way out to the internet.
 
 The written version, for reading rather than poking, is [The API](The-API).
+
+## Asking you a question, and waiting for the answer
+
+    if argus.ask("4 isolates are missing too many loci. Drop them?",
+                 ["drop", "keep", "stop"]) == "drop":
+        ...
+
+The one thing an agent cannot do for itself. It can read, write, run and tell you it has
+finished — and then it stops, because the next decision is yours, and asking for it otherwise
+means printing a question into a pane and hoping somebody is looking at that pane.
+
+The question rings the same bell everything else rings, so it reaches the phone the same way,
+and it appears at the top of [While you were away](Notifications#while-you-were-away) with
+**its options as buttons**. One tap and the agent's call returns the word you tapped. Without
+options there is a box, which is right for "what should I call it" and wrong for "shall I
+overwrite it" — and the second kind is most of why this exists.
+
+`argus.ask` keeps coming back for the same question until `patience` runs out (six hours by
+default), because no single HTTP call can be held open that long and a dropped line must not
+lose a question. It returns `None` when nobody answered: decide for yourself, or stop and say
+why — a job that hangs for ever is worse than one that stopped with a reason.
+
+**An agent key may ask and may wait. It may not answer** — not its own question and not
+anybody else's, and it cannot read the list of what everyone is waiting on. The entire value
+of a question is that a person answered it; an agent able to answer its own would have
+invented a slower way of deciding by itself.
+
+Nothing is written to disk. A question that outlived the process which asked it is a question
+nobody can answer, because the agent waiting on it is gone too.
+
