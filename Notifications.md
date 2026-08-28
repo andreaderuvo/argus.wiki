@@ -222,15 +222,22 @@ phone for: **did anything happen, and does it need me.**
 
 It is the interval, not the state. Since you last looked at it — this device's own idea of
 "last", because a phone checked at breakfast has no business telling the desk it has already
-seen the night's work — four kinds of news, in the order they have a claim on you:
+seen the night's work.
 
-- **Waiting for you.** Bells that came in `asking`, and orchestrations stuck on a question.
-  A question is a job that has stopped; everything below is news you can read or not read.
-- **Finished.** What rang `done` or `failed`, and orchestrations that ended or were lost.
-- **Started while you were away**, by name and by time.
-- **Written** — the files that appeared or were rewritten in your desks' folders and the drop
-  folder. This is the half nothing else can tell you: a bell says an agent stopped, never what
-  came out of it. At breakfast that is usually the whole question.
+**Grouped by desk**, not by category. "Did anything happen with the salmonella run" is a
+question about a desk, not about whether it was a bell or a file — a desk is sessions plus a
+folder, which is exactly the two things every kind of news here is about, and reading four
+flat lists that mix every project together answers a question nobody asked. A bell from
+`claude`, a file written in the folder that desk opens to, a session started there: all of it
+under one heading, named after the desk. Within a desk, a question comes first — everything
+below it on this whole screen is news you can read or not read, and a question is a job that
+has stopped — then what finished or failed, then what started, then what was written.
+
+A desk with an open question floats above the others; otherwise they keep the order they
+already sit in along the top of the Wall. **Elsewhere** is the tail: a bell from a session
+that was never added to any desk, or one that was and has since been removed from all of
+them. A run is placed by its own agents — each is named after the session it runs in, so a
+run belongs wherever most of them do.
 
 Each line opens the thing it names: the session, or the file.
 
@@ -248,4 +255,9 @@ install and the rest are pruned, dotfiles are somebody's tool talking to itself,
 never reported — a folder's time changes whenever anything inside it does — and it stops at
 forty files. A desk whose folder has been moved is skipped rather than refused: a summary
 that fails because one desk went stale is not a summary.
+
+A file is placed by the *deepest* desk folder it sits under, not the first one that matches.
+One desk's home is often a parent of another's — a workspace root above several project
+folders open as their own desks — and a file inside the project folder is that project's
+news, not the root's.
 
