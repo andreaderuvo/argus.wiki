@@ -21,8 +21,8 @@ configuration when they start, so it counts from the next one you open.
 The rest of this section is what the button does, for when you would rather do it
 yourself or the button found a hook of yours in the way.
 
-Both agents people run in here can call a program when a turn ends, and the hook knows
-which of the two cases it is. It posts to Argus:
+Every agent this wires up can call a program when a turn ends, and the hook knows which
+of the two cases it is. It posts to Argus:
 
 [`tools/argus-bell`](https://github.com/andreaderuvo/argus/blob/master/tools/argus-bell) in the repository is this script, ready to copy into `~/bin`. It reads
 the token from the Argus config rather than keeping a copy, finds the tmux session by
@@ -49,6 +49,23 @@ curl -s -X POST http://127.0.0.1:8090/api/bell \
 }
 ```
 
+**Gemini CLI** — in `~/.gemini/settings.json`, the identical shape as Claude Code's, under
+its own names: `AfterAgent` for a finished turn, `Notification` for the one case it
+currently raises one for, a tool permission prompt:
+
+```json
+{
+  "hooks": {
+    "AfterAgent": [{ "hooks": [{ "type": "command", "command": "~/bin/argus-bell done" }] }],
+    "Notification": [{ "hooks": [{ "type": "command", "command": "~/bin/argus-bell asking" }] }]
+  }
+}
+```
+
+Gemini passes its own JSON on **stdin**, not as an argument — `session_id`, `cwd`,
+`notification_type`, and the rest. `argus-bell` does not read it: it already asks tmux
+directly which session it is running in, so there is nothing in that payload it needs.
+
 **Codex** — in `~/.codex/config.toml`, `notify` is called with a JSON argument whose type
 is `agent-turn-complete`:
 
@@ -58,6 +75,13 @@ notify = ["/home/you/bin/argus-bell", "done"]
 
 Hook schemas move between versions; if a key here does not match yours, the shape of the
 idea is still right — run one command, pass `done` or `asking`.
+
+**Grok Build** needs nothing written for it at all, and *Let your agents ring* does not
+try to. It reads `~/.claude/settings.json` on its own, by default, alongside its own
+`~/.grok/hooks/` — wiring Claude Code up here wires Grok Build up with it, for free. Turn
+this off in Grok's own config with `[compat.claude] hooks = false`, in which case the
+Claude Code hooks above stop reaching it and there is currently no Grok-specific
+equivalent in this wiki to fall back on — the two are meant to be read together.
 
 ### 2. The escape sequence — for everything that is not an agent
 
