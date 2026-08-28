@@ -135,6 +135,29 @@ the session that natters, or the one somebody else is watching.
 Silence belongs to the session rather than to the desk or the window — it is the same
 tmux session wherever it is shown — so it holds everywhere and across reloads.
 
+## A quiet mark, which is not a bell
+
+Everything above rings because something *told* it to. This is the one thing in Argus
+that guesses — deliberately, and only a little.
+
+It cannot tell "finished" from "waiting for you" either; nothing watching a terminal
+can, which is the whole reason a hook exists and this is not one. What it can honestly
+say is narrower: this pane was printing steadily a moment ago, and has now said nothing
+for a while. Sometimes that is a question sitting unanswered, sometimes a job that
+quietly finished — either way, worth a glance sooner than a pane that has been silent
+for an hour, which is the ordinary resting state of most terminals and would light up
+right along with it if this only asked "how long since it last spoke". So it asks a
+second question first: was it actually busy just before it went quiet.
+
+**A small dim dot on the window, nothing else.** No sound, no toast, no badge on any
+tab, and a colour no real bell uses — a mark meant to be glanced at or ignored, never
+one that pushes at anyone. It clears the moment the pane speaks again, and it clears
+when you type into it too, which is a stronger signal than merely looking: you can look
+at a stuck pane and still not have dealt with it.
+
+This lives only on a window on the Wall — the mobile screen has nowhere to put a mark
+that isn't already a bell.
+
 ## In another tab, without HTTPS
 
 This is the case that matters, and it works over plain `http://`.
