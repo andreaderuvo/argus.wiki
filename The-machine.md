@@ -9,6 +9,19 @@ One screen that answers "is anything about to go wrong":
 - **Every disk**, with a plain reading of how close each is to full.
 - **Uptime**, and the busiest thing on the box at the top.
 
+## The same reading, in the header
+
+The worst of those numbers again, as a small icon on every screen — not only this one.
+The point of it is that noticing a disk filling up should not depend on remembering to
+come back and look: it is read on its own clock, every 30 seconds, whether or not this
+screen is open, and paused while the tab is in the background.
+
+It is quiet on purpose. A fine reading is a plain icon, the same as any other in the
+header — nothing pinned there permanently should shout, or it stops being noticed within
+a day. It picks up amber or red only once the worst number actually crosses into warning
+or critical, the same thresholds and the same two words this screen uses for its own hero
+number, and a click opens this screen.
+
 ## Where it is
 
 At the top, because "which address do I type" is the question people arrive with:
