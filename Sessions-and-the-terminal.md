@@ -10,6 +10,14 @@ poll of `capture-pane`, so full-screen programs, colour and mouse mode all work.
 
 - **Every session says how long it has been up** rather than the day it started. "Aug 03" answers a question nobody asks; what you want to know is whether something has been going for ten minutes or for two months. The exact moment is still there, on hover.
 
+- **Every session says how much RAM it is using**, and not just the shell sitting in the
+  pane — a shell alone never grows past a few megabytes, whatever is actually eating
+  memory is something that shell went on to start. So the figure is the pane's own
+  process plus every descendant it has spawned, summed across every pane the session
+  holds, which is what makes a runaway job show up on the session that started it rather
+  than as an anonymous number on the System screen. It costs one `list-panes` and one
+  `ps` for the whole server, not per session, and it is only read when this screen opens.
+
 ## The key bar
 
 A phone has no Ctrl, no Esc and no arrows. The bar under the terminal has them, plus:
