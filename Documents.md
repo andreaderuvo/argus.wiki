@@ -25,6 +25,8 @@ Everything opens where it is, rather than being downloaded first.
 - **Word, ODT, RTF** through pandoc when the machine has it — headings, lists, tables,
   links, and figures inlined — with the plain-text extraction as the fallback when it does
   not.
+- **Excel — `.xlsx` and `.xlsm`** — as a real HTML table, one per sheet, read directly
+  rather than through pandoc — see below.
 - **Images** inline. **Logs** and any text file too large to send whole arrive as their
   tail, which is the part anyone wants, and the viewer says so and starts at the end.
 
@@ -128,6 +130,36 @@ is asked for; colour is asked of the theme.
 here — noted in `static/vendor/occt-import-js-*/NOTICE.md`, along with why loading it as a
 plain fetched file rather than bundling it into `app.js` already satisfies what that licence
 asks for.
+
+## A spreadsheet
+
+`.xlsx` and `.xlsm` render as a real `<table>`, one per sheet, in the workbook's own tab
+order — not through pandoc, even though pandoc lists `xlsx` as a reader it can open.
+
+**It was tried first, and it fails on real files.** A worksheet's location is recorded in
+`workbook.xml.rels` as a `Target`, and that target is legally written two ways: relative
+to the package, or — what real Excel actually writes — package-*absolute*, starting with
+a `/`. Every `.xlsx` this was tested against, including several already sitting in this
+machine's own home directory, uses the absolute form, and pandoc's reader resolves it
+wrong: `/xl/worksheets/sheet1.xml` comes back as `xl//xl/worksheets/sheet1.xml`, an entry
+that does not exist in the archive, and the whole file fails to open. A grid has no real
+use for pandoc's document model regardless — a table is what a sheet already is — so this
+reads the same zipped XML the no-pandoc `.docx` fallback already reads: `workbook.xml`
+for the sheet names and order, `.rels` for where each one actually lives (both target
+forms), `sharedStrings.xml` for the text most cells reference rather than repeat.
+
+**No dependency, the same trade the text extractor already makes.** Nothing is vendored
+for this, on the server or in the browser — the same "standard library, formatting lost"
+bargain a `.docx` without pandoc already accepts, kept as a grid instead of flattened to
+lines, because a table stripped of its columns is not a smaller table, it is a different
+and much less useful thing. Numbers and dates come out as whatever was actually stored —
+a date is a serial number in a cell with no calendar attached to it without also reading
+the style table, and that is not done here — the same kind of loss `.docx` already accepts
+for the sake of needing nothing else installed.
+
+Older `.xls` — the pre-2007 binary format, not a zip at all — is not read. It refuses the
+same way any other unreadable binary file does: a plain error, and the download still
+works.
 
 ## A document that is being rewritten
 
