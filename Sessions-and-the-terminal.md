@@ -180,10 +180,13 @@ Argus is already on the right machine, so it opens that port and serves it throu
 
 **Ctrl (⌘ on a Mac) + click skips all of that.** A plain click is a helpful guess — open
 the file in the viewer, open the port through the proxy — and a modifier held down is
-asking to be spared the guess: a file opens as the raw `/api/file` response in a new tab,
-no viewer chrome around it, and a URL opens exactly as printed, un-proxied. The one
-browser convention everybody already has for "this exact thing, in a new tab, don't
-interpret it," applied here too.
+asking to be spared the guess: a file opens as the real bytes on disk in a new tab, no
+viewer chrome around it and no `max_preview_bytes` either — that cap is itself part of the
+guess a plain click makes, and does not apply to a request that already said it is not a
+preview — and a URL opens exactly as printed, un-proxied. The one browser convention
+everybody already has for "this exact thing, in a new tab, don't interpret it," applied
+here too. The desk's **Links** tray, which is a running record of the same paths and URLs,
+answers to the same click.
 
 ## Getting back to the live end
 
