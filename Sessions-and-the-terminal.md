@@ -178,6 +178,13 @@ constantly — is the interesting case: on the phone reading it, localhost is th
 Argus is already on the right machine, so it opens that port and serves it through
 `/proxy/5002/` instead (needs `--allow-proxy`).
 
+**Ctrl (⌘ on a Mac) + click skips all of that.** A plain click is a helpful guess — open
+the file in the viewer, open the port through the proxy — and a modifier held down is
+asking to be spared the guess: a file opens as the raw `/api/file` response in a new tab,
+no viewer chrome around it, and a URL opens exactly as printed, un-proxied. The one
+browser convention everybody already has for "this exact thing, in a new tab, don't
+interpret it," applied here too.
+
 ## Getting back to the live end
 
 Scroll back and a round **↓** appears over the pane; it returns you to where the work is
