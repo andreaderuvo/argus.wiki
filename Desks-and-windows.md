@@ -163,17 +163,23 @@ somewhere.
 it. The count moves as things are printed whether or not the tray window is open, which
 is the point of having it on the button — and it belongs to the desk you are on, so
 switching tabs shows that desk's own number rather than the last one's. Every absolute path and every URL that
-goes past in that desk's terminals lands in it, newest first, and clicking a line opens
+goes past in that desk's terminals lands in it, and clicking a line opens
 it the same way clicking it in the terminal would: a file in the viewer, a folder in a
-browser, a URL in a tab — a loopback URL through the proxy, like anywhere else.
+browser, a URL in a tab — a loopback URL through the proxy, like anywhere else. Ctrl
+(⌘ on a Mac) + click on a line does what it does on the terminal link it is a record of:
+the raw file or the raw URL, in a new tab, none of Argus's own chrome around it.
 
 - **Only what will still mean something later.** An absolute path or a URL. A relative
   path means nothing once the pane that printed it has moved on, so it is left alone.
 - **Only what is really there.** Each path is checked against the filesystem before it
   earns a line, so what collects is a short list of things that open rather than
   everything that looked like a path. A terminal prints a lot of the latter.
-- **One line each**, however many times it is mentioned, and the session it came from is
-  named beside it when more than one is feeding the tray.
+- **One line each, most-mentioned first.** A path an agent prints in every message is
+  worth seeing without scrolling more than whichever happened to come up last, so a repeat
+  counts against the line it already has — shown as `×3` on the row — rather than earning
+  a second one; a tie (everything mentioned once, the ordinary case) falls back to newest
+  first. The session it came from is named beside it when more than one is feeding the
+  tray.
 - **Kept with the desk**, across reloads, up to 200 lines. Drop one with the ✕ on its
   row, or empty the whole tray from the button in the title bar.
 - **A filter at the top**, because a tray with thirty things in it is a list you read
