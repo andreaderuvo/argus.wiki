@@ -286,7 +286,13 @@ that was never added to any desk, or one that was and has since been removed fro
 them. A run is placed by its own agents — each is named after the session it runs in, so a
 run belongs wherever most of them do.
 
-Each line opens the thing it names: the session, or the file.
+Each line opens the thing it names: the session, or the file. And each one leads with the
+same mark it would carry anywhere else in the app, rather than a screen where a session
+starting and a file being written looked like the same kind of line — a session's own
+coloured dot, the same one Sessions and Files already use for it; a file's real
+per-extension badge; an orchestration with no single session to point at gets a tinted
+relay mark instead. The same session is the same dot everywhere, which is most of what
+makes a page of otherwise identical rows readable at a glance.
 
 **Nothing happened** is an answer, and it is printed as one. Most mornings it is the one you
 want.
