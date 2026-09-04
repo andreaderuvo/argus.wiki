@@ -235,6 +235,52 @@ per extension you disagree about:
 An empty row waits at the bottom: adding one is typing, not finding a button. The ✕ forgets
 a row and puts that extension back to `auto`.
 
+## Size caps and telling the server what a file really is
+
+*Which viewer, by extension* above is a preference, kept per device, for the text
+viewers only. `viewers` in `config.yaml` is its server-side counterpart for everything
+else this wiki has described — PDF, mesh, spreadsheet, and the pandoc/zipped-XML
+documents — and it answers two different questions.
+
+**How big is too big, for this kind of file.** `max_preview_bytes` is one number for
+everything by default, and that stopped being enough the day a real thesis PDF, a
+legitimate 10+ MB document, ran into the same cap meant to stop a phone from being
+handed a runaway image. `viewers.max_bytes` overrides it per kind:
+
+```yaml
+viewers:
+  max_bytes:
+    pdf: 31457280        # 30 MiB — this lab's PDFs run bigger than most
+    default: 2097152     # everything not named here, same as max_preview_bytes today
+```
+
+Kinds: `pdf`, `mesh` (`.stl`/`.step`/`.stp`, one cap for both), `spreadsheet`
+(`.xlsx`/`.xlsm`), `document` (Word/ODT/RTF/EPUB — pandoc or the no-pandoc fallback),
+`image`, and `default` for text and anything unrecognised. A kind with no entry falls
+back to `max_bytes.default` if that is set, and to `max_preview_bytes` if it is not —
+existing configs are unaffected by any of this until `viewers` is actually written.
+
+**What an extension actually is**, when its name disagrees with its content — a report
+generated with the wrong extension, a spreadsheet export nobody thought to rename:
+
+```yaml
+viewers:
+  force:
+    dat: pdf              # every .dat here is really a PDF
+    rpt: spreadsheet       # every .rpt here is really an .xlsx
+```
+
+`pdf`, `stl`, `step`, `spreadsheet`, or `text` — the last one for the opposite mistake, an
+extension that would otherwise be sent through the document or spreadsheet renderer but
+is actually plain text. It is not a promise to render binary data as text regardless: a
+file that is genuinely binary is still refused, the same 415 an unrecognised binary file
+always gets. Forcing only stops the guess from a name being wrong, not the safety check
+on what is actually in the file.
+
+Neither half applies to a file opened with **Ctrl/Cmd+click** — see
+[Sessions and the terminal](Sessions-and-the-terminal#paths-and-urls-are-clickable) —
+which already means the real file, no interpretation, cap or otherwise.
+
 ## PDFs, and keeping your place
 
 Argus **draws PDFs itself**, with pdf.js, rather than handing them to the browser's viewer.
