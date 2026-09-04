@@ -133,7 +133,13 @@ toolbar on a 390px phone against 802px before any of it.
   at a parked desk is that something in it might want you. It **wears the same halo** a tab
   does when a session in it is asking, worked out from the desk's own list rather than from
   windows on screen, because a desk parked since the page loaded has no windows on screen at
-  all. And you cannot put away the desk you are standing on, or the last one left.
+  all. And you cannot put away the last desk left — the desk you are standing on parks like
+  any other, stepping you onto whichever one is left in the strip first.
+- **Or put every other one away at once.** The square icon beside `_`, or *Put the others
+  away* in the same menu: everything open except the desk you are looking at goes to the
+  rail in one press, for the moment six open desks is five too many and only this one is
+  the point. Same guard as parking one by hand — nothing to offer with only one desk
+  already open — and the same rail, the same one click back.
 - **A window can go behind the others.** Everything in a desk raises — clicking it, typing in
   it, opening something in it — and nothing lowered, so getting one out of the way meant
   clicking every other one in turn. The button on the title bar renumbers the stack with this
