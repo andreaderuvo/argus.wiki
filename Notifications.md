@@ -271,28 +271,33 @@ It is the interval, not the state. Since you last looked at it — this device's
 "last", because a phone checked at breakfast has no business telling the desk it has already
 seen the night's work.
 
-**Grouped by desk**, not by category. "Did anything happen with the salmonella run" is a
-question about a desk, not about whether it was a bell or a file — a desk is sessions plus a
-folder, which is exactly the two things every kind of news here is about, and reading four
-flat lists that mix every project together answers a question nobody asked. A bell from
-`claude`, a file written in the folder that desk opens to, a session started there: all of it
-under one heading, named after the desk. Within a desk, a question comes first — everything
-below it on this whole screen is news you can read or not read, and a question is a job that
-has stopped — then what finished or failed, then what started, then what was written.
+**Grouped by desk**, not by category, and each one a card — border, rounded corners, its
+own colour as a dot in the header, the same colour its tab already wears. "Did anything
+happen with the salmonella run" is a question about a desk, not about whether it was a
+bell or a file — a desk is sessions plus a folder, which is exactly the two things every
+kind of news here is about, and reading four flat lists that mix every project together
+answers a question nobody asked. A bell from `claude`, a file written in the folder that
+desk opens to, a session started there: all of it inside one card, named and coloured
+after the desk. Within a desk, a question comes first — everything below it on this whole
+screen is news you can read or not read, and a question is a job that has stopped — then
+what finished or failed, then what started, then what was written.
 
 A desk with an open question floats above the others; otherwise they keep the order they
 already sit in along the top of the Wall. **Elsewhere** is the tail: a bell from a session
 that was never added to any desk, or one that was and has since been removed from all of
-them. A run is placed by its own agents — each is named after the session it runs in, so a
-run belongs wherever most of them do.
+them — its card carries a dim, undecided dot instead of a colour it has no desk to take.
+A run is placed by its own agents — each is named after the session it runs in, so a run
+belongs wherever most of them do.
 
 Each line opens the thing it names: the session, or the file. And each one leads with the
 same mark it would carry anywhere else in the app, rather than a screen where a session
 starting and a file being written looked like the same kind of line — a session's own
 coloured dot, the same one Sessions and Files already use for it; a file's real
 per-extension badge; an orchestration with no single session to point at gets a tinted
-relay mark instead. The same session is the same dot everywhere, which is most of what
-makes a page of otherwise identical rows readable at a glance.
+relay mark instead. The same session is the same dot everywhere — on its tab, on its
+desk's card, on its own line here — which is most of what makes a page of otherwise
+similar rows readable at a glance, and the reason the coloured edge every row used to
+carry on its own is gone: one signal per row, not the same fact said twice.
 
 **Nothing happened** is an answer, and it is printed as one. Most mornings it is the one you
 want.
