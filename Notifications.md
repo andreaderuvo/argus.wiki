@@ -256,11 +256,29 @@ context**, so over plain `http://` the browser refuses outright — Settings say
 than pretending. Over HTTPS (a certificate, or `tailscale serve`) it works, and on iOS
 only for an installed PWA.
 
-For a phone with everything shut, the thing that actually works is a relay: point the
-hook at **ntfy** (self-hosted or not), Gotify or Pushover *as well as* at Argus. One more
-line in the same script, a native app on the phone, and no certificate needed on this
-side. Argus deliberately does not do this itself: it would be a worse version of a tool
-that already exists.
+For a phone with everything shut, the reliable route is a relay. Argus can deliver each
+bell to **ntfy** (self-hosted or hosted), while keeping the open-browser stream independent.
+Add this to `~/.config/argus/config.yaml` and restart:
+
+```yaml
+ntfy:
+  server: https://ntfy.sh
+  topic: argus-c83e9b12f4474a57    # make this long, random and yours
+  on: [asking, failed, done]
+  # token: tk_example              # for an authenticated/self-hosted topic
+```
+
+Subscribe to the same topic in the ntfy phone app. `asking` and `failed` arrive at urgent
+priority; `done` is a normal notification. The message contains only the session name and
+the hook's short text — never the Argus address or access token. Delivery is best-effort:
+an unavailable relay never holds up the agent hook or removes the bell from Argus.
+
+On the public `ntfy.sh`, **the topic name is effectively a password**: anyone who guesses it
+can subscribe. Use a long random topic, or use an authenticated topic on your own ntfy
+server. The Argus config is mode `0600`, but an ntfy token stored there is still readable by
+anything running as your account, just like the Argus token beside it.
+
+Gotify and Pushover are not built in. A hook can still post to either in addition to Argus.
 
 ## While you were away
 
@@ -318,4 +336,3 @@ A file is placed by the *deepest* desk folder it sits under, not the first one t
 One desk's home is often a parent of another's — a workspace root above several project
 folders open as their own desks — and a file inside the project folder is that project's
 news, not the root's.
-
