@@ -31,6 +31,12 @@ At the top, because "which address do I type" is the question people arrive with
   by asking the kernel which source it would use for a route to nowhere — no packet is sent, it
   works with the cable out, and it is right where `gethostbyname(gethostname())` says
   `127.0.1.1` and means nothing
+- **a tunnel to it**, always shown, because a firewall is invisible from here. Argus can sit
+  behind the same firewall as anything it watches, on a box with nothing routed to it at all —
+  the same ssh line the ports screen builds for a proxied port, but for Argus's own address this
+  time: `ssh -N -L 8090:127.0.0.1:8090 you@this-machine`, run on the machine you're actually
+  sitting at. Under it, the URL to open once that tunnel is up, already carrying the token —
+  paste it as it stands, on the machine that ran the command, not on this one
 - **your own address**, as the socket saw it. Behind a reverse proxy that is the proxy, so what
   the proxy *claims* about you is shown beside it and separately: one is a fact, the other is a
   header
