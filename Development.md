@@ -1,8 +1,15 @@
 # Development
 
 ```bash
-python3 -m pytest -q          # 342 tests, no network, no tmux server of their own
+python3 -m pytest -q -m "not browser"   # the quick loop: Python only, about half a minute
+python3 -m pytest -q                    # everything, the browser suite included: ~3 minutes
+npm ci                                  # once: ESLint and the parser the checks use
 ```
+
+The count changes most weeks; `pytest` is the truth. Node is used for **checks only** — the
+app itself has no build step and no dependencies, and without `npm ci` those checks skip rather
+than fail (CI sets `ARGUS_BROWSER_REQUIRED=1`, which turns a missing browser or linter into a
+failure, so a runner that lost one cannot pass by testing nothing).
 
 The tests never touch tmux's default socket. Neither should anything else you run
 against this code: a tmux server that dies takes every session on it with it, which is
@@ -19,6 +26,52 @@ The tooling, since a folder of unexplained scripts is worse than no folder:
 | [`tools/argus_orchestra.py`](https://github.com/andreaderuvo/argus/blob/master/tools/argus_orchestra.py) | the orchestration framework on top of it — the contract, the waiting, the names, the worktrees. It is why the three examples are twenty lines each: see [Writing an orchestrator](Writing-an-orchestrator). |
 | [`scripts/surface.py`](https://github.com/andreaderuvo/argus/blob/master/scripts/surface.py) | lists every public name in `tools/` and fails if one has no docstring, or — given a checkout of this wiki — if one is named nowhere on it. The test suite runs both; CI clones the wiki so the second one is real there rather than skipped. It exists because the client was once documented eight methods out of fourteen and nothing noticed. |
 | [`scripts/record.mjs`](https://github.com/andreaderuvo/argus/blob/master/scripts/record.mjs) | drives a Chromium over the debugging protocol to record those clips, from the demo instance. |
+| [`scripts/modules.mjs`](https://github.com/andreaderuvo/argus/blob/master/scripts/modules.mjs) | `npm run relink`: regenerates the import block at the top of every frontend module from what the module actually uses. Also moves code between modules without breaking it — see below. |
+| [`tests/browser/`](https://github.com/andreaderuvo/argus/blob/master/tests/browser/) | the browser suite: a real Argus driven by a real headless Chromium. See below. |
+
+## The frontend
+
+Plain ES modules in [`static/js/`](https://github.com/andreaderuvo/argus/blob/master/static/js/), no
+bundler: edit, reload, done. It was one 16,600-line `app.js` until September 2026, split one
+section per module with the behaviour unchanged and the browser suite green at every step.
+`app.js` is still the entry point — one import — because the page, the service worker and
+installed PWAs all know it by name; `js/main.js` is the start-up and imported by nothing else.
+
+Three rules, each learnt during the split, and each checked by a test:
+
+- **The imports are generated.** Every module starts with a `// <imports>` block listing what it
+  uses from the others. Do not edit it: write the code, run `npm run relink`. ESLint says when a
+  name is used but not imported (`no-undef`), or when an imported variable is being assigned
+  (`no-import-assign` — an ES import is read-only, so shared state has a setter in the module
+  that owns it). A stale block fails the tests.
+- **Load order is not file order.** The sections use each other in circles, so a module's
+  top-level code can run before a module it reads from is ready — "Cannot access 'prefs'
+  before initialization", and a page that never starts. Code that runs *at load* may only read
+  another module's variables if that module is in no import cycle (`state.js`, `dom.js`,
+  `words.js`, `icons.js`…). [`tests/js/loadorder.mjs`](https://github.com/andreaderuvo/argus/blob/master/tests/js/loadorder.mjs)
+  follows the calls, across modules, and names the whole chain when it finds one.
+- **Every module is in the service worker's list**, or an installed app breaks offline; and a
+  module that is there for what it *does* at load (taking the token from the address) needs an
+  import of its own, since nothing uses its exports.
+
+## The browser suite
+
+[`tests/browser/`](https://github.com/andreaderuvo/argus/blob/master/tests/browser/) starts Argus as a
+person would, with a config of its own, a folder of sample files, its own `HOME` and a tmux
+socket named `argus-t-…` — never the default one — and drives it with headless Chromium over the
+debugging protocol, at desktop and phone size. Every screen, and the things people do: a shell
+from an empty session list and typing into it, rename and kill with and without confirming, a
+markdown report with its figure (and its `<script>` neutralised), hidden files, theme, language,
+desks, labelling a process.
+
+**Any problem fails the test by itself** — an uncaught exception, a console error, a request of
+ours answering 4xx or 5xx, a module answered with HTML because the file is missing — so a test
+written to check one button also catches the error it set off somewhere else. It was checked
+against itself: bugs planted on purpose (a misspelt name in a rare path, a screen that throws,
+kill without confirmation, a broken figure URL…) all fail it. A terminal is checked by what a
+typed command does, never by reading the screen back.
+
+Chromium is found in `$ARGUS_CHROMIUM`, then Playwright's cache, then the `PATH`.
 
 ## Third-party code
 

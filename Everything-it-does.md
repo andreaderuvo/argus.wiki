@@ -290,7 +290,10 @@ services.</sub>
 - **Start a shell or an agent from the app**, in a folder, with its **first instruction already
   typed in** — from the prompt library, filled in for this desk. The same button that used to
   ask only for a name. On a phone this is the difference between watching an agent and beginning
-  one, since beginning one used to need a shell.
+  one, since beginning one used to need a shell. The Sessions screen opens it on a plain shell,
+  even with no sessions at all, and lands you in it.
+- **The choices appear at once**: which launchers exist, and their versions, are answered from
+  memory and refreshed behind the scenes, and asked once when the server starts.
 - **What it may start is a list in your configuration**: a name and a shell line each, run
   through your login shell so `conda activate x && claude` works, and checked for existence the
   same way — a `which` on a systemd-started server misses everything your profile puts on the
@@ -521,6 +524,9 @@ date when the wording improves without ever overwriting words you wrote.
 - CPU, load, memory, swap, GPUs (temperature and memory), every disk, and uptime — each
   with a plain reading of whether it is fine, and a note on *why* swap under pressure is
   the number that matters.
+- **The largest processes with their full command line**, and **a label of your own** on any
+  of them — or on whatever holds a port. Kept against the pid *and* its start time, so a
+  recycled pid never inherits the note, and gone when the process ends.
 - **Listening ports**, with what is holding them. A service bound to `127.0.0.1` is
   unreachable from a phone by design; Argus will stand in front of it (`--allow-proxy`,
   then open that port by hand) and serve it under `/proxy/<port>/`.

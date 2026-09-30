@@ -24,6 +24,21 @@ wrote last, and there is no honest way around that without asking a person which
 Agents may **read** it and not write it. The prompt library is worth reading; an agent quietly
 rearranging your windows is a different proposition, and one line away if it is ever wanted.
 
+## Labels on processes
+
+The note you can write on a process from the System screen.
+
+| | |
+|---|---|
+| `GET /api/labels` | `{labels: [{pid, label}]}` — only processes still running |
+| `POST /api/labels` | `{pid, label}` → `{pid, label}`; an empty label clears it. 404 if no such process |
+
+`/api/system` (its `processes`) and `/api/ports` (its `ports`) carry `label` on every row — always
+present, `""` when there is none — and each process row also has its `pid` and full `command`.
+A label is keyed by pid **and** start time, so it never lands on a recycled pid, and it is gone
+once its process has ended. None of the three is an agent route: an agent's token gets 403 on
+all of them.
+
 ## Swagger, on your own machine
 
 `Settings → Go to → **The API, live**`, or `/api/docs` with your token. Every route with its

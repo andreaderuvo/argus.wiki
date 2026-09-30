@@ -5,8 +5,8 @@ onto a job rather than the place a job starts. On a phone that gap was the whole
 could watch an agent and answer it, but you could not begin one, because beginning one meant a
 shell and a phone has not got one.
 
-The same one button as before — **New session** on the desk toolbar, and the line at the top of
-the Sessions sheet — now asks three more things:
+The same one button as before — **New session** on the desk toolbar, the line at the top of
+the Sessions sheet, and the first row of the **Sessions screen** — now asks three more things:
 
 | | |
 |---|---|
@@ -15,6 +15,12 @@ the Sessions sheet — now asks three more things:
 | **a worktree** | when the folder is a git repository: a second checkout on its own branch, so two agents are not editing one tree |
 
 Nothing new to find and no new icon: it is the box that used to ask for a name.
+
+**From the Sessions screen it opens on a plain shell**, already chosen, in your home folder, and
+Start lands you in the terminal it made. That row is there however many sessions exist —
+including none, which is exactly the state right after a tmux server has died, when a shell is
+the one thing you came for. (It used to be only a + in the header, and only once a session
+existed.) The agents are one tap away in the same box.
 
 ## What it can start, and why that is a list
 
@@ -49,6 +55,15 @@ Each row says whether the command can actually be found, asked **the way it will
 through the login shell, not by walking this process's `PATH`. That distinction is not
 pedantry: a server started by systemd has a minimal PATH, and Argus greyed out `claude` on the
 machine it was written on while a login shell found it instantly.
+
+**The choices are there the moment the box opens.** Asking a login shell costs the better part
+of a second (0.9s measured, nearly all of it the shell starting: `claude --version` itself takes
+10ms), and each version is another run. So the answers are kept, and once a minute has passed the
+box is shown the last answer at once while the question is asked again behind it — one refresh
+however many boxes open meanwhile. The server asks everything once as it starts, so the first box
+after a restart is not the slow one either: 2ms for the list, 1ms for the versions, measured
+three seconds after start. The one cost: a tool installed a moment ago shows up on the second
+opening rather than the first. Picking a launcher keeps every row's version where it was.
 
 ## The first instruction, and the one hard problem
 

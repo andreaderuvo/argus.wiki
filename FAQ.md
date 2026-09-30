@@ -138,7 +138,7 @@ Yes. A fenced block whose language is `mermaid` is drawn, in this app's palette 
 mermaid's own themes, and it redraws when you switch theme. The library is vendored like
 everything else and loaded only when a document actually has a diagram in it.
 
-If one does not appear: reload the page — `app.js` is fetched when the page loads, so an old
+If one does not appear: reload the page — the app's code (`app.js` and its modules) is fetched when the page loads, so an old
 tab keeps running yesterday's copy however many times the server is restarted. If after a
 reload you see neither the diagram nor a line saying **the diagram library did not load**,
 the copy you are looking at is older than this feature.
@@ -159,7 +159,7 @@ simply made up its mind and where its own install command lives. See
 
 ## Can I start an agent from Argus, or only watch one?
 
-Start one. *New session* on a desk asks what to run — a shell, or an agent from a list in your
+Start one. *New session* — on a desk, or the first row of the Sessions screen — asks what to run — a shell, or an agent from a list in your
 config — in which folder, and what to say to it first; then it waits for the thing to finish
 starting and types the prompt in. It does not press Enter unless you say so, and never into
 something still drawing its banner.

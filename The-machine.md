@@ -8,6 +8,8 @@ One screen that answers "is anything about to go wrong":
 - **GPUs**, memory and temperature, when there are any.
 - **Every disk**, with a plain reading of how close each is to full.
 - **Uptime**, and the busiest thing on the box at the top.
+- **The largest processes**, each with its whole command line — and a label of your own, for
+  the ones you would otherwise have to work out again every time.
 
 ## The same reading, in the header
 
@@ -47,9 +49,27 @@ At the top, because "which address do I type" is the question people arrive with
 Every value has a copy button. All of them exist to be typed somewhere else, and an address
 read off a screen and retyped is an address with a digit wrong in it.
 
+## The largest processes, and what they are
+
+The six biggest by memory. `java, 2.2 GB` is where the question starts — *which* java, doing
+what, and can it go — so under each name is its full command line, and hovering shows the pid.
+
+**Write down what it is.** The pencil on a row, here or on a listening port below, puts a label
+on that process: *"cgDist rerun, Listeria batch — ask before killing"*. The label takes the
+name's place, in the accent colour, with the machine's own name and command underneath. An empty
+label clears it; one line, at most 80 characters.
+
+A label belongs to **one process, not to a number**. Process ids are recycled, and the note
+written on pid 4242 must not turn up on whatever the kernel hands 4242 to next week — so a label
+is kept against the pid *and the moment that process started*, and it goes when the process
+ends (it is written out of the file too, the next time anything reads it). It is kept on the
+server, in `labels.json` beside the config, so a note made on the phone is there on the desk.
+Labels are yours: an agent's token can neither read nor write them.
+
 ## Listening ports
 
-Every port with something listening, and what is holding it. A service bound to `127.0.0.1`
+Every port with something listening, and what is holding it — with the same pencil as the
+processes above, since `python3 on 8888` is the same question. A service bound to `127.0.0.1`
 is unreachable from a phone by design — that is what binding to loopback means.
 
 With `--allow-proxy`, Argus will stand in front of one: open the port from this screen and
