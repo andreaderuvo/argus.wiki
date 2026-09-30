@@ -39,6 +39,14 @@ A label is keyed by pid **and** start time, so it never lands on a recycled pid,
 once its process has ended. None of the three is an agent route: an agent's token gets 403 on
 all of them.
 
+## Working or waiting
+
+`GET /api/tmux/states` → `{states: {session: {agent, state, since}}}`, for every session with an
+agent in it: `state` is `working` or `waiting`, `since` when it last changed. The same fields
+(`agent`, `state`, `state_since`) ride on `/api/tmux/sessions`, and `state`/`state_since` on
+`/api/who`. Worked out from the pane, so it needs no hook; a session appears a few seconds after
+the first look, once there are readings enough to tell.
+
 ## Swagger, on your own machine
 
 `Settings → Go to → **The API, live**`, or `/api/docs` with your token. Every route with its

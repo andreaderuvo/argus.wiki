@@ -18,6 +18,26 @@ poll of `capture-pane`, so full-screen programs, colour and mouse mode all work.
   than as an anonymous number on the System screen. It costs one `list-panes` and one
   `ps` for the whole server, not per session, and it is only read when this screen opens.
 
+## Working, or waiting for you
+
+Every session with an agent in it says which: **working** while the agent is at it, **waiting for
+you** — with how long, once it is more than a minute — when it has stopped. On its row on the
+Sessions screen, as a dot on its window on a desk, and in the amber of the Sessions count, which
+now turns for an agent that has stopped even if it never rang.
+
+Nothing to install in the agent. Argus recognises one by its process — `claude`, `codex`,
+`gemini` and the other usual names, or the program of any launcher in your config — and tells
+the two states apart by whether its pane is **still drawing**. That was measured before it was
+built: Claude Code redraws continuously while it works (its spinner, even while a tool it started
+runs for fifteen seconds) and goes quiet the moment it answers or asks, apart from one small
+redraw every ten seconds or so. So the window is sampled once a second, and "working" means its
+activity kept advancing over the last few; one lone redraw is not enough. The screen itself is
+never read.
+
+The sampler runs only while somebody is looking — the page asks every three seconds while it is
+visible — and stops a minute after the last look. `GET /api/tmux/states` is the same answer for a
+script.
+
 ## The key bar
 
 A phone has no Ctrl, no Esc and no arrows. The bar under the terminal has them, plus:

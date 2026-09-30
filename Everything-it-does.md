@@ -111,6 +111,9 @@ services.</sub>
 
 ### Sessions and the terminal
 
+- **Working, or waiting for you**, on every session with an agent in it — worked out from
+  whether its pane is still drawing, with no hook to install in the agent; on its row, on its
+  window on a desk, and in the amber of the count.
 - **Attach to the sessions that already exist**, or start new ones. Detaching leaves
   everything running; a dropped connection reattaches by itself.
 - **A real pseudo-terminal.** `pty.openpty` → `login_tty` → `tmux attach`, so anything
