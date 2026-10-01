@@ -81,6 +81,27 @@ Two properties worth knowing:
 What this does *not* give you is an audit trail. The list says when each device was last used,
 and nothing records which of them did what.
 
+## Signing in once per browser
+
+The page keeps its token in the browser's storage, and a phone loses that more often than one
+would think: Safari deletes what a page's script stored after seven days without a visit, and a
+link opened from a chat app lands in that app's own browser, which has its own storage. So once
+a token has worked, the server also sets a cookie holding it, the way Jupyter does after its
+`?token=` link:
+
+- **HttpOnly**: no script can read it, the page's own included.
+- **Read at one path only**, `/api/remember`, which hands the token back to this same address so
+  the page can carry on. Every other request still has to carry the token itself; the cookie
+  opens nothing.
+- **SameSite=Strict**, **400 days**, renewed on every visit. Over https, **Secure** too.
+- **Only a key worth remembering**: the full token or a device's. A watcher's or an agent's key
+  is never kept, a remembered key that stops working (rotated, device revoked) is dropped, and
+  signing out forgets it.
+
+One thing it cannot do: a browser treats each address as a separate site. If you reach Argus as
+`http://10.0.0.5:8090` one day and as `http://box.lan:8090` the next, each is signed in on its
+own. Use one address, or bookmark it.
+
 ## Rotating the token
 
 ```bash
