@@ -55,6 +55,13 @@ which is how a Claude Code hook tells Argus what to resume after a reboot. A sec
 `asking` about a turn that has already rung is answered with that bell and `repeat: true`, and
 rings nothing.
 
+## Options when starting an agent
+
+`GET /api/launchers?versions=1` gives each agent launcher `agent` and `options`: what the box
+offers, filtered by that agent's own `--help`. `POST /api/tmux/launch` takes `options`, by name,
+e.g. `{"permissions": "skip", "model": "opus"}`; the server builds the flags and answers 400 for
+anything not on offer. The answer's `command` is the line that was run.
+
 ## After a reboot
 
 `GET /api/resume` → `{lost: [{name, agent, cwd, conversation, how, command, lost_at}]}`: the

@@ -114,6 +114,9 @@ services.</sub>
 - **Working, or waiting for you**, on every session with an agent in it — worked out from
   whether its pane is still drawing, with no hook to install in the agent; on its row, on its
   window on a desk, and in the amber of the count.
+- **An agent's options in words** when you start one: what it may do without asking (including
+  `--dangerously-skip-permissions`), the model, the effort; only what the installed version
+  takes, and the command line shown before Start.
 - **One ring per turn.** An agent's "finished" and "waiting for you" fold into a single bell,
   whichever arrives first, the hook or the pane going quiet; an agent with no hook rings too.
 - **Got it**: a wait you have seen and that needs nothing stops asking, on every device, until

@@ -65,6 +65,31 @@ after a restart is not the slow one either: 2ms for the list, 1ms for the versio
 three seconds after start. The one cost: a tool installed a moment ago shows up on the second
 opening rather than the first. Picking a launcher keeps every row's version where it was.
 
+## Its options, in words
+
+Nobody remembers `--dangerously-skip-permissions`. Pick Claude Code, Codex or Gemini and the box
+offers what matters about starting it, each with a sentence:
+
+| | Claude Code | Codex | Gemini |
+|---|---|---|---|
+| **What it may do without asking** | ask · edit files freely · plan only · decide for itself · everything (`--dangerously-skip-permissions`) | ask · write in this folder · approvals reviewed automatically · everything (`--dangerously-bypass-approvals-and-sandbox`) | ask · everything (`--yolo`) |
+| **Model** | its default, Opus, Sonnet, Haiku, Fable | a name you type | a name you type |
+| **How hard it thinks** | low … max (`--effort`) | | |
+| **Also** | continue the last conversation in this folder | search the web | |
+
+Under them is the command line they make, and the "everything" choices say in plain words what
+they mean before you press Start. What you chose is remembered per launcher, on the server like
+your other preferences, so the next agent starts the same way.
+
+**Only what the installed version takes.** Flags come and go between versions (this machine's
+Codex has no `--full-auto` any more), so each option is checked against the agent's own
+`--help`, asked once in the background and remembered until its version changes. An option the
+help does not mention is not offered, rather than offered and refused.
+
+**No command line travels.** The page sends the options by name; the server builds the flags
+from its own table and refuses anything off it, so the rule this page started with still holds:
+only a launcher named in the config is ever run.
+
 ## The first instruction, and the one hard problem
 
 An agent is not ready when its process starts. It prints a banner, works out what is in the
