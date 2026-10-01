@@ -23,6 +23,14 @@ from its Stop hook, then `asking` exactly sixty seconds later, which is Claude C
 "still waiting for your input" notification about a turn that had already rung. Two tones,
 twice, for one thing.
 
+**An agent with hooks is believed over its pane.** Watching a pane cannot always tell: a Claude
+running a long command can leave its pane still for minutes, which read as *waiting*, and then
+each time the command's output landed it looked like a turn ending, and rang. So Claude Code is
+also wired with `UserPromptSubmit` (*a turn has started*, which rings nothing): between that and
+its Stop or Notification it is working, whatever the pane does, and the pane never rings for an
+agent whose hooks are wired. Settings → *Let your agents ring* adds it; a Claude already open
+picks it up when it is next started.
+
 Never folded: `failed`, `note`, a permission prompt in the middle of a turn (the agent was
 working, so it is a new stop), and anything from a session that is not an agent.
 
@@ -62,6 +70,7 @@ curl -s -X POST http://127.0.0.1:8090/api/bell \
 ```json
 {
   "hooks": {
+    "UserPromptSubmit": [{ "hooks": [{ "type": "command", "command": "~/bin/argus-bell start" }] }],
     "Stop": [{ "hooks": [{ "type": "command", "command": "~/bin/argus-bell done" }] }],
     "Notification": [{ "hooks": [{ "type": "command", "command": "~/bin/argus-bell asking" }] }]
   }
