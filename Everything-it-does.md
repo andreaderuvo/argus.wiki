@@ -114,6 +114,13 @@ services.</sub>
 - **Working, or waiting for you**, on every session with an agent in it — worked out from
   whether its pane is still drawing, with no hook to install in the agent; on its row, on its
   window on a desk, and in the amber of the count.
+- **One ring per turn.** An agent's "finished" and "waiting for you" fold into a single bell,
+  whichever arrives first, the hook or the pane going quiet; an agent with no hook rings too.
+- **Got it**: a wait you have seen and that needs nothing stops asking, on every device, until
+  the agent has worked again.
+- **Back after a reboot.** The agents a dead tmux server took with it are offered back on the
+  Sessions screen, each in its folder and its own conversation (`claude --resume`, `codex
+  resume`).
 - **Attach to the sessions that already exist**, or start new ones. Detaching leaves
   everything running; a dropped connection reattaches by itself.
 - **A real pseudo-terminal.** `pty.openpty` → `login_tty` → `tmux attach`, so anything
@@ -553,9 +560,10 @@ date when the wording improves without ever overwriting words you wrote.
 ### Being told when it is done
 
 - **It has finished** and **it is waiting for you** are different events, and a
-  notification that cannot tell them apart is noise by the end of the day. So nothing is
-  guessed from the output: an agent hook posts to `/api/bell` and says which of the two
-  it is. Claude Code's `Stop` and `Notification` hooks and codex's `notify` both do this
+  notification that cannot tell them apart is noise by the end of the day. So the exact
+  signal comes from the agent: a hook posts to `/api/bell` and says which of the two it is.
+  Without a hook, Argus still rings when it sees an agent's pane stop drawing, and either
+  way a turn rings once. Claude Code's `Stop` and `Notification` hooks and codex's `notify` both do this
   in one line of configuration.
   **Settings has a button that does the wiring for you** — *Let your agents ring*. It
   writes the little script and adds the hooks to each agent's own configuration file,

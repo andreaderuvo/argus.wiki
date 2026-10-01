@@ -34,9 +34,37 @@ redraw every ten seconds or so. So the window is sampled once a second, and "wor
 activity kept advancing over the last few; one lone redraw is not enough. The screen itself is
 never read.
 
-The sampler runs only while somebody is looking — the page asks every three seconds while it is
-visible — and stops a minute after the last look. `GET /api/tmux/states` is the same answer for a
-script.
+The server keeps sampling with nobody looking, which is what lets an agent that stops ring your
+phone through ntfy with every browser shut (see [Notifications](Notifications)); it costs about
+ten milliseconds a second. `GET /api/tmux/states` is the same answer for a script.
+
+A wait you have seen and that needs nothing can be set aside with **Got it**, on the card under
+the desk's tab: it is dimmed instead of amber, everywhere and on every device, until the agent
+has worked and stopped again.
+
+## After a reboot
+
+tmux keeps a session through a closed browser, a dropped ssh and a restart of Argus, but not
+through a reboot or the death of the tmux server: every process on it dies. The processes cannot
+be saved; the **conversations** can, because every agent keeps its own and can be told to resume
+one.
+
+So Argus keeps a register of the agents it sees, every thirty seconds: per session, the folder,
+the agent, the flags worth keeping (`--dangerously-skip-permissions`, `--model`…) and the
+conversation it is in. Claude Code says which conversation at the end of every turn, through its
+hook; Codex keeps its conversation's file open, and the id is in the file's name.
+
+After the tmux server has gone, the **Sessions** screen opens with what was lost, even when the
+list below is empty, which is what a reboot looks like. **Bring back** starts each one under its
+old name, in its old folder: `claude --resume <id>` or `codex resume <id>`, with its flags. One
+whose conversation was never known (it had not finished a turn since Argus started watching)
+comes back as a new conversation in the same folder, and the card says so before you press it.
+A desk window that was waiting for that session's name reattaches by itself.
+
+Lost means **the server went away**, never only that a session is gone: a session closed while
+its tmux server stayed up was closed on purpose, and is not offered back. Kept in
+`agents-seen.json` beside the config; the ✕ on a row stops offering it, and anything not acted
+on goes after two weeks.
 
 ## The key bar
 

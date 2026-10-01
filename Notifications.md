@@ -5,7 +5,26 @@ it waiting for me"** — and those two deserve different treatment, because one 
 the other is a stall. Anything that guesses from the output cannot tell them apart, which
 is why a notification that guesses becomes noise within a day.
 
-So Argus does not guess. It rings when something *tells* it to.
+So the exact signal comes from whoever knows: the agent's own hook. On top of that, Argus
+watches every agent's pane by itself (see [Agents](Agents)): an agent that was drawing and has
+stopped has ended its turn, and that rings too, so an agent with no hook (Gemini unwired,
+Codex stopping for an approval) is not silent any more.
+
+## One ring per turn
+
+An interactive agent that has finished a turn is waiting for you exactly as much as one that
+asked a question, so Argus treats "finished" and "waiting for you" from the same agent as
+**one event per turn**. The first to arrive rings, whether it is the hook or Argus noticing the
+pane stop; the rest of that turn ring nothing. A turn begins when the agent is seen working
+again.
+
+This exists because of a measurement: before it, every Claude Code turn rang twice — `done`
+from its Stop hook, then `asking` exactly sixty seconds later, which is Claude Code's own
+"still waiting for your input" notification about a turn that had already rung. Two tones,
+twice, for one thing.
+
+Never folded: `failed`, `note`, a permission prompt in the middle of a turn (the agent was
+working, so it is a new stop), and anything from a session that is not an agent.
 
 ## Three ways to ring it
 
@@ -62,9 +81,13 @@ currently raises one for, a tool permission prompt:
 }
 ```
 
-Gemini passes its own JSON on **stdin**, not as an argument — `session_id`, `cwd`,
-`notification_type`, and the rest. `argus-bell` does not read it: it already asks tmux
-directly which session it is running in, so there is nothing in that payload it needs.
+Claude Code and Gemini pass their own JSON on **stdin**, not as an argument — `session_id`,
+`cwd`, `message`, and the rest. `argus-bell` reads two things from it, waiting at most half a
+second: the **message** of a notification, so the bell says what is wanted ("Claude needs your
+permission to use Bash") rather than only that something is; and the **session_id**, which is
+the conversation the agent is in and what lets Argus resume it after a reboot (see
+[Sessions and the terminal](Sessions-and-the-terminal#after-a-reboot)). Which tmux session it
+is, it asks tmux directly.
 
 **Codex** — in `~/.codex/config.toml`, `notify` is called with a JSON argument whose type
 is `agent-turn-complete`:
@@ -120,8 +143,14 @@ all — a cron job, a Makefile, another machine that can reach Argus.
 - a **message** you can tap to jump straight to that session
 - **two short tones**, switchable off in Settings
 - a **notification from the browser**, if you have allowed it
+- with **ntfy** configured, a notification on your phone, even with every browser shut:
+  the server keeps watching the agents with nobody looking
 
-Looking at the window is what stops it: no dismissing, no clearing a list.
+Looking at the window stops it, and so does the agent getting back to work: once it is
+working again, the turn it rang about is over, whichever device you answered from. If you
+have seen it and nothing needs doing, **Got it** on the desk card (see
+[Desks and windows](Desks-and-windows)) sets that wait aside on every device until the agent
+has worked and stopped again.
 
 ## Choosing which sessions ring
 
@@ -156,7 +185,8 @@ when you type into it too, which is a stronger signal than merely looking: you c
 at a stuck pane and still not have dealt with it.
 
 This lives only on a window on the Wall — the mobile screen has nowhere to put a mark
-that isn't already a bell.
+that isn't already a bell — and only on a window whose session is **not** an agent. For an
+agent's window Argus knows working from waiting, and the guess would only argue with it.
 
 ## In another tab, without HTTPS
 

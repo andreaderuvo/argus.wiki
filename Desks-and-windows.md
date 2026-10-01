@@ -18,6 +18,17 @@ to a desk you already have.
   shouting the same way would cheapen it. It counts desks you have not opened this visit
   too, from the stored list, and it changes the moment a window opens or closes in *any*
   desk rather than only the one on screen.
+- **The dot on a tab says what its agents are doing**: a steady **amber ring** while one of
+  them is waiting for you (and the desk's name turns amber, when it is not the desk you are on),
+  a slow **pulse** while one is working, plain otherwise. It is worked out by the server from the
+  agents' panes, the same as on the Sessions screen, and read from the desk's stored list, so a
+  desk you have not opened this visit, or one put away in the rail, says it too. It used to pulse
+  whenever any of its terminals had printed in the last two seconds, which lit for an idle
+  agent's redraw, tmux's clock and your own typing, and could not say "waiting" at all.
+- **Hovering the tab opens a card**: each agent in the desk, its session, and for how long it has
+  been waiting or working, the ones waiting first. **Got it** on one of them means "seen, nothing
+  to do": the desk stops asking for it until it has worked and stopped again, on every device.
+  **All seen** does the same for every agent in the card.
 - **Rename, colour, reorder** by dragging the tab; **pin** the ones that stay, and they are
   held at the front however a drag ends.
 - **Its own link**: `#/wall?ws=3`, copied from the tab menu. Opening it lands on that desk

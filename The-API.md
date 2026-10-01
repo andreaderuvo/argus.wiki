@@ -45,7 +45,23 @@ all of them.
 agent in it: `state` is `working` or `waiting`, `since` when it last changed. The same fields
 (`agent`, `state`, `state_since`) ride on `/api/tmux/sessions`, and `state`/`state_since` on
 `/api/who`. Worked out from the pane, so it needs no hook; a session appears a few seconds after
-the first look, once there are readings enough to tell.
+the first look, once there are readings enough to tell. `seen` is true for a wait set aside.
+
+`POST /api/tmux/seen {sessions: [...]}` sets waits aside ("Got it"): each agent that is waiting
+stops asking until it has worked and stopped again. Answers the new states.
+
+`POST /api/bell` takes an optional `conversation` (a UUID): the conversation the agent is in,
+which is how a Claude Code hook tells Argus what to resume after a reboot. A second `done` or
+`asking` about a turn that has already rung is answered with that bell and `repeat: true`, and
+rings nothing.
+
+## After a reboot
+
+`GET /api/resume` → `{lost: [{name, agent, cwd, conversation, how, command, lost_at}]}`: the
+sessions that held an agent when their tmux server went away. `how` is `resume` or `fresh`, and
+`command` the line it will run. `POST /api/resume {names: [...]}` brings them back (only names
+on that list, with the command the server recorded), and `POST /api/resume/forget {names}`
+stops offering them.
 
 ## Swagger, on your own machine
 
