@@ -24,6 +24,13 @@ Two decisions inside that are worth saying out loud:
 - **There is no Settings row.** The sliders are in the header on every screen, and a menu
   whose job is to hold what the header cannot hold has no business repeating it.
 
+**The header fits the phone.** It used to be 424px on every screen, so every phone narrower
+than that was shown the whole page shrunk to fit. Below 560px it now does without the
+keyboard's shortcuts (a phone has no keyboard to press them on) and the repository button,
+which is in *Settings → About Argus*; **System** stays only while it is an alarm (a disk or
+memory going amber or red), since it is in the menu anyway. Below 400px the header's buttons
+are 42px. It fits a 360px phone, with the alarm showing too.
+
 **If you want the bar back**, it is a setting: *Settings → Look → Bar along the bottom, on
 a phone*. With it on you get four tabs along the bottom and the drawer keeps the other
 three — which is the layout Argus had before, kept because a bar you can reach with a thumb

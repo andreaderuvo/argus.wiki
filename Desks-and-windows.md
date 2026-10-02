@@ -92,6 +92,15 @@ toolbar on a 390px phone against 802px before any of it.
 
 ## Windows
 
+- **Select, and hand it to another session.** Select text in one terminal of a desk and a
+  button appears where the mouse let go. It lists the desk's other sessions, agents first with
+  what they are doing (the one waiting for you on top), and types the text into the one you
+  pick: **typed in, not sent**, so the Enter is yours. With only one other session the button
+  names it and does it in one click. It works however the text was selected: with tmux holding
+  the mouse (`mouse on`, the usual setup) the browser never sees a selection, so the text is
+  taken from tmux's own copy (`set-clipboard on`), which arrives a moment after you let go. A
+  desk with one terminal shows nothing, since there is nobody to hand it to.
+
 - **Magnetic**: windows snap to each other and to the edges of the desk, with a preview of
   where the drop will land — including into the **gap between two windows**, which it fills
   exactly.

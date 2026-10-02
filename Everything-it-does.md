@@ -434,6 +434,10 @@ services.</sub>
 
 ### Two agents on one job
 
+- **Select text in one agent, type it into another**: a button where the mouse let go lists the
+  desk's other sessions; the one you pick gets the text typed in, not sent. Works with tmux
+  holding the mouse too.
+
 The baton above hands work from one session to the next. This is the other shape: two
 agents working towards **one goal** over time, with roles — a button in the desk toolbar,
 because doing it by hand is four things in the right order and getting the last one wrong
