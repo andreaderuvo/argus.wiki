@@ -24,6 +24,10 @@ Two decisions inside that are worth saying out loud:
 - **There is no Settings row.** The sliders are in the header on every screen, and a menu
   whose job is to hold what the header cannot hold has no business repeating it.
 
+**Desks you put away are in the drawer**, under *Put away*: the desk's colour, the amber ring
+when an agent in it is waiting for you, and a tap brings it back. On a desktop they sit in the
+rail; a phone has no rail, and they used to land in the bottom bar as a stack of grey buttons.
+
 **The header fits the phone.** It used to be 424px on every screen, so every phone narrower
 than that was shown the whole page shrunk to fit. Below 560px it now does without the
 keyboard's shortcuts (a phone has no keyboard to press them on) and the repository button,
