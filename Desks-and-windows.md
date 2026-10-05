@@ -97,9 +97,9 @@ toolbar on a 390px phone against 802px before any of it.
 
 - **Also →: the prompt you are writing, to another agent as well.** While you type into an agent
   with other agents on the desk, a small button at the foot of its window offers the next one
-  (your [Two agents](Two-agents) partner first; ▾ for another). Press it and the Enter you give
-  this agent is given to that one too, with the same line. Missed it: for eight seconds after
-  the Enter it offers to send what you just sent. One prompt at a time. The line is rebuilt from
+  (your [Two agents](Two-agents) partner first; ▾ for another). Press it and the line goes there
+  at once, typed and with its Enter; the Enter in the window you are writing in stays yours.
+  Missed it: for eight seconds after the Enter it offers to send what you just sent. The line is rebuilt from
   what you typed, never read off the screen, so nothing is offered once an arrow, a history
   recall or a Ctrl key means it is no longer known exactly. Not in a chained session, where
   everything typed already goes to the others.
