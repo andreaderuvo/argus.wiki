@@ -434,6 +434,8 @@ services.</sub>
 
 ### Two agents on one job
 
+- **Also →**: while you write a prompt to one agent, a button sends it to another agent of the
+  desk as well, with the same Enter.
 - **Select text in one agent, type it into another**: a button where the mouse let go lists the
   desk's other sessions; the one you pick gets the text typed in, not sent. Works with tmux
   holding the mouse too.

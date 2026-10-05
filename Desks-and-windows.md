@@ -25,6 +25,9 @@ to a desk you already have.
   desk you have not opened this visit, or one put away in the rail, says it too. It used to pulse
   whenever any of its terminals had printed in the last two seconds, which lit for an idle
   agent's redraw, tmux's clock and your own typing, and could not say "waiting" at all.
+- **Got it, all**: at the end of the tab strip, and at the top of the Sessions screen, while
+  any agent is waiting for you. One press sets every wait aside on every desk, for when you
+  have been away for days and half the desks are asking; each asks again once it has worked.
 - **Hovering the tab opens a card**: each agent in the desk, its session, and for how long it has
   been waiting or working, the ones waiting first. **Got it** on one of them means "seen, nothing
   to do": the desk stops asking for it until it has worked and stopped again, on every device.
@@ -92,6 +95,14 @@ toolbar on a 390px phone against 802px before any of it.
 
 ## Windows
 
+- **Also →: the prompt you are writing, to another agent as well.** While you type into an agent
+  with other agents on the desk, a small button at the foot of its window offers the next one
+  (your [Two agents](Two-agents) partner first; ▾ for another). Press it and the Enter you give
+  this agent is given to that one too, with the same line. Missed it: for eight seconds after
+  the Enter it offers to send what you just sent. One prompt at a time. The line is rebuilt from
+  what you typed, never read off the screen, so nothing is offered once an arrow, a history
+  recall or a Ctrl key means it is no longer known exactly. Not in a chained session, where
+  everything typed already goes to the others.
 - **Select, and hand it to another session.** Select text in one terminal of a desk and a
   button appears where the mouse let go. It lists the desk's other sessions, agents first with
   what they are doing (the one waiting for you on top), and types the text into the one you

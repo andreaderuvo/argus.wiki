@@ -157,7 +157,8 @@ all — a cron job, a Makefile, another machine that can reach Argus.
 
 Looking at the window stops it, and so does the agent getting back to work: once it is
 working again, the turn it rang about is over, whichever device you answered from. If you
-have seen it and nothing needs doing, **Got it** on the desk card (see
+have seen it and nothing needs doing, **Got it, all** in the tab strip sets every waiting agent
+aside at once, or **Got it** on the desk card (see
 [Desks and windows](Desks-and-windows)) sets that wait aside on every device until the agent
 has worked and stopped again.
 
