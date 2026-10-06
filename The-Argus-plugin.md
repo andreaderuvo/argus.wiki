@@ -45,7 +45,13 @@ Argus must be running on the same machine; the plugin finds it through
 
 ## Installing it
 
-**Claude Code**
+**From Argus, with a press.** *Settings → Interruptions* has a row per agent on the machine:
+*The Argus plugin in Claude Code — not installed* **[Install]**, or *0.1.3 — 0.1.5 is out*
+**[Update]**. The button runs the agent's own plugin commands for you. When the agent has no
+marketplace called `argus` yet, it uses **your Argus checkout** as the marketplace, so the plugin
+always matches the server that offers it: pull Argus, press Update, and the two move together.
+
+**By hand, from the agent.** Claude Code:
 
 ```text
 /plugin marketplace add andreaderuvo/argus
@@ -66,6 +72,22 @@ do not run. Its MCP calls ask for approval the first time, as any tool does.
 from *Settings → Let your agents ring* in Argus.
 
 ## Updating it
+
+You are told when it is time:
+
+- **in Argus**, once per version, a note that the plugin is out of date in Claude Code or Codex,
+  which takes you to the Update button in Settings;
+- **in the agent**, at the start of each session: the plugin's `SessionStart` hook asks Argus for
+  the version it offers and, when it is newer, Claude shows *"Argus plugin 0.1.5 is available…"*
+  at the top of the session. It says nothing when Argus is not there or is up to date.
+
+After an update, sessions already open still run the old plugin until they reload. Argus offers
+**Reload in N waiting**: it types `/reload-plugins` into the Claude sessions sitting at their
+prompt — the ones whose last word was *done*. Never into one that is working, and never into one
+that is asking you something, where an Enter would answer the question. The others take the new
+plugin when you reload them by hand or open a new session.
+
+By hand:
 
 ```text
 /plugin marketplace update argus

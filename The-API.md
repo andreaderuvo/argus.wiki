@@ -25,6 +25,15 @@ Agents may **read** it and not write it. The prompt library is worth reading. An
 a desk or rename one with `POST /api/desks` (below), and nothing more: it cannot move, close or
 rearrange what you have.
 
+## The Argus plugin
+
+`GET /api/plugin` → `{version, agents: [{agent, name, present, installed, outdated}], reload: [sessions]}`:
+the version this checkout offers, what each agent has, and the Claude sessions at their prompt.
+`GET /api/plugin/version` → `{version}`, what the plugin's `SessionStart` hook asks. `POST /api/plugin
+{agent: claude|codex, action: install|update}` runs the agent's own plugin commands (this checkout as
+the marketplace when it has none). `POST /api/plugin/reload` types `/reload-plugins` into the Claude
+sessions whose last word was *done* → `{reloaded, failed, not_now}`. Not open to an agent's key.
+
 ## Desks
 
 `POST /api/desks` with `{name, folder?, show?}` finds the desk of that name (any case) or makes an
