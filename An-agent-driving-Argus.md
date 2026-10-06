@@ -173,6 +173,7 @@ gemini mcp add argus argus-mcp             # Gemini CLI
 | `ring` | a bell: *done*, *failed* or *asking* |
 | `relay` | types text into another session, with or without its Enter |
 | `open_desk` | a desk by name — made empty if there is none — and every open page switched to it |
+| `rename_desk` | "rename Desk 11 to Pippo": on the machine and on every open page, refused if the name is taken |
 | `start_agent` | starts a launcher in a new session with its first instruction, in its own worktree if asked, with its options by name (`{"permissions": "edits", "model": "sonnet"}`), into a named `desk` if you give one |
 | `launchers` | what this machine can start, the versions, and the options each takes |
 | `teams` | the [teams](Teams) Argus is directing: round, whose turn, the last check |
