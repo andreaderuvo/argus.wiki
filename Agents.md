@@ -64,6 +64,7 @@ than pretending. See [Sessions and the terminal](Sessions-and-the-terminal#an-ag
 ## What none of them need
 
 Nothing is installed *inside* the agent for the ordinary work: no plugin, no MCP server, no
-wrapper. The two switches above are hooks in a config file you can read, and the two-agent
+wrapper. (An MCP server exists, `argus-mcp`, for an agent that should be able to ask you things
+and start other agents on its own — optional, see [An agent driving Argus](An-agent-driving-Argus#as-mcp-tools-the-agent-sees-for-itself).) The two switches above are hooks in a config file you can read, and the two-agent
 patterns are a markdown file both agents can open. That is the whole integration surface, on
 purpose — it is why an agent that changes next month does not take Argus with it.

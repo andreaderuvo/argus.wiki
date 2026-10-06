@@ -127,6 +127,57 @@ There is a tool called `argus-say` on this machine.
   Do not ring for anything you can work out yourself.
 ```
 
+## As MCP tools the agent sees for itself
+
+`argus-say` needs the prompt to mention it. **`argus-mcp`** puts the same verbs among the agent's
+own tools, so it reaches for them unprompted. What that buys, in practice:
+
+- **It asks you instead of guessing, and you answer from the phone.** You leave Claude on a long
+  analysis and go out. Halfway through: *"4 isolates are missing more than 10% of loci. Drop them,
+  keep them, or stop?"* The question appears in Argus with three buttons; you tap *drop* on the
+  phone and it carries on. Without it, the agent either guesses or sits at a prompt in a pane
+  nobody is looking at until you come back.
+- **It gets itself a reviewer.** Claude finishes a change and you told it "have it reviewed": it
+  starts Codex in a new session, in its own worktree on the branch, with "review the diff against
+  main and say what is wrong", puts its window on your desk, and rings you when it is done.
+  You did not open a terminal.
+- **It looks before it treads on someone.** Before editing a repository it calls `who` and sees
+  another agent working in the same folder: it takes a worktree, or tells the other one what it is
+  about to change with `relay`.
+- **It tells you it finished, without you watching.** `ring` with *done* or *failed* and one line
+  of what happened: the bell on the desk tab and on the phone, once.
+- **In a team it knows where the team is.** Which round, whose turn, what the last benchmark said,
+  without parsing the log.
+- **It uses your prompts.** "Review it with my Referee prompt": it reads the library you keep in
+  Argus rather than you pasting it.
+
+Register it once per agent:
+
+```bash
+claude mcp add argus -- argus-mcp          # Claude Code
+codex mcp add argus -- argus-mcp           # Codex
+gemini mcp add argus argus-mcp             # Gemini CLI
+```
+
+| Tool | What it does |
+|---|---|
+| `who` | every session, its agent and folder, *working* or *waiting*, and who is waiting for you |
+| `ask` | a question to you, with options to tap on the phone; it waits for the answer (up to an hour) |
+| `ring` | a bell: *done*, *failed* or *asking* |
+| `relay` | types text into another session, with or without its Enter |
+| `start_agent` | starts a launcher in a new session with its first instruction, in its own worktree if asked, with its options by name (`{"permissions": "edits", "model": "sonnet"}`) |
+| `launchers` | what this machine can start, the versions, and the options each takes |
+| `teams` | the [teams](Teams) Argus is directing: round, whose turn, the last check |
+| `worktree` | a second checkout on its own branch |
+| `prompts` | your prompt library |
+
+Nothing here is new power: each tool is a route the agent key already opens, through
+`argus_client`, with the same brakes. Two refusals are on purpose. An agent cannot **answer** a
+question (the value of asking is that a person did), and it cannot start another agent with
+*everything, no questions* (`--dangerously-skip-permissions` and the like): the agent key gets a
+403 saying that choice is yours. Teams are read only. Standard library, stdio, no SDK; checked
+against a real `claude -p` calling `who`, `relay` and `ring`.
+
 ## The brakes, and what they are not
 
 Two counters, and they are not a security boundary — the launcher list and the key's scope are

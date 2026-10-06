@@ -41,13 +41,14 @@ a = Argus(base="http://…", token="…")   # or say so yourself
 | `a.launchers(versions=False)` | what this machine can start, and whether each is really installed. `versions=True` also asks each one what version it is, which costs about two seconds |
 | `a.prefs()` | what the browser remembers, as the machine has it: the desks, the windows, and — the reason a script wants it — the prompt library and the placeholder sets |
 | `a.prompts()` | the prompt library alone, or `[]` if no browser has synced yet |
+| `a.teams()` | the [teams](Teams) Argus is directing: goal, round, status, and each step's state and outcome — read only |
 | `a.worktrees(path)` | the repository that path is in, and every checkout of it |
 
 **Doing**
 
 | | |
 |---|---|
-| `a.launch(launcher, name, where=".", prompt="", run=False, worktree=None, wait=True, wait_seconds=None, desk=False)` | start something from the launcher list. `run=False` types the prompt in and leaves the return to a person; `worktree="branch"` cuts a checkout first and starts in it; `desk=True` puts a window for it on whoever has Argus open. The answer says whether it **settled** before the prompt went in, which is the failure this is designed around |
+| `a.launch(launcher, name, where=".", prompt="", run=False, worktree=None, wait=True, wait_seconds=None, desk=False, options=None)` | start something from the launcher list. `options` are the agent's options by name, as `launchers(versions=True)` lists them (`{"permissions": "edits", "model": "sonnet"}`); an agent key cannot choose *everything, no questions*. `run=False` types the prompt in and leaves the return to a person; `worktree="branch"` cuts a checkout first and starts in it; `desk=True` puts a window for it on whoever has Argus open. The answer says whether it **settled** before the prompt went in, which is the failure this is designed around |
 | `a.relay(to, text, run=False)` | a sentence into a session that is already running — what dragging a prompt onto a terminal does, offered to a program |
 | `a.ring(text="", why="asking", session="")` | call the person. `asking` waits for one; `done` and `failed` only report. `session` defaults to `$ARGUS_SESSION` |
 | `a.worktree(repo, branch, to=None)` | a second checkout on its own branch. Refuses a path that already exists, and never removes one |
