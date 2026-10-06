@@ -1,6 +1,7 @@
 # tmux configuration
 
-**Settings → tmux configuration** opens `~/.tmux.conf` in the ordinary editor, with an
+**Settings → tmux configuration** opens `~/.tmux.conf` (or `~/.config/tmux/tmux.conf`, if
+that is the one you have) in the ordinary editor, with an
 *apply to every session* button next to Save.
 
 One `source-file` reaches every session on the server — tmux options belong to the server,

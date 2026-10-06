@@ -1,7 +1,9 @@
 # Reaching it from outside
 
-Argus listens on plain HTTP and has one token. That is fine on a LAN or a VPN and not fine
-on the open internet, so the question is how the phone gets to the machine.
+Argus listens on plain HTTP and is guarded by a token. That is fine on a LAN or a VPN and not
+fine on the open internet, so the question is how the phone gets to the machine.
+
+The examples below use 8080. Use your port: 8080 by default, 8080 in Docker.
 
 ## The short answer: not by opening a port
 
@@ -35,7 +37,7 @@ Install it on the machine and on the phone and they are on the same private netw
 wherever either of them is. Then:
 
 ```bash
-tailscale serve --bg 8090      # https://<machine>.<tailnet>.ts.net
+tailscale serve --bg 8080      # https://<machine>.<tailnet>.ts.net
 ```
 
 `serve` puts a real certificate in front of it, which also unlocks the things HTTPS gates:
@@ -47,7 +49,7 @@ internet — only devices on your tailnet can reach it.
 ## An SSH tunnel — nothing to install
 
 ```bash
-ssh -N -L 8090:127.0.0.1:8090 you@machine    # then open http://127.0.0.1:8090
+ssh -N -L 8080:127.0.0.1:8080 you@machine    # then open http://127.0.0.1:8080
 ```
 
 Perfect from a laptop, awkward from a phone.
@@ -60,7 +62,7 @@ the machine dials out — and an identity check (email code, Google, whatever yo
 uses) in front of it.
 
 ```bash
-cloudflared tunnel --url http://127.0.0.1:8090
+cloudflared tunnel --url http://127.0.0.1:8080
 ```
 
 Then require an Access policy on that hostname. Teleport, Pomerium, oauth2-proxy and Authelia
@@ -82,7 +84,7 @@ Caddy needs no WebSocket configuration:
 
 ```caddy
 argus.example.com {
-    reverse_proxy 127.0.0.1:8090
+    reverse_proxy 127.0.0.1:8080
 }
 ```
 
@@ -90,7 +92,7 @@ nginx does, and it needs the read timeout raised or a quiet terminal drops every
 
 ```nginx
 location / {
-    proxy_pass http://127.0.0.1:8090;
+    proxy_pass http://127.0.0.1:8080;
     proxy_http_version 1.1;
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection "upgrade";
@@ -102,7 +104,7 @@ location / {
 Serve it at the **root of a name**, not under a path: the app asks for `/api/...`
 absolutely, so `example.com/argus/` will not work. If the proxy is reachable from the
 internet, put a second lock in front — basic auth, an identity provider, Cloudflare Access
-— because Argus's own lock is a single token with no rate limiting behind it.
+— because Argus's own lock is a token, and nothing slows down somebody guessing it.
 
 ## When only one direction works
 
@@ -124,7 +126,7 @@ report_to:
   url: http://board.internal:8070
   token: <the board's registration token>
   name: gpu2                        # what you want it called on the board
-  reach: http://gpu2.internal:8090  # where a browser should go, when it can
+  reach: http://gpu2.internal:8080  # where a browser should go, when it can
   every: 10
 ```
 

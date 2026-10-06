@@ -36,7 +36,8 @@ At the top, because "which address do I type" is the question people arrive with
 - **a tunnel to it**, always shown, because a firewall is invisible from here. Argus can sit
   behind the same firewall as anything it watches, on a box with nothing routed to it at all —
   the same ssh line the ports screen builds for a proxied port, but for Argus's own address this
-  time: `ssh -N -L 8090:127.0.0.1:8090 you@this-machine`, run on the machine you're actually
+  time: `ssh -N -L 8080:127.0.0.1:8080 you@this-machine` (with your port: 8080 by default, 8090
+  in Docker), run on the machine you're actually
   sitting at. Under it, the URL to open once that tunnel is up, already carrying the token —
   paste it as it stands, on the machine that ran the command, not on this one
 - **your own address**, as the socket saw it. Behind a reverse proxy that is the proxy, so what
@@ -93,7 +94,7 @@ because the way to *see* the address should not be to open the port.
 
 | | |
 |---|---|
-| **the link** | `https://this-machine:8090/proxy/11000/?token=…`, ready to paste into a new tab on the laptop you are actually working on. It carries the key, exactly like the address Argus itself is opened with, because otherwise it works in this browser and nowhere else. Clicking it opens the port on the way — the same intent as pressing *Reach it*, and still a decision a person makes rather than something the server does when asked |
+| **the link** | `https://this-machine:8080/proxy/11000/?token=…`, ready to paste into a new tab on the laptop you are actually working on. It carries the key, exactly like the address Argus itself is opened with, because otherwise it works in this browser and nowhere else. Clicking it opens the port on the way — the same intent as pressing *Reach it*, and still a decision a person makes rather than something the server does when asked |
 | **the ssh line** | `ssh -N -L 11000:127.0.0.1:11000 you@this-machine`, for the two things a proxy in front of HTTP cannot do: a socket that is not HTTP at all, and a page that talks over a WebSocket. One line and not one per platform — the flags differ by client, not by operating system, and Linux, macOS and every Windows since 10 all ship OpenSSH |
 | **the command** | what is actually holding the port |
 

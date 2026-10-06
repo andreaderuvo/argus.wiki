@@ -15,8 +15,10 @@ Everything it does, all of it:
 | | |
 |---|---|
 | `~/.local/share/argus` | the code, downloaded as a tarball — no git needed |
-| `~/.local/share/argus/venv` | a virtual environment with the five runtime dependencies |
+| `~/.local/share/argus/venv` | a virtual environment with the six runtime dependencies (`segno` only for `--qr`) |
 | `~/.local/bin/argus` | a three-line launcher |
+| `~/.local/bin/argus-say` | the command an agent in a session uses to ring, see who is here, and hand a sentence on |
+| `~/.local/bin/argus-mcp` | the same verbs as MCP tools — registered by you, or by the [plugin](The-Argus-plugin) |
 
 What it does **not** do: touch anything outside your home, use `sudo`, install a system
 package, add a repository, or start anything in the background unless you ask. There is
@@ -65,8 +67,11 @@ ships Debian's tmux, and a host running a much older or newer one can be refused
 own binary over the image's (`- /usr/bin/tmux:/usr/bin/tmux:ro`) or install natively, which
 cannot have the problem at all.
 
-`ARGUS_PORT=8100 docker compose up -d` when 8090 is taken, which it will be if you already run
-one natively.
+The container listens on 8090, published on `127.0.0.1` only. `ARGUS_PORT=8100 docker compose
+up -d` puts it on another port when 8090 is taken.
+
+Rather pull than build? Every release is also an image, `ghcr.io/andreaderuvo/argus`: swap
+`build: .` for the `image:` line commented out in `docker-compose.yml`.
 
 ## By hand
 
@@ -81,6 +86,22 @@ Open the URL it prints. On first run it writes `~/.config/argus/config.yaml` wit
 
 `--qr` prints a QR code to photograph with a phone. Settings → *Open on another device*
 shows the same code from inside the app.
+
+## Connecting your agents
+
+Optional, and worth it. The [Argus plugin](The-Argus-plugin) makes Claude Code or Codex say
+what it is doing (a turn started, finished, waiting for you) and gives it tools to use Argus:
+ask you something, ring you, start another agent, open a desk.
+
+```text
+Claude Code   /plugin marketplace add andreaderuvo/argus
+              /plugin install argus@argus
+Codex         codex plugin marketplace add andreaderuvo/argus
+              codex plugin add argus@argus
+```
+
+No plugin? *Settings → Let your agents ring* wires the hooks of Claude Code, Codex and Gemini
+instead.
 
 ## Which machines it runs on
 
@@ -112,6 +133,7 @@ fails if a flag ever ships without its sentence. The same list, to read here:
 | `--allow-write` | permit mkdir, rename, move, copy, delete and upload through the API. Off by default: a read-only viewer is a safe thing to leave listening |
 | `--allow-proxy` | permit reverse-proxying one loopback port at a time, and only after you open it. Off by default: a service on `127.0.0.1` is there on purpose |
 | `--mounts` | add every real filesystem on the machine to the browsable roots |
+| `--drop-keep-days N` | delete files in the drop folder after N days, swept at startup and once a day. 0, the default, keeps them for ever |
 | `--print-url` | print the URL with the token and exit |
 | `--qr` | print a QR code of the URL for every address this machine answers on, and exit |
 
@@ -127,7 +149,9 @@ dependencies are vendored.
 
 ## Configuration
 
-Everything is a config key and a command-line flag with the same name.
+Everything is a key in `~/.config/argus/config.yaml`. A few also have a flag for one run
+(`listen`, `roots`, `tmux_socket` as `--socket`, `allow_write`, `allow_proxy`,
+`include_mounts` as `--mounts`, `drop_keep_days`); the rest are only keys.
 
 | Key | Default | What it does |
 |---|---|---|
@@ -149,6 +173,8 @@ Everything is a config key and a command-line flag with the same name.
 | `max_upload_bytes` | 2 GiB | per-file upload cap, 0 for none |
 | `drop_keep_days` | 0 | delete drops older than this many days, swept at startup and once a day. 0 keeps them for ever. Also `--drop-keep-days N`, and *Keep dropped files for* in Settings |
 | `drop_dir` | `argus-drops` | where a file [dropped on a session](Sessions-and-the-terminal#dropping-a-file-onto-a-session) lands. Relative means inside the first root, which is what keeps the default inside the jail on a machine serving `/data` rather than a home directory. An absolute path is taken as written and must sit inside `roots`. Empty and a session takes no drops |
+| `check_releases` | `true` | ask github.com once a day whether a newer tag exists. Sends nothing |
+| `watchers`, `runnable`, `report_to` | none | for a board across several machines — see [Security](Security#letting-a-board-do-something-without-giving-it-a-shell) |
 | `ntfy` | none | optional notifications when the browser is closed: server, an unguessable topic, optional token and the events to send. See [Notifications](Notifications#notifications-that-arrive-with-the-tab-closed) |
 
 ## Running it as a service
@@ -173,6 +199,7 @@ sudo loginctl enable-linger $USER      # or it stops at your last logout
 
 ## Finding your way back here
 
-The GitHub mark in the top bar opens this wiki, the repository and the landing page. The
-documentation is meant to be one tap from wherever you are, rather than something to go
-and look for.
+The GitHub mark in the top bar opens this wiki, the repository and the landing page. On a
+phone narrower than 560px it is not in the header: the same links are in Settings → *About
+Argus*. The documentation is meant to be one tap from wherever you are, rather than something
+to go and look for.

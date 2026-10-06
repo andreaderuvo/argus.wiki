@@ -82,7 +82,7 @@ it already lives in, the way another terminal window would.
 
 **Questions?** The [FAQ](https://github.com/andreaderuvo/argus/wiki/FAQ) answers the ones
 people actually ask: whether it can go on the internet (no), whether it changes tmux (no),
-why there is no Docker image, what happens when you log out, and what it sends anywhere.
+what the container is for, what happens when you log out, and what it sends anywhere.
 
 ## What it is not
 
@@ -112,15 +112,18 @@ services.</sub>
 ### Sessions and the terminal
 
 - **Working, or waiting for you**, on every session with an agent in it — worked out from
-  whether its pane is still drawing, with no hook to install in the agent; on its row, on its
-  window on a desk, and in the amber of the count.
+  whether its pane is still drawing, so nothing has to be installed in the agent; on its row,
+  on its window on a desk, and in the amber of the count. An agent with hooks (the button in
+  Settings, or the [plugin](The-Argus-plugin)) says it itself, and is believed over its pane:
+  a long command that leaves the screen still is not mistaken for a wait.
 - **An agent's options in words** when you start one: what it may do without asking (including
   `--dangerously-skip-permissions`), the model, the effort; only what the installed version
   takes, and the command line shown before Start.
 - **One ring per turn.** An agent's "finished" and "waiting for you" fold into a single bell,
   whichever arrives first, the hook or the pane going quiet; an agent with no hook rings too.
 - **Got it**: a wait you have seen and that needs nothing stops asking, on every device, until
-  the agent has worked again.
+  the agent has worked again. **Got it, all** beside the desk tabs and on the Sessions screen
+  does it for every waiting agent at once; it shows only while one is waiting.
 - **Back after a reboot.** The agents a dead tmux server took with it are offered back on the
   Sessions screen, each in its folder and its own conversation (`claude --resume`, `codex
   resume`).
@@ -241,9 +244,8 @@ services.</sub>
   filled in, lets you edit it once and sends it. Not saved — the library is edited where
   the library lives, where deleting one needs no confirmation: the row becomes a red line
   with **Undo** in it for five seconds, which is a better bargain than a dialog every
-  time. Sending one is a deliberate act and stays one; the round trip *can* run on its
-  own, but only for the reviewing pattern, only once you switch it on, and only for as
-  many rounds as you give it — see [Two agents on one job](Two-agents).
+  time. Sending one is a deliberate act and stays one; a round trip that runs on its own,
+  with a limit on rounds, is a [team](Teams) — *Build and review*.
 - **Placeholders as you type.** `{{genpat_paper.paper_tex}}` typed at a prompt *in the
   session* becomes the path, not only in a saved prompt — and it works **inside an agent's
   own input box**, which is the whole reason for having it. Typed, pasted, or half of
@@ -383,6 +385,9 @@ services.</sub>
   quietly stored.
 - **Windows** for terminals, file browsers, documents and proxied web pages. Move or
   duplicate them between desks.
+- **Closing a desk can end its sessions too.** The dialog lists the sessions no other desk
+  shows and offers to end them with everything running in them — a box you tick, off by
+  default, since the work was usually started on purpose.
 - **Magnetic layout**: windows snap to each other and to the wall's edges, with a preview
   of where the drop will land — including into the gap between two windows, which it
   fills exactly.
@@ -432,118 +437,56 @@ services.</sub>
   that open, not everything that looked like a path. Empty it whenever it stops being
   useful.
 
-### Two agents on one job
+### Teams
 
-*Replaced by [Teams](Teams): Build and review, and Split the work. The button is gone; a pair
-started with it keeps working, and what follows describes it.*
+- **Agents taking turns on one goal**, with a check between turns — tests, a benchmark — and a
+  verdict that decides: OK, REDO, DONE or BLOCKED. **Team** in the desk's toolbar asks three
+  things: the goal in words, who does what, and how much it goes on alone (ask me each round,
+  stop at the first trouble, or go on until the goal).
+- **Directed by the server**, so a team goes on with every browser shut. Argus types each role's
+  prompt, waits for its turn in `TEAM.argus.md`, runs the check in a session of the team's own
+  where you can watch it, and decides from the result.
+- **Seven templates**: Optimise, Tournament, Split the work, Fix a bug, Feature with tests, Build
+  and review, Write.
+- **A team is a graph.** Steps in parallel, joins, arrows with conditions (*if PASS*, *if
+  REDO*…). Click a step to change its role, its duty, its arrows, or add one after it or beside
+  it. Argus checks the graph before it starts.
+- **Your own roles and models**: a role is a name and a duty in your words, saved and offered
+  again; **Save as my model** keeps a shape as a card next to the templates.
+- **A worktree per parallel branch**, in a git repository, so two executors try two ideas
+  without touching each other or your checkout.
+- **Watched in one line** over the desk: whose turn it is, the round, the last check, and
+  Continue, Pause, Stop, Log and Story. See [Teams](Teams).
 
-- **Teams**: agents on one goal — Optimise, Tournament, Split the work, Fix a bug, Feature with tests, Build and review, Write —
-  with a check (tests, a benchmark) run between turns, and a verdict that decides; directed by
-  the server, so it goes on with the browser shut. See [Teams](Teams).
+*Two agents on one job*, the older pair with `PLAN.argus.md` and `BRIDGE.argus.md`, is replaced
+by Teams (Build and review, Split the work); its button is gone and [its page](Two-agents) stays
+for pairs started with it.
+
+### Between the agents of a desk
 
 - **Also →**: while you write a prompt to one agent, a button sends it to another agent of the
   desk as well, with the same Enter.
 - **Select text in one agent, type it into another**: a button where the mouse let go lists the
   desk's other sessions; the one you pick gets the text typed in, not sent. Works with tmux
-  holding the mouse too.
+  holding the mouse too; over an agent that keeps the mouse (Claude Code, Codex), Shift-drag.
 
-The baton above hands work from one session to the next. This is the other shape: two
-agents working towards **one goal** over time, with roles — a button in the desk toolbar,
-because doing it by hand is four things in the right order and getting the last one wrong
-is what ruins the afternoon.
+### Agents driving Argus
 
-There is no protocol here and there is deliberately no attempt at one. Two agents on one
-machine share a filesystem, and what you can arbitrate with is a file both of them can read.
-So the button writes two files in the desk's folder — **`PLAN.argus.md`**, what they are
-trying to do, and **`BRIDGE.argus.md`**, what they say to each other — and sends each of them
-a prompt that points at both. Nothing is installed in the agent, and nothing is asked of it
-that it cannot already do: read a file, append to a file, wait a minute. Which is why it
-works the same with Claude Code, Codex, Gemini or a script that reads its own instructions.
-
-**Two patterns, and they differ in behaviour rather than wording.**
-
-| | |
-|---|---|
-| **Together, without stepping on each other** | Both work towards one goal. The plan lists every file with **one owner**, and neither may touch the other's. Need something that is not yours? Write it under `## Blocked` and **stop** — that turns a collision into a line in a file instead of a lost afternoon. One prompt goes to both, through the chain, which is then unhooked. |
-| **One builds, the other reviews** | One writes and never marks its own work correct. The other reads the diff and never edits the work. They pass it back and forth through the bridge — the two cannot see each other's terminals, so a review printed into a pane is a review nobody reads. |
-
-**The desk says a pair is on it.** A note in the toolbar reads the plan file rather than a
-flag somebody set — a flag says what was *started*, and what you want to know is what is
-*happening*. It shows the pattern, who is who, and how long since either of them wrote to
-the plan; after twenty minutes of silence it turns amber, because at that point both
-terminals still look busy and the pair has stopped. Clicking it opens the plan.
-
-**Letting them run, if you ask for it.** The switch when you start a pair adds the polling
-loop to both prompts and gives them two limits: how many passes they may take, and how long
-they have. Both go into the bridge, so they hold whether or not a browser is watching — and
-two agents who cannot agree will not start agreeing at three in the morning, which is what the
-deadline is for. It is off unless you switch it on when
-you start the pair, it is **per desk**, and it **counts down** — the note shows the rounds
-it has left rather than "on", and clicking it stops the loop there and then. Two agents
-bouncing a change between them for six hours unattended is not a feature.
-
-Three things it does on purpose, each of which cost a round to learn:
-
-- A verdict in the first twenty seconds after a hand-back is ignored. The prompt quotes
-  both verdict lines and a terminal echoes what is typed into it, so without that pause
-  the loop reads its own instructions and answers them.
-- Attaching replays the scrollback, and the first sweep of a session hands nothing on.
-  Otherwise reloading the page spends a round on a verdict from ten minutes ago.
-- Two verdicts word for word identical, one after the other, count as one. Argus attaches
-  a real tmux client, which is a full-screen program, so a row number means a position on
-  the screen rather than a place in the history — the sentence is the only thing that does
-  not move. The cost is a missed round, and for something that spends money while nobody
-  is watching, missing one is the right way to be wrong.
-
-**The bridge.** One file, append-only, that both of them read on a timer — and *both*
-patterns use it, the reviewing pair and the two peers:
-
-```
-@TURN who=WORKER at=2026-08-18T09:14:02Z status=DONE
-Added the cache and a test for the empty case. 48 tests pass.
-@END at=2026-08-18T09:15:30Z
-
-@TURN who=REVIEWER at=2026-08-18T09:21:40Z status=REDO round=2
-src/pipeline.py:88 — the cache key ignores the scheme version, so a stale entry
-survives an update. The test passes because it never updates the scheme.
-@END at=2026-08-18T09:26:02Z
-```
-
-Timestamp, actor, status, text — all four inside the opening marker, named rather than
-positional, so a field left out is visible instead of shifting the others along. Extra ones
-are allowed and ignored (`round=2`, `tests=16/0`). The last turn says whose move it is, so no
-state lives anywhere else. `DONE` hands over, `REDO` hands back, `OK` ends it for both, `ASK`
-is a question the other one answers before doing anything else, `BLOCKED` stops and asks for a
-person, and `ARGUS: STOP` is the board saying the rounds or the minutes you allowed are used
-up. A turn counts as finished only when its `@END` is there: otherwise the other one is still
-typing, and acting on half a review is worse than waiting a minute.
-
-Both may write at once and nothing takes a lock: appending is safe, because the kernel will
-not let two appends land on top of each other. Writing a turn in *pieces* is not, so the rule —
-and the command the file gives you — is one append per turn.
-
-The rules are written into the top of the file itself, so an agent that reads it cold needs
-nothing else. Five placeholders carry the rest into the prompts: `{plan}`, `{bridge}`,
-`{every}` how often they read it, `{limit}` how long the whole run may take, and `{tries}` how
-many reads before giving up on something that is not coming.
-
-Nothing in this needs a browser. Close the tab and they carry on; what Argus does while it is
-open is read the same file — the pair note shows the last status, it rings on `OK` and on
-`BLOCKED`, and it writes `ARGUS: STOP` when the rounds or the deadline run out.
-
-The idea is not new and the neighbours are worth knowing:
-[claude-codex-handoff](https://github.com/OpenMOSS/claude-codex-handoff) does it in JSONL with
-two directional streams, [llm-handoff](https://github.com/choughton/llm-handoff) with markdown
-state files, and the field set is FIPA-ACL's and A2A's. This is the small readable end of that
-family: one file, both directions, markdown, so you can read it on a phone.
-
-**The prompts are ordinary templates.** One per pattern, plus a nudge for when one of them
-stops reading the file. They arrive in your library in two groups — *Two agents · together*
-and *Two agents · one reviews* — so you can open them, read exactly what your agents are being
-told, and change it. One rule if you rewrite them: never start a line with a runnable command,
-because Argus types a prompt into a terminal and a shell will run it. The set it ships with cannot be deleted;
-editing one clears its *stock* mark, which is also how an unedited copy gets brought up to
-date when the wording improves without ever overwriting words you wrote.
+- **The Argus plugin**, for Claude Code and Codex: one install, hooks and MCP tools together.
+  The agent says when a turn starts, when it finishes (with its last words) and when it needs
+  you, naming what it wants to run. See [The Argus plugin](The-Argus-plugin).
+- **`argus-mcp`**: Argus as tools the agent sees for itself — `who`, `ring`, `ask` (a question
+  on your phone, and it waits for the tap), `relay`, `open_desk`, `rename_desk`, `launchers`,
+  `start_agent`, `teams`, `worktree`, `prompts`. The plugin registers it; without the plugin,
+  `claude mcp add argus -- argus-mcp`.
+- **Desks by name, from an agent**: "open a desk called pippo with a Codex and a Claude in it"
+  makes the desk, starts both in it, and the tab appears on every open page. Renaming one works
+  the same way.
+- **A key of its own.** An agent key reaches only what these need: reading who is here, ringing,
+  asking, relaying, starting from the launcher list, a worktree, reading the teams, making a desk.
+  It cannot answer its own question, start or stop a team, remove a desk, or delete anything.
+  See [An agent driving Argus](An-agent-driving-Argus).
+- **`argus-say`** is the same from a shell: `argus-say ring`, `argus-say who`, `argus-say relay`.
 
 ### The machine
 
@@ -579,14 +522,16 @@ date when the wording improves without ever overwriting words you wrote.
   notification that cannot tell them apart is noise by the end of the day. So the exact
   signal comes from the agent: a hook posts to `/api/bell` and says which of the two it is.
   Without a hook, Argus still rings when it sees an agent's pane stop drawing, and either
-  way a turn rings once. Claude Code's `Stop` and `Notification` hooks and codex's `notify` both do this
-  in one line of configuration.
+  way a turn rings once. Claude Code (`UserPromptSubmit`, `Stop`, `Notification`), Codex
+  (`UserPromptSubmit`, `Stop`, `PermissionRequest`, and `notify`) and Gemini (`AfterAgent`,
+  `Notification`) all do this in a line of configuration each.
   **Settings has a button that does the wiring for you** — *Let your agents ring*. It
   writes the little script and adds the hooks to each agent's own configuration file,
   additively: an event you have already claimed is reported and left exactly as it was,
   a copy of each file as it was before Argus first touched it is kept beside it, and the
   same button takes it all back out. Agents read their configuration at startup, so it
-  counts from the next one you open.
+  counts from the next one you open. The [plugin](The-Argus-plugin) is the other way to the
+  same hooks, for Claude Code and Codex.
   [`tools/argus-bell`](https://github.com/andreaderuvo/argus/blob/master/tools/argus-bell) in this repository is that one line: it reads the token from the
   config so no copy of it ends up in a hook, works out the tmux session by itself, and
   unwraps the JSON codex hands its notify program.
@@ -657,9 +602,14 @@ date when the wording improves without ever overwriting words you wrote.
   with. Changing one is **click the row, then hold the combination**: it records the
   physical key you pressed, so there is nothing to spell and `Ctrl+Shift+E` does not come
   back as `ctrl+E`. The list is grouped the way the scheme is, with a box to search it.
+- **The header fits a phone.** Below 560px it drops what a phone does not need (the keyboard
+  shortcuts, the repository link, which moves to Settings → *About Argus*); it is held at 360px
+  by a test.
+- **Sign in once per browser.** After a token works the server remembers it in an HttpOnly
+  cookie, so a phone that loses its storage does not ask again. Signing out forgets it.
 - **A QR code** to pair a phone, and an installable PWA over HTTPS.
-- **The GitHub mark in the header** opens the repository, this wiki and the landing page,
-  so the documentation is one tap from wherever you are rather than something you have to
+- **The GitHub mark in the header** (Settings → *About Argus* on a phone) opens the
+  repository, this wiki and the landing page, so the documentation is one tap from wherever you are rather than something you have to
   go and look for.
 - **No build step.** The frontend is plain ES modules; xterm.js, marked and the QR
   library are vendored. `pip install -r requirements.txt` and run it.

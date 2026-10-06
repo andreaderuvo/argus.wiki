@@ -200,11 +200,10 @@ mermaid 11 knows.
 
 Three things about how:
 
-- **It wears this app's palette**, not mermaid's own dark and light themes: the same two
-  greens, the same greys, the same lines as the document around it. And it *follows a theme
-  switch* — the colours are written into the drawing rather than read from a variable, so
-  changing theme redraws every diagram on screen rather than leaving a black box on a white
-  page.
+- **The colours are the Settings choice** described under [Diagrams on their
+  own](#diagrams-on-their-own): `auto` by default, which is mermaid's own light or dark theme
+  to match the app. And it *follows a theme switch*: changing theme, or the choice, redraws
+  every diagram on screen rather than leaving a black box on a white page.
 - **Loaded only when a document actually has one.** It is by far the largest thing vendored
   here, and the overwhelming majority of documents are not diagrams. Nothing reaches a CDN,
   as with everything else in [`static/vendor/`](https://github.com/andreaderuvo/argus/blob/master/static/vendor/).
@@ -237,8 +236,8 @@ a row and puts that extension back to `auto`.
 
 ## Size caps and telling the server what a file really is
 
-*Which viewer, by extension* above is a preference, kept per device, for the text
-viewers only. `viewers` in `config.yaml` is its server-side counterpart for everything
+*Which viewer, by extension* above is a preference, kept with your other preferences on
+the server, for the text viewers only. `viewers` in `config.yaml` is its server-side counterpart for everything
 else this wiki has described — PDF, mesh, spreadsheet, and the pandoc/zipped-XML
 documents — and it answers two different questions.
 
@@ -322,14 +321,8 @@ Leaving the desk and coming back keeps your place too. A desk that is not on scr
 be thrown to the end of the document every single time you looked at something else.
 
 When the file is rebuilt while you are reading it — latexmk, a report an agent regenerates
-— the viewer still does **not** reload under you. It offers:
-
-```
-This file has changed.   [ Reload ]   ✕
-```
-
-The difference is that reloading is no longer a punishment: it puts you back where you were
-reading.
+— a watched PDF reloads by itself and puts you back where you were reading. See [A document
+that is being rewritten](#a-document-that-is-being-rewritten).
 
 If pdf.js cannot open a document at all, the browser's own viewer is used for it instead,
 with a line saying so. Nobody is left looking at nothing.

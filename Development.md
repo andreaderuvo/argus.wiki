@@ -86,6 +86,11 @@ Vendored under [`static/vendor/`](https://github.com/andreaderuvo/argus/blob/mas
   every PDF with
 - [swagger-ui](https://github.com/swagger-api/swagger-ui) 5.32.14 — Apache-2.0, the bundle and
   its stylesheet, served at `/api/docs`; FastAPI's own one-liner would fetch it from a CDN
+- [three.js](https://github.com/mrdoob/three.js) 0.185.1 — MIT, the module build with
+  `OrbitControls` and `STLLoader`, for the 3D viewer
+- [occt-import-js](https://github.com/kovacsv/occt-import-js) 0.0.23 — LGPL-2.1, the OpenCascade
+  kernel compiled to WebAssembly, loaded only to read a STEP file. It has its own `NOTICE.md`
+  explaining the licence
 - [mermaid](https://github.com/mermaid-js/mermaid) 11.16.1 — MIT, the minified ESM build with
   its chunks and without its source maps: 3.7MB on disk and none of it fetched until a
   document with a ```mermaid fence in it is opened, at which point the entry and the chunks

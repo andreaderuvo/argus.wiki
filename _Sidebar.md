@@ -11,6 +11,7 @@
 - [Files](Files)
 - [Documents](Documents)
 - [Desks and windows](Desks-and-windows)
+- [Teams](Teams)
 - [Two agents (older)](Two-agents)
 - [The machine](The-machine)
 - [The journal](Security#the-journal)
@@ -36,5 +37,3 @@
 - [Development](Development)
 
 [github.com/andreaderuvo/argus](https://github.com/andreaderuvo/argus)
-
-- [Teams](Teams)

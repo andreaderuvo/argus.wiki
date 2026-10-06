@@ -22,14 +22,15 @@ The one thing it can change is the *size* of a window, because two clients on on
 cannot both pick it. That is a choice you make: `resize_policy`, and the lock button on
 each terminal.
 
-## Why is there no Docker image?
+## Is there a Docker image?
 
-Because the whole point is that it reaches your tmux socket and your filesystem. In a
-container you end up bind-mounting both, and the isolation you paid for is the isolation
-you gave away.
+Yes: a `Dockerfile` and a `docker-compose.yml` in the repository, and an image at
+`ghcr.io/andreaderuvo/argus` with every release. See
+[Getting started](Getting-started#in-a-container).
 
-If you want one anyway, it is a short Dockerfile and a `--pid=host --network=host` you
-should think hard about.
+It is a way to get the runtime, not a sandbox. The whole point is that Argus reaches your tmux
+socket and your filesystem, so the container is handed both — `pid: host`, your uid, your home
+at the same path, the tmux socket — and the isolation you might expect is given away on purpose.
 
 ## Does it phone home?
 
@@ -46,14 +47,18 @@ Nothing else leaves the machine. There is no analytics, no error reporting, no a
 ## Something is running and I want to know when it finishes. Can it tell me?
 
 Yes, per session, and it can tell *finished* apart from *asking you something*. The setup
-is one button for Claude Code and Codex: see [Notifications](Notifications).
+is one button for Claude Code, Codex and Gemini (*Settings → Let your agents ring*), or the
+[Argus plugin](The-Argus-plugin) for Claude Code and Codex. See [Notifications](Notifications).
 
 Browser notifications normally need HTTPS. Over plain HTTP on a LAN there is a way round
 it, and that page has it.
 
 ## Can two agents work on the same thing without me in the middle?
 
-Yes: a **team**, from **Team** in the desk's toolbar. Two agents can split the work (a planner
+Yes: a **team**, from **Team** in the desk's toolbar. A team is a graph of steps — seven
+templates (Optimise, Tournament, Split the work, Fix a bug, Feature with tests, Build and
+review, Write) that you change with a click, with your own roles, saved as your own models.
+Two agents can split the work (a planner
 gives each one its files, both work at once in the same folder), or one builds and the other
 reviews, or two try different ideas in their own worktrees and a reviewer keeps the better one.
 Argus prompts each in turn, runs your tests or benchmark between turns, and stops where you told
@@ -170,6 +175,16 @@ Two consequences worth knowing: what it may start is a list you write (so this e
 login shell, so `conda activate x && claude` is a valid launcher. See
 [Starting an agent](Starting-an-agent).
 
+## Can my agent ask me something, or start another agent?
+
+Yes, if you give it the way to. The [Argus plugin](The-Argus-plugin) (Claude Code, Codex) or
+`argus-mcp` gives it tools: `ask` you a question and wait for the tap on your phone, `ring`
+you, see `who` else is working, `relay` a sentence to another session, `start_agent` (in its
+own worktree), `open_desk` and `rename_desk` ("open a desk called pippo with a Codex and a
+Claude in it"), and read the `teams` and your `prompts`. It cannot answer its own questions,
+start or stop a team, delete files, or remove a desk. See
+[An agent driving Argus](An-agent-driving-Argus).
+
 ## Which browsers?
 
 Anything current. Chrome, Firefox and Safari are all used; the terminal is xterm.js and
@@ -197,7 +212,7 @@ no `.po`, no extraction step, no build, and nothing to register:
 Two ways to install it, either is enough:
 
 - Drop it at `~/.config/argus/lang/de.json`. It is picked up on its own.
-- Settings → *Language* → *Add a language*, which puts it in the same place. That is the one
+- Settings → *Language* → *Import a language file…*, which puts it in the same place. That is the one
   that works from a phone, where you have no shell.
 
 **A missing entry falls back to English**, so a translation is useful the day it is started

@@ -38,7 +38,7 @@ It should not any more — but if it happens, it is nearly always the pause. The
 one write and the return follows in another, and an agent that assembles a paste needs a
 gap between the two or it takes the return as more of the paste.
 
-*Settings* → *Sending* → **Pause before the Enter**. Half a second suits everything tried
+*Settings* → *Placeholders* → **Pause before the Enter**. Half a second suits everything tried
 here; make it longer for an agent that wants longer. **Press Enter twice** is the last
 resort, and it is off on purpose: a second return also answers whatever dialog the first
 one opened.

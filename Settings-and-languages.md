@@ -34,16 +34,15 @@ built:
 
 | | |
 |---|---|
-| **Go to** | the keyboard list, the tmux configuration, prompts and placeholders, the QR code for another device, and the language. Not settings — doors. They are first because three of them are why people open this screen. |
-| **Look** | the theme. |
+| **Go to** | the keyboard list, the tmux configuration, prompts and placeholders, the QR code for another device, the live API, installing it on this device (until it is installed), and the language. Not settings — doors. They are first because three of them are why people open this screen. |
+| **Look** | the theme, and whether a phone gets a bar along the bottom. |
 | **Files** | hidden files, the sidebar, split panes, tree view, whether a file opened from a desk stays in the desk. |
-| **Documents** | line wrapping, which viewer each extension gets, which PDF viewer, and how a PDF you have not read before opens. |
+| **Documents** | line wrapping, line numbers, which viewer each extension gets, which PDF viewer, diagram colours, and how a PDF you have not read before opens. |
 | **Interruptions** | the sound, and the one button that wires your agents to ring. |
-| **Placeholders** | how one is written, whether typing one in a session expands it, whether a prompt may take a value from another set. |
-| **Sending** | the pause before the Enter that follows a prompt, and a switch for pressing it twice. |
+| **Placeholders** | how one is written, whether typing one in a session expands it, whether a prompt may take a value from another set, the pause before the Enter that follows a prompt, a switch for pressing it twice, and asking before sending a prompt with a gap in it. |
 | **Sessions** | the key bar under a session, and letting your agents say which folder they are in. |
 | **Devices** | a token per device, when it was last used, and revoking one on its own. Only visible to the token from the config. |
-| **This copy** | the version, whether a newer one exists, and emptying the journal. |
+| **This copy** | the version and whether a newer one exists. *About Argus* (the repository, the documentation, the site) follows it. |
 
 ### The pause before the Enter
 
@@ -83,7 +82,7 @@ numbers you are looking at.
 
 ### Emptying the journal
 
-*This copy* → **Clear the journal**, with a choice of how much: everything, or only what is
+On the **Journal** screen: **Clear the journal**, with a choice of how much: everything, or only what is
 older than a day, two days, or a week. It says how many entries went. The journal is what
 tells you whether anybody has been in, so it is deliberately not something that empties
 itself on a schedule you forgot you set — see [Security](Security#the-journal).
@@ -114,6 +113,7 @@ A catalogue is a flat JSON object whose keys are the English strings:
 
 Translating it needs no tooling and no knowledge of the code, a missing entry falls back to
 English rather than showing a blank, and the source keeps saying what it means. Import it
-from Settings → Language, or drop the file into `~/.config/argus/lang/`. A file you add
+from Settings → Language, or drop the file into the `lang/` folder beside the config (`~/.config/argus/lang/` by
+default). A file you add
 wins over a built-in with the same code, which is how you fix a translation you disagree
 with.

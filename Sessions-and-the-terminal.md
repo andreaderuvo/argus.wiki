@@ -25,9 +25,19 @@ you** — with how long, once it is more than a minute — when it has stopped. 
 Sessions screen, as a dot on its window on a desk, and in the amber of the Sessions count, which
 now turns for an agent that has stopped even if it never rang.
 
-Nothing to install in the agent. Argus recognises one by its process — `claude`, `codex`,
-`gemini` and the other usual names, or the program of any launcher in your config — and tells
-the two states apart by whether its pane is **still drawing**. That was measured before it was
+Argus recognises an agent by its process — `claude`, `codex`, `gemini` and the other usual
+names, or the program of any launcher in your config.
+
+**The agent's own hooks come first.** An agent wired with *Let your agents ring* or with
+[the Argus plugin](The-Argus-plugin) says when a turn starts and when it stops, and Argus
+believes that over its pane. Claude Code says so through `UserPromptSubmit`, `Stop` and
+`Notification`. Codex 0.160 and later says so through `UserPromptSubmit`, `Stop` and
+`PermissionRequest`. Codex runs its hooks only after you have reviewed them in Codex, so Argus
+does not count a Codex as hooked until its hooks have actually been heard. Until then its pane
+is watched like any other. See [Agents](Agents).
+
+**The pane is the fallback.** With no hooks, Argus tells the two states apart by whether the
+pane is **still drawing**. Nothing has to be installed for this. That was measured before it was
 built: Claude Code redraws continuously while it works (its spinner, even while a tool it started
 runs for fifteen seconds) and goes quiet the moment it answers or asks, apart from one small
 redraw every ten seconds or so. So the window is sampled once a second, and "working" means its
@@ -51,13 +61,14 @@ one.
 
 So Argus keeps a register of the agents it sees, every thirty seconds: per session, the folder,
 the agent, the flags worth keeping (`--dangerously-skip-permissions`, `--model`…) and the
-conversation it is in. Claude Code says which conversation at the end of every turn, through its
-hook; Codex keeps its conversation's file open, and the id is in the file's name.
+conversation it is in. Claude Code says which conversation through its hooks, as soon as a turn
+starts. Codex keeps its conversation's file open, and the id is in the file's name; its hooks
+send the same id too, if the file cannot be found.
 
 After the tmux server has gone, the **Sessions** screen opens with what was lost, even when the
 list below is empty, which is what a reboot looks like. **Bring back** starts each one under its
 old name, in its old folder: `claude --resume <id>` or `codex resume <id>`, with its flags. One
-whose conversation was never known (it had not finished a turn since Argus started watching)
+whose conversation was never known (no hook had spoken for it since Argus started watching)
 comes back as a new conversation in the same folder, and the card says so before you press it.
 A desk window that was waiting for that session's name reattaches by itself.
 
@@ -348,9 +359,10 @@ sentence and a pointer to where the work is. Passing prose from one to the other
 context and turns the first one's output into the second one's instructions, which is a
 bad shape for both reliability and safety.
 
-The button is in the title bar of every terminal, and it lights up when that session's
-bell says it has finished. It opens the sentence for you to read before it goes, and puts
-it into the other agent's prompt **without an Enter**.
+There used to be a hand-over button in every terminal's title bar, and a **Two agents**
+sheet on the desk. Both are gone (2026-10-06). A baton is now sent from the desk's
+**Prompts** window (below), and agents that take turns on their own are a
+[team](Teams).
 
 ### What is true about a session, under its title bar
 
@@ -429,7 +441,7 @@ worth knowing which is which:
 | the desk's folder | where a file browser in that desk lands |
 | the session's directory | where the agent actually is, and what `{folder}` becomes |
 
-Argus asks tmux for it when the sheet opens and shows you the answer, falling back to the
+Argus asks tmux for it when the prompt is filled in and shows you the answer, falling back to the
 desk's folder if the session cannot say. Nothing here changes where an agent is running:
 that was decided when the session was made.
 
@@ -485,7 +497,7 @@ for five seconds — and each one shown filled in as you type. The window on the
 picks one and sends it: a place you pass through in a hurry is the wrong place to keep a
 library.
 
-It comes with three:
+It comes with these three:
 
 | | |
 |---|---|
@@ -493,8 +505,12 @@ It comes with three:
 | **Referee back** | here is the review — fix what it got right, and say what you disagree with |
 | **Relay** | improve what is weakest and pass it back; if nothing was worth changing, say so |
 
-Write your own wording, press **Save as…**, and it joins them. The ones it came with
-stay; yours have an × to forget them.
+It also comes with four prompts in the groups *Two agents · together* and *Two agents · one
+reviews*. They are left over from the Two agents sheet, which is gone, and you can still send
+them by hand.
+
+**Duplicate** a prompt to write your own wording from it. Any prompt can be deleted, the
+stock ones too, and **Put back the ones it came with** brings back the stock ones.
 
 **They live in groups you name** — *Paper review*, *Web development*, *Migration* —
 because a flat list of fifteen sentences is a list nobody reads.
@@ -504,7 +520,7 @@ message is shut until you open it: a line with its name and its opening words, w
 enough to find the one you meant.
 
 A group is a thing in its own right, so **New group** makes an empty folder and it stays.
-Each folder carries **Add here** (which asks for the name before the message exists),
+Each folder carries a **+** (*A new prompt in …*, which asks for the name before the message exists),
 **Rename** and **Delete** — deleting a folder with messages in it moves them to *General*
 rather than taking them along. The box under an open message says which folder it is in;
 type another name and it moves there.
@@ -542,11 +558,6 @@ everything makes the third prompt in the fourth group a hunt again.
 and nowhere else: this window is where you send from, in a hurry, and a list whose rows can
 be picked up is a list where a press that travels three pixels moves something instead of
 sending it.
-
-Which one comes up when you open the sheet is **the one you last sent from that
-session**. That is how a referee's outward and return sentences sort themselves out
-without anybody declaring a direction, and it keeps working with three sessions and five
-templates.
 
 ### Placeholders
 
@@ -622,10 +633,12 @@ Settings if an agent of yours wants longer.
 
 ### Where this stops, and what carries on
 
-The round trip *can* run on its own, but only in one place and only if you ask for it —
-the reviewing pattern on [Two agents on one job](Two-agents), where a `VERDICT: REDO` can
-go back to the builder by itself, switched off by default and counted down so it ends.
-That page is also where the plan file, the two patterns and the pair note live.
+The round trip *can* run on its own: that is a [team](Teams). The server directs it, prompts
+each role in turn, runs a check between turns and decides from the verdict, with your browser
+shut. The two patterns from the old Two agents sheet are team templates now: **Build and
+review**, and **Split the work**. The sheet and its button were removed on 2026-10-06; a pair
+that was already running is still read until it finishes ([Two agents](Two-agents) has the
+history).
 
 Three things worth knowing before you use any of it in anger:
 

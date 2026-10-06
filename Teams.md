@@ -11,8 +11,11 @@ so a team goes on with every browser shut.
    results*. The template follows from the words — *faster* means Optimise, *crash* means Fix a
    bug, *paper* means Write — and a card changes it.
 2. **Who does what.** An agent for each role from your launchers, a different one per role where
-   there is a choice. When the folder is a git repository, the one who changes code works **in
-   its own copy** (a worktree on a branch `team/<name>`), so your checkout is not touched. How
+   there is a choice. When the folder is a git repository, each agent has an *in its own copy*
+   box: ticked, it works in a worktree on a branch `team/<team>-<step>`, so your checkout is not
+   touched. The templates tick it for the executors of Optimise, Fix a bug and Tournament and the
+   coder of Feature with tests; in Build and review and Split the work nobody gets one, and the
+   agents work in your checkout. How
    much the agents may do without asking is said once (ask me / edit files freely / everything)
    and turned into each agent's own option — `--permission-mode acceptEdits`,
    `--dangerously-skip-permissions`, Codex's sandbox — only where its version has it.
@@ -21,7 +24,10 @@ so a team goes on with every browser shut.
    - *Go on, stop if something goes wrong*: two failed checks in a row, or the team says a person
      must decide.
    - *Go on until the goal*: until the judge says it is done, or the rounds run out (10 by
-     default).
+     default, 30 at most). Two failed checks in a row still stop it, as they stop the one above.
+
+   Whatever you chose, a **BLOCKED** verdict stops the team and asks you; **Continue** then goes
+   on as if the judge had said OK.
 
 For work with a right answer there is **the check**: a command whose result decides — tests, a
 benchmark. It is suggested from the folder (`cargo test --release`, a benchmark script,
@@ -60,15 +66,23 @@ The sheet draws the team. **Click a step** and a panel opens under the picture:
   starts here*, and **Remove this step** (its arrows are wired around it).
 
 Two steps side by side start together; a **join** waits for every arrow coming in. Argus checks
-the graph before starting it — a step nobody reaches, an arrow to a step that is not there, a
-step that would loop on itself for ever — and says what is wrong.
+the graph before starting it — an arrow to a step that is not there, a step that would start
+itself again for ever (an arrow back into itself with no condition), a join nothing leads into,
+no step to start from, more than 12 steps or 8 agents — and says what is wrong. It does not
+look for a step nobody reaches: that one simply never runs.
 
 **Save as my model** keeps the shape (not the sessions) as a card of your own, next to the
 templates, on every device.
 
-Each agent of a parallel branch, in a git repository, works in **its own worktree**
-(`team/<team>-<step>`): two executors try two ideas in the same project without touching each
-other or your checkout.
+**Roles of your own.** Write a step's duty, then **Save as a role of mine**: the name, the duty
+and whether it judges are kept with your preferences (`teamRoles`), and offered under *your
+roles* in every team, on every device. A duty can name the agent's own skills — *"use your
+/security-review skill on the diff"*.
+
+A step added with **+ agent in parallel** takes the *in its own copy* setting of the one beside
+it. Ticked, two executors try two ideas in the same project, each in its worktree
+(`team/<team>-<step>`), without touching each other or your checkout; unticked, as in Split the
+work, they share the folder and the planner's file list is what keeps them apart.
 
 ## How it works
 

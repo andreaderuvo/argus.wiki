@@ -21,8 +21,17 @@ this exists for. The browser therefore sends only the keys it has touched since 
 devices editing different things both keep their change; the same key still resolves to whoever
 wrote last, and there is no honest way around that without asking a person which they meant.
 
-Agents may **read** it and not write it. The prompt library is worth reading; an agent quietly
-rearranging your windows is a different proposition, and one line away if it is ever wanted.
+Agents may **read** it and not write it. The prompt library is worth reading. An agent may make
+a desk or rename one with `POST /api/desks` (below), and nothing more: it cannot move, close or
+rearrange what you have.
+
+## Desks
+
+`POST /api/desks` with `{name, folder?, show?}` finds the desk of that name (any case) or makes an
+empty one. `folder` is where its browsers and new sessions start. `show` (true by default) asks
+the open pages to switch to it. `{rename: "Desk 11", name: "Pippo"}` renames one instead: 404 if
+there is no such desk, 409 if the new name is taken. The answer is `{id, name, made, folder}`.
+Nothing here removes a desk or what is in it, which is why an agent key may call it.
 
 ## Labels on processes
 
@@ -62,6 +71,10 @@ offers, filtered by that agent's own `--help`. `POST /api/tmux/launch` takes `op
 e.g. `{"permissions": "skip", "model": "opus"}`; the server builds the flags and answers 400 for
 anything not on offer. The answer's `command` is the line that was run.
 
+An agent's key gets 403 for a choice marked as dangerous, such as `--dangerously-skip-permissions`.
+An agent may start another agent, not one that asks nobody before acting. That choice is yours,
+from the New session box.
+
 ## Teams
 
 `GET /api/teams` → `{teams, templates, roles, conditions}`; each team carries its `nodes` (with
@@ -84,7 +97,7 @@ stops offering them.
 ## Swagger, on your own machine
 
 `Settings → Go to → **The API, live**`, or `/api/docs` with your token. Every route with its
-shape, a box to find one among fifty, and **Try it out** that really calls it — carrying the
+shape, a box to find one among about eighty, and **Try it out** that really calls it — carrying the
 token the page was opened with, so it answers rather than 401s.
 
 Two decisions in it. It is **behind the token**, under `/api/` like everything else, because
@@ -106,9 +119,10 @@ the page.
 or a client generator. A running server serves its own at `/api/openapi.json`, behind the
 token like everything else.
 
-Two rules hold throughout: **one token**, in an `Authorization: Bearer …` header or a
-`?token=` query where a header cannot go; and **everything under `/api`**, the description
-included, so a single rule guards the lot.
+Two rules hold throughout: **a token on every request**, in an `Authorization: Bearer …` header
+or a `?token=` query where a header cannot go; and **everything under `/api`**, the description
+included, so a single rule guards the lot. The token in the config opens everything. A device
+token, a watcher token or an agent key opens less: see [Security](Security).
 
 The page is generated from the routes themselves, and a test fails when it drifts.
 
@@ -191,7 +205,23 @@ key is absent entirely when nothing is running.
 
 `POST /api/tmux/launch` takes one more field for the same reason: **`desk: true`** tells
 whoever has the app open that a session started, so it lands on their desk instead of waiting
-to be found in a list. It reaches only pages open at that moment; nothing is queued.
+to be found in a list. `desk` can also be a desk's name, such as `"desk": "pippo"`. Then it lands on
+that desk, which is made if it is not there yet. It reaches only pages open at that moment;
+nothing is queued.
+
+## Remembering a browser
+
+`/api/remember` keeps a browser signed in when its own storage is lost. It is answered by the
+token gate itself, so it is not in `openapi.json`.
+
+| | |
+|---|---|
+| `POST /api/remember` | with a working token: sets an HttpOnly cookie holding it. 401 for a token that does not work |
+| `GET /api/remember` | `{token}` if the cookie still opens this server, else `{token: null}` (200, not 401) |
+| `DELETE /api/remember` | forgets it, as signing out does |
+
+Only the config token or a device token is kept, never a watcher's or an agent's. See
+[Security](Security#signing-in-once-per-browser).
 
 ## Where it is
 

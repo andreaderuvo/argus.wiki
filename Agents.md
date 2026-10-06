@@ -25,9 +25,11 @@ the file as it was before Argus first touched it, they report a hook you wrote y
 than replacing it, and turning them off takes back only what carries Argus's own marker. The
 plugin is the other way to the same hooks, installed from the agent instead.
 
-An agent that says when it starts and stops is **believed over its pane**: Argus no longer has to
-guess "working" from the screen redrawing, which a long command's silence used to fool. Without
-hooks the pane is still watched, and still right most of the time.
+**Hooks come first, the pane is the fallback.** An agent that says when it starts and stops is
+believed over its pane: Argus no longer has to guess "working" from the screen redrawing, which a
+long command's silence used to fool. Without hooks the pane is still watched, and still right
+most of the time. A wired Codex counts as hooked only once its hooks have actually been heard,
+because Codex runs them only after you have reviewed them (below).
 
 ## Codex: one review, then it speaks for itself
 
@@ -35,7 +37,8 @@ Codex 0.160 has Claude Code's hooks — the same file shape (`~/.codex/hooks.jso
 event names, the same JSON on stdin — measured on an isolated Codex with every event logged.
 Codex runs a hook only after a person has reviewed it, so the first time it starts after you
 turn the bell on (or install the plugin) it asks you to approve the Argus hooks. Until then
-`notify` rings at the end of each turn, as before.
+`notify` rings at the end of each turn, as before, and its pane is watched like any agent's
+without hooks. Argus cannot see that review, so it waits until a hook speaks.
 
 ## Gemini
 
@@ -75,8 +78,12 @@ than pretending. See [Sessions and the terminal](Sessions-and-the-terminal#an-ag
 
 ## What none of them need
 
-Nothing is installed *inside* the agent for the ordinary work: no plugin, no MCP server, no
-wrapper. (An MCP server exists, `argus-mcp`, for an agent that should be able to ask you things
-and start other agents on its own — optional, see [An agent driving Argus](An-agent-driving-Argus#as-mcp-tools-the-agent-sees-for-itself).) The two switches above are hooks in a config file you can read, and the two-agent
-patterns are a markdown file both agents can open. That is the whole integration surface, on
-purpose — it is why an agent that changes next month does not take Argus with it.
+Nothing has to be installed *inside* the agent for the ordinary work: no wrapper. The rest is
+optional. [The Argus plugin](The-Argus-plugin) puts the hooks and the MCP tools in one install.
+`argus-mcp` alone is for an agent that should be able to ask you things and start other agents
+on its own (see [An agent driving Argus](An-agent-driving-Argus#as-mcp-tools-the-agent-sees-for-itself)).
+The two switches above are hooks in a config file you can read. Agents working on one goal are a
+[team](Teams): the server directs them through a markdown file they all read, `TEAM.argus.md`.
+(The Two agents sheet that did this before was removed on 2026-10-06.) That is the whole
+integration surface, on purpose — it is why an agent that changes next month does not take Argus
+with it.

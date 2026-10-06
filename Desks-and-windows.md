@@ -9,8 +9,12 @@ and proxied web pages, side by side.
 
 Making one opens the list of tmux sessions straight away and takes **as many as you
 tick** — a desk is usually two or three sessions, and closing the sheet after each one
-meant opening it three times. The same sheet, from **Session** in the toolbar, adds more
+meant opening it three times. The same sheet, from **Sessions** in the toolbar, adds more
 to a desk you already have.
+
+**An agent can make one for you.** With [the Argus plugin](The-Argus-plugin) installed, asking
+your agent to "open a desk called pippo" or "rename Desk 11 to Pippo" does it: the tab appears,
+or changes its name, on the machine and on every open page.
 
 
 - **Every tab says how many windows it holds** — a quiet pill beside the name, not the
@@ -56,12 +60,17 @@ to a desk you already have.
   nowhere just sends every browser home with no explanation.
 - Windows can be **moved or duplicated** to another desk: the → button in the title bar, or
   by dragging the window onto another tab (hold Ctrl to duplicate).
+- **Closing a desk** is the ✕ on the tab you are on, or *Close this workspace* in its menu. A desk
+  with windows asks first, and the last desk always stays. Its windows go; the tmux sessions behind them carry on. The dialog also offers to
+  **end the desk's sessions** and everything running in them, as a checkbox that starts
+  unticked, because the work in them was usually started on purpose. Only sessions no other
+  desk has a window on are offered. A pinned desk has no ✕: unpin it first.
 
 ### The toolbar
 
 It answers two questions, and it is ruled into two to say so. On the left, flat, what is
-**on the desk**: Session, Windows, Links, Prompts, Browser — the ones that open a window or
-count what is already there. Then a divider, and on the right the ones that say **how it is
+**on the desk**: New session, Sessions, Team, Windows, Links, Prompts, Browser, and Text
+when the server can write — the ones that open a window or count what is already there. Then a divider, and on the right the ones that say **how it is
 arranged**, gathered into controls rather than left loose: `Grid │ Columns │ Rows` and
 `Custom │ 🖫`.
 
@@ -97,7 +106,7 @@ toolbar on a 390px phone against 802px before any of it.
 
 - **Also →: the prompt you are writing, to another agent as well.** While you type into an agent
   with other agents on the desk, a small button at the foot of its window offers the next one
-  (your [Two agents](Two-agents) partner first; ▾ for another). Press it and the line goes there
+  (▾ for another). Press it and the line goes there
   at once, typed and with its Enter; the Enter in the window you are writing in stays yours.
   Missed it: for eight seconds after the Enter it offers to send what you just sent. The line is rebuilt from
   what you typed, never read off the screen, so nothing is offered once an arrow, a history
@@ -131,23 +140,9 @@ toolbar on a 390px phone against 802px before any of it.
   before — remembered across reloads, not just for the session.
 - **Grid, Columns, Rows** arrange everything at once. They are things you *do*, not modes
   the desk stays in: closing a window afterwards does not re-tile anything.
-- **Keep and Mine** are the arrangement that is yours, at the end of the row of the ones
-  the machine picks. **Keep** writes down how the desk looks right now — every time, over
-  whatever was there before. **Mine** puts it back: the same windows, the same sizes and
-  places, the same one in front. Mine appears only once there is something to go back to.
-
-  Two halves of one control, ruled together, rather than one button that changes its mind.
-  A single button that saved the first time and restored ever after left no way to save
-  again except a menu, and a menu is not where your hand is when you have just finished
-  moving windows; two loose buttons in a row of flat ones read as two unrelated things.
-
-  It restores *the desk*, not only the geometry: a window you closed since comes back, and
-  a window you opened since goes away, because "where I had them" means little if half of
-  them are missing and three others have appeared. Nothing is lost — closing a window
-  never touches the tmux session behind it — and the message that follows offers **Undo**
-  for six seconds.
-
-  The desk's **⋮** menu carries the same two, and **Forget the saved arrangement** as well.
+- **Custom** puts back the arrangement you saved: see [The arrangement that is
+  yours](#the-arrangement-that-is-yours). The desk's **⋮** menu can save it too (*Remember
+  this arrangement*, *Save this arrangement again*) and has *Forget the saved arrangement*.
 - **A narrow window folds its title bar.** Below 520px wide, the buttons move into a **⋯**
   and the name, the `i`, that and Close are left — which is what a phone always needs and
   what a small window on a big screen needs just as much. It was 340px once, which on a
@@ -187,8 +182,8 @@ toolbar on a 390px phone against 802px before any of it.
   session actually is** — its tmux working directory, which is written down nowhere else
   and is what a hand-over sentence points at.
 
-The bottom navigation carries one too: how many tmux sessions exist, wherever you are in
-the app. It turns amber while one of them is waiting for you, which is the difference
+The Sessions entry in the rail (or the drawer, on a phone) carries one too: how many tmux
+sessions exist, wherever you are in the app. It turns amber while one of them is waiting for you, which is the difference
 between "there are five" and "one of them has stopped and wants something".
 
 ## The link tray

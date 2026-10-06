@@ -43,6 +43,7 @@ So the modifier says which question you are asking:
 | `Ctrl+Alt+Y` | System |
 | `Ctrl+Alt+,` | Settings |
 | `Ctrl+Alt+B` | show or hide the file sidebar |
+| `Ctrl+Alt+→` `Ctrl+Alt+←` | the next or previous screen in the sidebar, wrapping at the ends |
 | `Ctrl+Shift+E` | a new file browser in this desk |
 | `Ctrl+Shift+L` | the link tray |
 | `Ctrl+Shift+Y` | the prompts window |
@@ -109,4 +110,5 @@ you meant. So it waits for the whole thing.
 **Backspace** on a row clears its shortcut, **Escape** leaves it alone, and *Put the
 original keys back* undoes the lot.
 
-Your choices are kept in this browser, like the rest of what a desk knows about itself.
+Your choices are kept with your other preferences on the server, so every device you open
+Argus on gets the same keys.

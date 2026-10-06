@@ -72,7 +72,7 @@ offers what matters about starting it, each with a sentence:
 
 | | Claude Code | Codex | Gemini |
 |---|---|---|---|
-| **What it may do without asking** | ask · edit files freely · plan only · decide for itself · everything (`--dangerously-skip-permissions`) | ask · write in this folder · approvals reviewed automatically · everything (`--dangerously-bypass-approvals-and-sandbox`) | ask · everything (`--yolo`) |
+| **What it may do without asking** | ask · edit files freely · plan only · decide for itself · everything (`--dangerously-skip-permissions`) | ask · write in this folder · approvals reviewed automatically · work without asking, inside the sandbox (`--full-auto`) · everything (`--dangerously-bypass-approvals-and-sandbox`) | ask · everything (`--yolo`) |
 | **Model** | its default, Opus, Sonnet, Haiku, Fable | a name you type | a name you type |
 | **How hard it thinks** | low … max (`--effort`) | | |
 | **Also** | continue the last conversation in this folder | search the web | |
@@ -89,6 +89,10 @@ help does not mention is not offered, rather than offered and refused.
 **No command line travels.** The page sends the options by name; the server builds the flags
 from its own table and refuses anything off it, so the rule this page started with still holds:
 only a launcher named in the config is ever run.
+
+**An agent cannot pick "everything".** When an agent starts another agent with its own key, the
+choices that ask nobody (`--dangerously-skip-permissions` and its kind) are refused with a 403.
+That choice is yours, from the New session box.
 
 ## The first instruction, and the one hard problem
 
@@ -117,8 +121,28 @@ whatever the switch says. The reply tells you which happened, in those words, be
 in, not sent" is the case you need to know about — the alternative is waiting on an agent that
 was never going to answer.
 
-The request is held while it waits, capped at twelve seconds. A script that does not care can
-ask for longer with `wait_seconds`.
+The request is held while it waits, twelve seconds by default. A script that does not care can
+ask for another wait with `wait_seconds`, from 1 to 60 seconds.
+
+## Limits
+
+- **Twelve starts a minute.** More than that answers 429 and starts nothing. A machine fills up
+  quietly. If you meant a fan-out, raise `launches_a_minute` in the config. New worktrees have
+  their own count with the same limit, raised by the same key.
+- **A name already taken** answers 409. A session is never started on top of another.
+- **The folder must be inside the configured roots**, like everything else.
+
+## Into a desk by name
+
+A launch can say which desk it is for: `"desk": "pippo"`. That desk is found by name (any case),
+or made if it is not there yet, and every open page is told to put the session in it. This is
+how an agent does "open a desk called pippo with a Codex and a Claude in it", through the MCP
+tools `open_desk` and `start_agent` (see [An agent driving Argus](An-agent-driving-Argus)).
+
+`POST /api/desks` with `{name, folder?, show?}` finds or makes a desk without starting anything.
+`folder` is where its browsers and new sessions start, and `show` (on by default) switches the
+open pages to it. `{rename: "Desk 11", name: "Pippo"}` renames one. It only adds and renames:
+it never removes or rearranges a desk you have.
 
 ## A worktree, when the folder is a repository
 
@@ -142,12 +166,13 @@ Argus is not becoming a git client. It lists worktrees, makes one and removes on
 things needed to start work where it cannot collide. Committing, merging and resolving are what
 the agent in the terminal is for.
 
-## The three routes
+## The routes
 
 | | |
 |---|---|
-| `GET /api/launchers` | the list, with `available` per row — `null` when the command is a shell line and the answer is not knowable |
-| `POST /api/tmux/launch` | `{launcher, name, path, prompt, run, wait, wait_seconds}` → `{name, ready, seeded, sent}` |
-| `GET/POST/DELETE /api/git/worktree(s)` | list for a path, add on a branch, remove one. The last two want `--allow-write` |
+| `GET /api/launchers` | the list, with `available` per row — `null` when the command is a shell line and the answer is not knowable. `?versions=1` adds each one's version |
+| `POST /api/tmux/launch` | `{launcher, name, path, options, prompt, run, wait, wait_seconds, desk}` → `{name, path, launcher, command, seeded, ready, sent}`. `options` are the box's choices by name; `command` is the line that was actually run |
+| `POST /api/desks` | find or make a desk by name, or rename one |
+| `GET /api/git/worktrees`, `POST/DELETE /api/git/worktree` | list for a path, add on a branch, remove one. The last two want `--allow-write` |
 
 See [The API](The-API) for the whole surface.

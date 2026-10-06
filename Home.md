@@ -14,8 +14,9 @@ your phone. Nothing to install inside the agent: if it runs in a terminal, it wo
 - [Files](Files) — browsing, editing, uploading, pasting screenshots
 - [Documents](Documents) — markdown, PDF, Word, logs
 - [Desks and windows](Desks-and-windows) — workspaces, layout, the link tray
-- [Two agents on one job](Two-agents) — the older pair, now replaced by [Teams](Teams)
-  loop that closes itself
+- [Teams](Teams) — agents taking turns on one goal, with a check between turns, directed by
+  the server so it goes on with the browser shut
+- [Two agents on one job](Two-agents) — the older pair, now replaced by Teams
 - [Notifications](Notifications) — being told when it has finished, or when it wants you
 - [What each agent can do](Agents) — the matrix: who rings, who can say where it is
 - [Keyboard shortcuts](Keyboard) — the keys, and how to change them
@@ -26,10 +27,14 @@ your phone. Nothing to install inside the agent: if it runs in a terminal, it wo
 - [Security](Security) — what protects it, and what does not
 - [Troubleshooting](Troubleshooting) — the things that surprise people
 - [Everything it does](Everything-it-does) — the whole catalogue, one page, searchable
-- [An agent driving Argus](An-agent-driving-Argus) — a key that can do five things, and the
-  two calls that let your agents hand work to each other
+- [An agent driving Argus](An-agent-driving-Argus) — a key of its own for an agent, and the
+  calls that let your agents ask you, ring, and hand work to each other
+- [The Argus plugin](The-Argus-plugin) — one install for Claude Code or Codex: hooks that say
+  what the agent is doing, and MCP tools to use Argus
 - [Orchestrating several agents](Orchestrating-several-agents) — three worked examples: N
   attempts and a judge, N referees and an editor, three roles on one repository
+- [Writing an orchestrator](Writing-an-orchestrator) — the reference for `argus_orchestra.py`,
+  when a team is not enough and you want a script of your own
 - [The API](The-API) — the browser is one client of it, not a privileged one, and Swagger on
   your own machine
 - [Development](Development) — the tests, the three scripts, the vendored code
@@ -52,8 +57,8 @@ unblocking it when it asks, and judging what came out — a job an editor is not
 and above all a job you often want to do from somewhere else.
 
 In a hurry, or stuck: the [FAQ](FAQ) answers the questions people actually ask —
-whether it can go on the internet (no), what happens when you log out, why there is no
-Docker image, and what it sends anywhere (almost nothing).
+whether it can go on the internet (no), what happens when you log out, what the container is
+for, and what it sends anywhere (almost nothing).
 
 ---
 

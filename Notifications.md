@@ -7,8 +7,8 @@ is why a notification that guesses becomes noise within a day.
 
 So the exact signal comes from whoever knows: the agent's own hook. On top of that, Argus
 watches every agent's pane by itself (see [Agents](Agents)): an agent that was drawing and has
-stopped has ended its turn, and that rings too, so an agent with no hook (Gemini unwired,
-Codex stopping for an approval) is not silent any more.
+stopped has ended its turn, and that rings too. So an agent with no hook, such as a Gemini
+nobody wired or a Codex whose hooks you have not reviewed yet, is not silent any more.
 
 ## One ring per turn
 
@@ -25,11 +25,17 @@ twice, for one thing.
 
 **An agent with hooks is believed over its pane.** Watching a pane cannot always tell: a Claude
 running a long command can leave its pane still for minutes, which read as *waiting*, and then
-each time the command's output landed it looked like a turn ending, and rang. So Claude Code is
-also wired with `UserPromptSubmit` (*a turn has started*, which rings nothing): between that and
-its Stop or Notification it is working, whatever the pane does, and the pane never rings for an
-agent whose hooks are wired. Settings → *Let your agents ring* adds it; a Claude already open
-picks it up when it is next started.
+each time the command's output landed it looked like a turn ending, and rang. So the hooks come
+first and the pane is the fallback. Claude Code and Codex are also wired with `UserPromptSubmit`
+(*a turn has started*, which rings nothing). Between that and the hook that says it stopped, the
+agent is working, whatever the pane does.
+
+The pane never rings for a Claude Code or Gemini whose end-of-turn hook is Argus's. Codex is
+different: it runs its hooks only after you have reviewed them in Codex, and Argus cannot see
+that review. So a wired Codex is not counted as hooked until its hooks have actually been
+heard, and until then its pane still rings. Settings → *Let your agents ring* or [the Argus
+plugin](The-Argus-plugin) adds the hooks; an agent already open picks them up when it is next
+started.
 
 Never folded: `failed`, `note`, a permission prompt in the middle of a turn (the agent was
 working, so it is a new stop), and anything from a session that is not an agent.
@@ -44,6 +50,21 @@ and the same button undoes it. It is additive on purpose: an event you have alre
 claimed is reported and left exactly as it was, and a copy of each file as it was before
 Argus first touched it is kept next to it as `.before-argus`. Agents read their
 configuration when they start, so it counts from the next one you open.
+
+**Or install the Argus plugin, from the agent.** The same hooks and the Argus MCP tools come
+in one install, for Claude Code and Codex:
+
+```text
+Claude Code   /plugin marketplace add andreaderuvo/argus
+              /plugin install argus@argus
+Codex         codex plugin marketplace add andreaderuvo/argus
+              codex plugin add argus@argus
+```
+
+The plugin's hooks are `UserPromptSubmit` (start), `Stop` (done), `Notification` and
+`PermissionRequest` (asking). Codex asks you to review them once. Gemini CLI gets only the
+tools from the plugin (an extension); its hooks still come from the Settings button. See
+[The Argus plugin](The-Argus-plugin).
 
 The rest of this section is what the button does, for when you would rather do it
 yourself or the button found a hook of yours in the way.
@@ -100,7 +121,8 @@ is, it asks tmux directly.
 
 **Codex** — since 0.160 it has Claude Code's hooks, in `~/.codex/hooks.json`: Argus wires
 `UserPromptSubmit` (start), `Stop` (done, with its last words) and `PermissionRequest` (asking,
-naming the command). Codex runs them only after you review them once, in Codex; until then the
+naming the command). Codex runs them only after you review them once, in Codex. Until Argus
+hears them, the pane is still watched for that Codex, and the
 older `notify` in `~/.codex/config.toml` rings at the end of a turn — called with a JSON
 argument whose type is `agent-turn-complete`:
 

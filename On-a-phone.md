@@ -3,7 +3,7 @@
 There is no phone version. It is the same app, the same address, the same token and the
 same desks — a session you left open on the laptop is the session you find on the train.
 What changes below **560px** is the navigation, and it changes because the desktop
-navigation does not survive that width: measured on a 390px screen, the bar of seven tabs
+navigation does not survive that width: measured on a 390px screen, a bar of seven tabs
 came to 476px of content in a 390px strip — a tab and a bit off the side, and the ones you
 could see were 55px targets wearing 10px words.
 
@@ -12,8 +12,8 @@ could see were 55px targets wearing 10px words.
 The navigation is a drawer that comes in from the left, and the **☰** in the header opens
 it. Tap the veil, tap a destination, or press Escape, and it goes away.
 
-It holds everything the rail holds on a desktop — Files, Sessions, Windows, Prompts,
-Values, System, Journal — each with its count. **An amber count means one of those sessions
+It holds the rail's destinations — Files, Sessions, Windows, Prompts, Values, To do,
+System, Journal — each with its count. **An amber count means one of those sessions
 has stopped and is waiting for you**, the same as everywhere else.
 
 Two decisions inside that are worth saying out loud:
@@ -37,7 +37,7 @@ are 42px. It fits a 360px phone, with the alarm showing too.
 
 **If you want the bar back**, it is a setting: *Settings → Look → Bar along the bottom, on
 a phone*. With it on you get four tabs along the bottom and the drawer keeps the other
-three — which is the layout Argus had before, kept because a bar you can reach with a thumb
+four — which is the layout Argus had before, kept because a bar you can reach with a thumb
 without opening anything is a real argument, just not the default one.
 
 ## A window's title bar
@@ -99,7 +99,8 @@ If your keyboard duplicates letters as you type, that is a known one and the
 
 ## Targets
 
-Nothing you tap is smaller than **46px**, and a window's own buttons go to 36px as soon as
+Nothing you tap is smaller than **46px** (the header's buttons, at 42px below 400px, are
+the one exception), and a window's own buttons go to 36px as soon as
 the pointer is coarse — an audit found a dozen of them sitting at exactly 30, which is
 comfortable with a mouse and a lottery with a thumb.
 

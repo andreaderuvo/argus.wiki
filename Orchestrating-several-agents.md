@@ -1,8 +1,11 @@
 # Orchestrating several agents
 
-Argus does not ship an orchestrator and is not going to. What it ships is the substrate one is
-made of — start a thing, see who is there, hand a sentence over, ring a person — a **framework**
-that owns the plumbing, and three worked examples that are twenty lines each because of it.
+Argus does ship one orchestrator now: [Teams](Teams), a loop on the server that takes agents
+through a graph with a check between turns, browser open or not. When your shape fits a team,
+use a team. This page is for the shapes that do not — your own loop in Python. For those Argus
+ships the substrate — start a thing, see who is there, hand a sentence over, ring a person — a
+**framework** that owns the plumbing, and three worked examples that are twenty lines each
+because of it.
 
 ## The framework
 
@@ -200,7 +203,7 @@ Four calls, and you have met all of them:
 argus.call("POST", "/api/git/worktree", {"path": repo, "branch": "try/cache"})
 argus.call("POST", "/api/tmux/launch",  {"launcher": "Claude Code", "name": "cache",
                                          "path": where, "prompt": brief, "run": True})
-for bell in argus.bells(since, until=deadline):     # the open connection
+for bell in argus.bells(until=deadline, since=since):   # the open connection
     ...
 argus.call("POST", "/api/relay", {"to": "frontend", "text": "the contract is written"})
 ```

@@ -28,7 +28,10 @@ running Argus can run. Treat it exactly like an SSH private key.
   proxy](Reaching-it-from-outside) on anything but a trusted LAN.
 - **The token appears in the pairing URL**, so it lands in browser history and server logs.
   Rotate it by editing `~/.config/argus/config.yaml` and restarting.
-- **No rate limiting, no audit log, no second factor.** One credential, no accounts.
+- **No second factor, no accounts, and no throttle on guessing.** A wrong token is refused as
+  fast as you can send it. What there is: one key per device, weaker keys for boards and agents,
+  a cap on how many agents start in a minute (`launches_a_minute`, 12 by default), and the
+  journal below.
 - Anyone with the token can read every file under the configured roots, and with
   `--allow-write`, change them.
 
@@ -99,8 +102,8 @@ a token has worked, the server also sets a cookie holding it, the way Jupyter do
   signing out forgets it.
 
 One thing it cannot do: a browser treats each address as a separate site. If you reach Argus as
-`http://10.0.0.5:8090` one day and as `http://box.lan:8090` the next, each is signed in on its
-own. Use one address, or bookmark it.
+`http://10.0.0.5:8080` one day and as `http://box.lan:8080` the next, each is signed in on its
+own. Use one address, or bookmark it. The port is yours: 8080 by default, 8090 in Docker.
 
 ## Rotating the token
 
@@ -110,7 +113,36 @@ python3 -c "import secrets; print(secrets.token_hex(32))"
 systemctl --user restart argus
 ```
 
-Every device then has to be paired again.
+Every browser that was paired with the config token then has to be paired again. Devices with
+a token of their own keep working: revoke those one by one under *Settings* → *Devices*.
+
+## A key for the agents on this machine
+
+An agent in one of your sessions can already read the config: it runs as you. So an agent key is
+not about granting access. It is about the shape of the access it takes.
+
+```yaml
+agents:
+  - name: claude
+    token: <a different one>
+```
+
+An agent key opens 17 routes and nothing else. It may see who is here and what they are doing,
+ring the bell, ask you a question and wait for the answer, pass a sentence to another session,
+start something from the launcher list, make a git worktree, post a run, read the teams and make
+or rename a desk. The full list is in [An agent driving Argus](An-agent-driving-Argus).
+
+What it cannot do:
+
+- **Answer a question.** It may wait for your answer, never give one for you.
+- **Open a WebSocket.** The terminal is one, and a terminal could type into any session.
+- **Start an agent that asks nobody.** A choice marked as dangerous, such as
+  `--dangerously-skip-permissions`, is refused with 403. That choice is yours.
+- **Delete, kill or expose anything.** No file writes, no killing a session, no proxied port,
+  no device tokens, no labels, no journal, no stopping the server, no starting or stopping a team.
+- **Be remembered.** `/api/remember` never keeps an agent's key.
+
+Everything else answers 403. What an agent does shows up in the journal under its own name.
 
 ## A token that may only watch
 

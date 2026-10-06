@@ -14,7 +14,7 @@ a way to work that does not involve being told a secret it could look up.
 
 Two things follow.
 
-**A key of its own, which can do five things.** The master token can kill sessions, delete
+**A key of its own, which opens seventeen routes and nothing else.** The master token can kill sessions, delete
 files, expose a loopback port to the network, mint and revoke device tokens, empty the journal
 and stop the server. None of that is needed to hand work to another agent. So there is a fourth
 kind of key beside the master token, the per-device ones and a board's read-only watcher:
@@ -25,12 +25,23 @@ agents:
     token: <64 characters of your choosing>
 ```
 
-| it may | it may not |
+What it may do, by what it is for (`AGENT_ROUTES` in `app/auth.py` is the list):
+
+| to | it may |
 |---|---|
-| `GET /api/who`, `/api/overview`, `/api/tmux/sessions`, `/api/tmux/cwd`, `/api/launchers` | read, write or delete a single file |
-| `POST /api/bell` — call you | kill or rename a session |
-| `POST /api/relay` — pass a sentence to another session | proxy a port |
-| `POST /api/tmux/launch` — start something from your launcher list | mint or revoke a token, empty the journal, stop the server |
+| see what is happening | `GET /api/who`, `/api/overview`, `/api/tmux/sessions`, `/api/tmux/cwd`, `/api/launchers` |
+| read your workspace — the prompt library is in it | `GET /api/prefs` (read only: it cannot rearrange your windows) |
+| call you, and hear the bells | `POST /api/bell`, `GET /api/bells`, `GET /api/bells/stream` |
+| ask you, and wait for the answer | `POST /api/ask` (and `GET /api/ask/<id>` to come back for it — never the route that answers) |
+| hand work over | `POST /api/relay` — a sentence into another session |
+| start another agent | `POST /api/tmux/launch` — from your launcher list; `POST /api/git/worktree` — a checkout of its own (with `--allow-write`, inside the roots; removing one is not here) |
+| lay out a desk | `POST /api/desks` — make one, find one by name, rename one, show it; nothing that removes a desk or what is in it |
+| show an orchestration | `GET` and `POST /api/runs` — the noticeboard a watched run draws on |
+| know where a team is | `GET /api/teams` — read only; starting, pausing and stopping stay with you |
+
+And what it may not: read, write or delete a single file; kill or rename a session; proxy a
+port; start, pause or stop a team; answer a question; mint or revoke a token, empty the
+journal, stop the server.
 
 **And no WebSocket, ever.** The terminal is a WebSocket, and holding one is the ability to type
 anywhere. Everything else in that list is bounded by a route; a terminal is bounded by nothing.

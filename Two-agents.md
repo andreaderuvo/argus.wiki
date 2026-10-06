@@ -13,15 +13,16 @@ Handing work from one session to the next is a [baton](Sessions-and-the-terminal
 one sentence, one pointer, one direction. This page is about the other shape — two agents
 working towards **one goal** over time, with roles.
 
-It is one button: **Two agents**, in the desk's toolbar, on any desk with two terminals
-open in it.
+It was one button: **Two agents**, in the desk's toolbar, on any desk with two terminals
+open in it. It was removed on 2026-10-06; for new work, press **Team** in the same toolbar and
+pick [Build and review or Split the work](Teams#the-templates).
 
 ## There is no protocol, and that is the design
 
 Two agents on the same machine already share a filesystem. What you can arbitrate with is a
-file both of them can read, so that is what this is. The button writes two files into the
+file both of them can read, so that is what this is. The button wrote two files into the
 desk's folder — **`PLAN.argus.md`**, what they are trying to do, and **`BRIDGE.argus.md`**,
-what they say to each other — and sends each agent a prompt that points at them.
+what they say to each other — and sent each agent a prompt that points at them.
 
 Nothing is installed inside the agent. Nothing is asked of it that it cannot already do —
 read a file, write a file, end on a sentence. That is why the same two patterns work with
@@ -125,8 +126,9 @@ a browser: close the tab and they carry on.
 
 ## What Argus does, and what it does not
 
-It writes the plan and the bridge, sends each agent its prompt, and then it is a *reader* —
-one more thing looking at the same file:
+It wrote the plan and the bridge and sent each agent its prompt; from then on it is a
+*reader* — one more thing looking at the same file, which it still is for a pair already
+running:
 
 - the pair note shows the last status, or `worker is writing…` while a turn is unfinished;
 - it rings when the reviewer says `OK`, and when either says `BLOCKED`;
@@ -201,7 +203,8 @@ agent, the shell runs it. The stock prompts point at the command in the bridge's
 instead of repeating it, and they do so because a shell dutifully ran the example and
 invented two turns.
 
-The set it ships with cannot be deleted, so the button always has something to send.
+The set it ships with cannot be deleted, so the button, while it existed, always had something
+to send; the prompts are still in the library, and still yours to send by hand.
 Editing one clears its *stock* mark, and that is also how an unedited copy gets brought up
 to date when a wording improves: only untouched ones are refreshed, so your words are never
 overwritten.
@@ -214,8 +217,10 @@ loop reads.
 - **The referee that matters is not the other model.** An LLM judging an LLM is a weak
   judge. Ground the round in something that cannot be talked round: your test suite, the
   diff, a script that either exits zero or does not.
-- **Watch the first few rounds.** The loop is worth switching on once the wording has
-  proved itself, not before — a wrong prompt repeated six times is a faster way to be wrong.
+- **Watch the first few rounds.** The pair's loop was worth switching on only once the wording
+  had proved itself, and the same holds for a team today: start it on *Ask me at the end of each
+  round*, and let it go on alone only after that — a wrong prompt repeated six times is a faster
+  way to be wrong.
 - **Read the bridge, not the terminals.** The terminals show two agents thinking out loud;
   the bridge is what they actually committed to each other, and it is a tenth as long.
 - **Two agents editing one repository is still two agents editing one repository.** The
