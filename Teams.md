@@ -118,6 +118,15 @@ work, they share the folder and the planner's file list is what keeps them apart
 
 ## How it works
 
+- **An agent starts when its turn first comes**, not all at once with the team, and its first
+  prompt travels **on its command line** (`claude "…"`, `codex "…"`, `gemini -i "…"`): it runs it
+  once the agent is ready, whatever the agent asks first. Before that, the team's folder is
+  recorded as trusted in Claude Code and Codex — what you would answer to "trust this folder?".
+  Typing the first prompt into a session that was still asking that question is how agents used
+  not to start at all. Its window opens in the team's desk.
+- **Stop** asks whether to end the team's sessions too — its agents and its checks, with what runs
+  in them. The log, the files and any worktree stay.
+
 - **The log is a file in the project**, `TEAM.argus.md`. Every turn is appended there
   (`@TURN who=… round=… status=…` … `@END`), and so is every check result and every decision
   Argus takes. It is what the agents read before each turn, and what you read to know what
