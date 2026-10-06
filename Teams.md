@@ -35,6 +35,7 @@ A team is a **graph**: steps, and arrows between them. Each template is one, rea
 |---|---|---|
 | **Optimise** | executor → check → reviewer | the reviewer, from the change and the numbers |
 | **Tournament** | planner → two executors **in parallel**, each with its own check → join → reviewer | the reviewer keeps the better of the two |
+| **Split the work** | planner → two executors **at once in the same folder**, each on the files it was given → join → check → reviewer | the check, then the reviewer |
 | **Fix a bug** | executor → check | the check: it passes, the bug is fixed |
 | **Feature with tests** | planner → coder → check → reviewer → docs | the tests, then the reviewer |
 | **Build and review** | executor → reviewer | the reviewer |

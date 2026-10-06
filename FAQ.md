@@ -53,16 +53,13 @@ it, and that page has it.
 
 ## Can two agents work on the same thing without me in the middle?
 
-Two patterns, one button — **Two agents**, in the desk's toolbar. Either they work towards
-one goal with a plan file saying who owns which file, or one builds and the other reviews
-and never edits. Argus writes the plan and sends each of them the prompt that points at
-it; nothing is installed inside the agent, so it works with whatever you run.
-
-The reviewing one ends on `VERDICT: OK` or `VERDICT: REDO`, and Argus can read that line
-and hand a REDO straight back — **off unless you switch it on**, per desk, and counting
-down, because two agents bouncing a change between them for six hours unattended is a
-novel way to spend money rather than a feature. [Two agents on one job](Two-agents) has
-the lot, including what it deliberately will not do.
+Yes: a **team**, from **Team** in the desk's toolbar. Two agents can split the work (a planner
+gives each one its files, both work at once in the same folder), or one builds and the other
+reviews, or two try different ideas in their own worktrees and a reviewer keeps the better one.
+Argus prompts each in turn, runs your tests or benchmark between turns, and stops where you told
+it to: at every round, at the first trouble, or at the goal, with a limit on rounds either way.
+Nothing is installed inside the agent. See [Teams](Teams). (The older **Two agents** button is
+gone; [its page](Two-agents) remains for pairs started with it.)
 
 ## Can a prompt press Enter for me?
 

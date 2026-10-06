@@ -1,7 +1,12 @@
 # Two agents on one job
 
-> For more than two, for a check between turns (tests, a benchmark), or for a team that goes on
-> with the browser shut, see [Teams](Teams).
+> **The Two agents button is gone.** Both of its patterns are now [Teams](Teams), directed by the
+> server, with a check between turns and the browser free to close: *one builds, the other
+> reviews* is **Build and review**, and *together, without stepping on each other* is **Split the
+> work** (a planner gives each agent its files, both work at once in the same folder, then the
+> check and a reviewer). A pair started before keeps going: its desk card still reads
+> `BRIDGE.argus.md`, rings on OK and can tell them to stop. The rest of this page is how it
+> worked, kept for those pairs.
 
 
 Handing work from one session to the next is a [baton](Sessions-and-the-terminal#two-agents-one-job):

@@ -14,7 +14,7 @@ your phone. Nothing to install inside the agent: if it runs in a terminal, it wo
 - [Files](Files) — browsing, editing, uploading, pasting screenshots
 - [Documents](Documents) — markdown, PDF, Word, logs
 - [Desks and windows](Desks-and-windows) — workspaces, layout, the link tray
-- [Two agents on one job](Two-agents) — the two patterns, the plan file, and the review
+- [Two agents on one job](Two-agents) — the older pair, now replaced by [Teams](Teams)
   loop that closes itself
 - [Notifications](Notifications) — being told when it has finished, or when it wants you
 - [What each agent can do](Agents) — the matrix: who rings, who can say where it is

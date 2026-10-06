@@ -434,7 +434,10 @@ services.</sub>
 
 ### Two agents on one job
 
-- **Teams**: agents taking turns on one goal — Optimise, Fix a bug, Build and review, Write —
+*Replaced by [Teams](Teams): Build and review, and Split the work. The button is gone; a pair
+started with it keeps working, and what follows describes it.*
+
+- **Teams**: agents on one goal — Optimise, Tournament, Split the work, Fix a bug, Feature with tests, Build and review, Write —
   with a check (tests, a benchmark) run between turns, and a verdict that decides; directed by
   the server, so it goes on with the browser shut. See [Teams](Teams).
 
