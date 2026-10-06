@@ -111,6 +111,9 @@ toolbar on a 390px phone against 802px before any of it.
   the mouse (`mouse on`, the usual setup) the browser never sees a selection, so the text is
   taken from tmux's own copy (`set-clipboard on`), which arrives a moment after you let go. A
   desk with one terminal shows nothing, since there is nobody to hand it to.
+  **Over Claude Code or Codex, hold Shift while you drag.** Both keep the mouse for themselves,
+  so a plain drag goes to them and selects nothing; Shift makes the terminal select anyway. A
+  plain drag that selected nothing over such a program says so, once.
 
 - **Magnetic**: windows snap to each other and to the edges of the desk, with a preview of
   where the drop will land — including into the **gap between two windows**, which it fills
