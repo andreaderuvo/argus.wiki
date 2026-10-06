@@ -142,11 +142,13 @@ work, they share the folder and the planner's file list is what keeps them apart
 
 ## Watching it
 
-Over the desk, the team's graph in small, live: whose turn it is (a pulse while an agent works, amber when
-it has stopped), the round, the last check (PASS or FAIL, and how long it took), and
-**Continue**, **Pause** (the turn under way finishes; nothing new starts), **Stop**, **Log** and
-**Story** — what happened, in words. When the team needs you, the line turns amber and the bell
-rings with the reason.
+**The team is a window of the desk**, opened with it: its graph, large and live — whose turn it is
+(a pulse while an agent works, amber when it has stopped) — the round, the last check (PASS or
+FAIL, and how long it took), **Continue**, **Pause** (the turn under way finishes; nothing new
+starts), **Stop**, **Log** (opened beside) and **Story**, what happened in words. Moved, resized and
+tiled like any other window. Over the desk a compact line per team says the same in one row, with
+**Graph** to open the window again if you closed it. When the team needs you, the line turns amber
+and the bell rings with the reason. A team shows in the desk it was started from.
 
 ## What it will not do
 
