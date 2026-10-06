@@ -62,6 +62,14 @@ offers, filtered by that agent's own `--help`. `POST /api/tmux/launch` takes `op
 e.g. `{"permissions": "skip", "model": "opus"}`; the server builds the flags and answers 400 for
 anything not on offer. The answer's `command` is the line that was run.
 
+## Teams
+
+`GET /api/teams` → `{teams, templates}`; `GET /api/teams/suggest?path=&goal=` → the template a
+goal reads like and the checks a folder offers; `POST /api/teams` with `{name, goal, template,
+path, roles: {role: {launcher, options, worktree}}, check, gate, max_rounds, ws}` starts the
+agents and the team; `POST /api/teams/{id}/go|pause|stop`; `DELETE /api/teams/{id}` forgets a
+finished one. Full token and `--allow-write` only. See [Teams](Teams).
+
 ## After a reboot
 
 `GET /api/resume` → `{lost: [{name, agent, cwd, conversation, how, command, lost_at}]}`: the
