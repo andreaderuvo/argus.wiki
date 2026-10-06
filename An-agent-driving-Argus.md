@@ -38,6 +38,7 @@ What it may do, by what it is for (`AGENT_ROUTES` in `app/auth.py` is the list):
 | lay out a desk | `POST /api/desks` — make one, find one by name, rename one, show it; nothing that removes a desk or what is in it |
 | show an orchestration | `GET` and `POST /api/runs` — the noticeboard a watched run draws on |
 | know where a team is | `GET /api/teams` — read only; starting, pausing and stopping stay with you |
+| take part in a team | `GET /api/teams/task`, `POST /api/teams/done`, `GET /api/teams/expecting` — its own task and its own report, nothing else |
 
 And what it may not: read, write or delete a single file; kill or rename a session; proxy a
 port; start, pause or stop a team; answer a question; mint or revoke a token, empty the
@@ -122,6 +123,8 @@ the master token only when there is none:
 argus-say who
 argus-say relay reviewer "the diff is on main, tell me what is wrong with it" --run
 argus-say ring "stuck on the credentials"
+argus-say task                                    # in a team: my task, as JSON
+argus-say turn --status OK "kept it; next: the index"   # in a team: my turn, reported
 argus-say start "Claude Code" --name fix-42 --in ~/work/api \
           --worktree fix-42 --prompt "read the failing test and fix it"
 ```
@@ -163,8 +166,10 @@ own tools, so it reaches for them unprompted. What that buys, in practice:
   about to change with `relay`.
 - **It tells you it finished, without you watching.** `ring` with *done* or *failed* and one line
   of what happened: the bell on the desk tab and on the phone, once.
-- **In a team it knows where the team is.** Which round, whose turn, what the last benchmark said,
-  without parsing the log.
+- **In a team it knows where the team is, and reports its turn.** `team_task` gives it the goal,
+  its duty, whose turn it is, what the steps before it said and the last check, without parsing the
+  log; `team_done` reports its turn — refused, with the reason, when it is not its turn or a judge
+  forgot the verdict. See [Teams](Teams#how-an-agent-reports-its-turn).
 - **It uses your prompts.** "Review it with my Referee prompt": it reads the library you keep in
   Argus rather than you pasting it.
 
@@ -189,6 +194,8 @@ gemini mcp add argus argus-mcp             # Gemini CLI
 | `start_agent` | starts a launcher in a new session with its first instruction, in its own worktree if asked, with its options by name (`{"permissions": "edits", "model": "sonnet"}`), into a named `desk` if you give one |
 | `launchers` | what this machine can start, the versions, and the options each takes |
 | `teams` | the [teams](Teams) Argus is directing: round, whose turn, the last check |
+| `team_task` | in a team: its task — goal, role and duty, round, whether it is its turn, what came before, the last check |
+| `team_done` | in a team: reports its turn — a summary, and OK / REDO / DONE / BLOCKED if it judges |
 | `worktree` | a second checkout on its own branch |
 | `prompts` | your prompt library |
 
@@ -196,7 +203,7 @@ Nothing here is new power: each tool is a route the agent key already opens, thr
 `argus_client`, with the same brakes. Two refusals are on purpose. An agent cannot **answer** a
 question (the value of asking is that a person did), and it cannot start another agent with
 *everything, no questions* (`--dangerously-skip-permissions` and the like): the agent key gets a
-403 saying that choice is yours. Teams are read only. Standard library, stdio, no SDK; checked
+403 saying that choice is yours. Teams are read only, bar an agent's own task and its own report. Standard library, stdio, no SDK; checked
 against a real `claude -p` calling `who`, `relay` and `ring`.
 
 ## The brakes, and what they are not

@@ -93,7 +93,20 @@ graph?, path, agents: {step: {launcher, options, worktree}}, check, checks: {ste
 max_rounds, ws}` starts the agents and the team. `graph` is `{nodes: [{id, kind: agent|check|join|end,
 role, judge, duty, of, command}], edges: [{from, to, when}], start: [ids]}`; left out, the
 template's is used; `POST /api/teams/{id}/go|pause|stop`; `DELETE /api/teams/{id}` forgets a
-finished one. Full token and `--allow-write` only. See [Teams](Teams).
+finished one. Full token and `--allow-write` only.
+
+A team as text, both ways: `POST /api/teams/yaml` and `POST /api/teams/mermaid` take `{text}` and
+answer `{graph, …}` (or 400 naming the line; with `preview: true`, 200 `{error}` — for checking while
+typing), and take `{graph}` to answer `{text}`. The Mermaid one also takes `base`, the team being
+edited, whose duties and worktrees a flowchart cannot say and are kept.
+
+**For the agents in a team** (the agent key opens these): `GET /api/teams/task?session=` → `{team,
+goal, you, role, judge, duty, your_turn, round, max_rounds, folder, log, before_you, reads,
+last_check, statuses}`, or `{none, why}` outside a team; `POST /api/teams/done` `{session, summary,
+status?, details?}` reports a turn and answers `{recorded, team, you, round, status}` — or 409 with
+the reason (not its turn, already reported, a judge without a verdict); `GET
+/api/teams/expecting?session=` → `{expecting, reason}`, true while the agent in that session has a
+turn it has not reported, at most twice per turn: the plugin's Stop guard. See [Teams](Teams).
 
 ## After a reboot
 

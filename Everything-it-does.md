@@ -443,20 +443,25 @@ services.</sub>
   verdict that decides: OK, REDO, DONE or BLOCKED. **Team** in the desk's toolbar asks three
   things: the goal in words, who does what, and how much it goes on alone (ask me each round,
   stop at the first trouble, or go on until the goal).
-- **Directed by the server**, so a team goes on with every browser shut. Argus types each role's
-  prompt, waits for its turn in `TEAM.argus.md`, runs the check in a session of the team's own
-  where you can watch it, and decides from the result.
+- **Directed by the server**, so a team goes on with every browser shut. Argus starts each agent
+  on its turn with its prompt, waits for its report, runs the check in a session of the team's own
+  where you can watch it, and decides from the result. Every turn is written to `TEAM.argus.md`.
+- **Agents report through a tool**: with the Argus plugin, `team_task` gives an agent its task and
+  `team_done` takes its turn and verdict — refused with the reason when it is not its turn — and a
+  Stop guard sends back an agent that stops without reporting. Without the plugin, `argus-say turn`,
+  or a block appended to the log.
 - **Seven templates**: Optimise, Tournament, Split the work, Fix a bug, Feature with tests, Build
   and review, Write.
 - **A team is a graph.** Steps in parallel, joins, arrows with conditions (*if PASS*, *if
   REDO*…). Click a step to change its role, its duty, its arrows, or add one after it or beside
-  it. Argus checks the graph before it starts.
+  it — or **write it as a Mermaid flowchart**, drawn beside the text as you type, or as YAML.
+  Argus checks the graph before it starts.
 - **Your own roles and models**: a role is a name and a duty in your words, saved and offered
   again; **Save as my model** keeps a shape as a card next to the templates.
 - **A worktree per parallel branch**, in a git repository, so two executors try two ideas
   without touching each other or your checkout.
-- **Watched in one line** over the desk: whose turn it is, the round, the last check, and
-  Continue, Pause, Stop, Log and Story. See [Teams](Teams).
+- **A window of the desk**: the graph, live, whose turn it is, the round, the last check, and
+  Continue, Pause, Stop, Log and Story; a one-row line over the desk too. See [Teams](Teams).
 
 *Two agents on one job*, the older pair with `PLAN.argus.md` and `BRIDGE.argus.md`, is replaced
 by Teams (Build and review, Split the work); its button is gone and [its page](Two-agents) stays
@@ -477,7 +482,8 @@ for pairs started with it.
   you, naming what it wants to run. See [The Argus plugin](The-Argus-plugin).
 - **`argus-mcp`**: Argus as tools the agent sees for itself — `who`, `ring`, `ask` (a question
   on your phone, and it waits for the tap), `relay`, `open_desk`, `rename_desk`, `launchers`,
-  `start_agent`, `teams`, `worktree`, `prompts`. The plugin registers it; without the plugin,
+  `start_agent`, `teams`, `team_task`, `team_done`, `todos`, `todo_set`, `todo_add`, `worktree`,
+  `prompts`. The plugin registers it; without the plugin,
   `claude mcp add argus -- argus-mcp`.
 - **Desks by name, from an agent**: "open a desk called pippo with a Codex and a Claude in it"
   makes the desk, starts both in it, and the tab appears on every open page. Renaming one works

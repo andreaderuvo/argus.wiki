@@ -29,12 +29,19 @@ Say it in your own words to Claude or Codex; it picks the tool from what you ask
 | "ask me before you delete anything" | the question on your phone with buttons; it waits for the tap | `ask` |
 | "ring me when you're done" | one bell, with what happened | `ring` |
 | "how is the team doing?" | round, whose turn, the last check | `teams` |
+| *(in a team, by itself)* "what is my task?" / "I'm done" | reads its task; reports its turn with a summary and a verdict | `team_task`, `team_done` |
 | "use my Referee prompt" | your prompt library, read from Argus | `prompts` |
 | "make me a worktree on branch x" | a second checkout, inside the folders Argus serves | `worktree` |
 
 And without being asked, through the hooks: it tells Argus when a turn starts, when it ends (with
 its last words) and when it is waiting for you (naming what it wants to run) — the lights on the
 desk tabs and the bells come from there.
+
+**In a team** the plugin does three more things, so an agent takes part without being taught the
+protocol in every prompt: the **`argus-team` skill** (the protocol in one page: read your task, do
+one turn, report it, stop), the tools **`team_task`** and **`team_done`**, and the **Stop guard** —
+an agent that tries to stop with its turn unreported is sent back to report it, twice at most. See
+[Teams](Teams#how-an-agent-reports-its-turn).
 
 What it cannot do, on purpose: answer a question meant for you, start an agent that asks nobody
 anything (`--dangerously-skip-permissions`), start, pause or stop a team, remove a desk or anything
@@ -115,10 +122,16 @@ harm: the two rings of one turn are folded into one.
 
 ## What it is made of
 
-`plugin/` in the repository: `.claude-plugin/plugin.json`, `hooks/hooks.json` (four hooks calling
-`argus-bell` with `start`, `done` or `asking`), `.mcp.json` (the `argus-mcp` server),
-`gemini-extension.json`, and `bin/` — copies of `tools/argus-bell`, `argus_client.py` and
-`argus_mcp.py`, kept identical by the tests. The repository root is the marketplace
+`plugin/` in the repository: `.claude-plugin/plugin.json`, `hooks/hooks.json` (hooks calling
+`argus-bell` with `start`, `done` or `asking`, and on Stop `argus-stop` — the team guard, which
+otherwise rings as `argus-bell done` does), `.mcp.json` (the `argus-mcp` server),
+`skills/argus-team/SKILL.md`, `gemini-extension.json`, and `bin/` — copies of `tools/argus-bell`,
+`argus_client.py` and `argus_mcp.py`, kept identical by the tests.
+
+**Where it finds Argus**: `~/.config/argus/config.yaml` — its `listen` port and, when `tls_cert` is
+set, https (on loopback, without checking the certificate, which names the public host). Before
+0.1.7 the hooks assumed `http://127.0.0.1:8090`, and an Argus on another port or on https never heard
+a single ring: update the plugin. The repository root is the marketplace
 (`.claude-plugin/marketplace.json`).
 
 One detail that cost a probe: Codex expands `${CLAUDE_PLUGIN_ROOT}` in hooks but not in an MCP

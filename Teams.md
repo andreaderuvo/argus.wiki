@@ -1,104 +1,235 @@
 # Teams
 
-Agents taking turns on one goal, with a check between turns, directed by Argus — on the server,
-so a team goes on with every browser shut.
+Several agents taking turns on one goal, with a check between turns that decides by numbers, not
+opinions — directed by Argus on the server, so a team goes on with every browser shut.
+
+```mermaid
+flowchart LR
+  planner["planner"] --> exec["executor"]
+  exec --> check{{"cargo test --release"}}
+  check -->|PASS| rev["reviewer · judges"]
+  check -->|FAIL| exec
+  rev -->|OK, REDO| planner
+  rev -->|DONE| done((done))
+```
+
+That diagram *is* a team: paste it into **Edit as text** and Argus runs it. This page explains every
+part of it.
+
+- [In one minute](#in-one-minute)
+- [Starting one](#starting-one)
+- [What a turn is, step by step](#what-a-turn-is-step-by-step)
+- [How an agent reports its turn](#how-an-agent-reports-its-turn) — the Argus tools, the shell, the file
+- [The shapes that ship](#the-shapes-that-ship)
+- [Drawing your own](#drawing-your-own) — clicks, Mermaid, YAML
+- [Roles, models and packs](#roles-models-and-packs)
+- [Watching it](#watching-it)
+- [When something is stuck](#when-something-is-stuck)
+- [Questions](#questions)
+
+## In one minute
+
+| Word | What it is |
+|---|---|
+| **Step** | A box in the graph: an **agent** (Claude, Codex, Gemini… with a role), a **check** (a command), a **join** (waits for every arrow in) or **done**. |
+| **Arrow** | Who goes next, and when: *always*, or only if the check said **PASS**/**FAIL**, or the judge said **OK**/**REDO**/**DONE**/**BLOCKED**. |
+| **Turn** | One agent doing one piece of work and reporting it. |
+| **Round** | One pass through the graph. Going back to a step that already ran this round starts the next one. |
+| **Judge** | An agent whose report carries a verdict: **OK** (keep it, go on), **REDO** (say what is wrong), **DONE** (the goal is met), **BLOCKED** (a person must decide). |
+| **Check** | A command run by Argus in a session of its own — tests, a benchmark. Its exit code is PASS or FAIL. No agent can argue with it. |
+| **The director** | A loop on the server, every 3 s: whose turn is it, has it reported, does the flow say check, what does the verdict say. |
+| **The log** | `TEAM.argus.md` in the team's folder: every turn, check and decision, signed and in order. |
+
+Each agent runs in a tmux session of its own, `<team>-<step>`, in a window of the desk: you can
+watch it, type into it, or take over at any moment. Argus never reads a screen to know what
+happened — the agents *tell* it.
 
 ## Starting one
 
-**Team** in the desk's toolbar asks three things, and one place.
-
-**The folder is required.** A team writes its log and its files there, so it is chosen, never
-defaulted to your home: the desk's own folder is suggested when it has one, otherwise the box is
-empty and *Start the team* stays off until you write one. A folder that does not exist yet is
-made, inside the folders Argus serves.
+**Team** in the desk's toolbar. Up front, three things:
 
 1. **What should the team get done?** In words: *make the alignment faster without changing its
-   results*. The template follows from the words — *faster* means Optimise, *crash* means Fix a
-   bug, *paper* means Write — and a card changes it.
-2. **Who does what.** An agent for each role from your launchers, a different one per role where
-   there is a choice. When the folder is a git repository, each agent has an *in its own copy*
-   box: ticked, it works in a worktree on a branch `team/<team>-<step>`, so your checkout is not
-   touched. The templates tick it for the executors of Optimise, Fix a bug and Tournament and the
-   coder of Feature with tests; in Build and review and Split the work nobody gets one, and the
-   agents work in your checkout. How
-   much the agents may do without asking is said once (ask me / edit files freely / everything)
-   and turned into each agent's own option — `--permission-mode acceptEdits`,
-   `--dangerously-skip-permissions`, Codex's sandbox — only where its version has it.
-3. **How much it goes on alone.**
-   - *Ask me at the end of each round*: you press **Continue**. The safest way to start.
-   - *Go on, stop if something goes wrong*: two failed checks in a row, or the team says a person
-     must decide.
-   - *Go on until the goal*: until the judge says it is done, or the rounds run out (10 by
-     default, 30 at most). Two failed checks in a row still stop it, as they stop the one above.
+   results*. The shape follows from the words — *faster* picks Optimise, *crash* picks Fix a bug,
+   *paper* picks Write — and a card changes it. Four cards are shown (Build and review, Optimise,
+   Fix a bug, Write) plus yours; **N more…** shows the rest.
+2. **The team** — the graph, drawn. Click a step to change it (below), or **Edit as text**.
+3. **In** — the folder. **Required**, never defaulted to your home: the team writes its log and
+   its files there. **Choose…** walks the folders Argus serves, or makes a new one; a folder that
+   does not exist is made when the team starts. Under the box it says *there*, *to be made*, or
+   *outside the folders Argus serves* — that last one means the path is not under any of the
+   `roots` in the config, and Start stays off.
 
-   Whatever you chose, a **BLOCKED** verdict stops the team and asks you; **Continue** then goes
-   on as if the judge had said OK.
+When a step is a check with no command yet, **the check** asks for one, suggested from the folder
+(`cargo test --release`, a benchmark script, `python3 -m pytest -q`, `npm test`, `make test`).
 
-For work with a right answer there is **the check**: a command whose result decides — tests, a
-benchmark. It is suggested from the folder (`cargo test --release`, a benchmark script,
-`python3 -m pytest -q`, `npm test`, `make test`) and you can write your own.
+Everything else is under **More**, and good as suggested:
 
-## The templates
+- **Who does what** — which of your launchers runs each agent step; a different agent per step
+  where there is a choice (two minds, not one twice). In a git repository, each step has *in its own
+  copy*: ticked, it works in a worktree on a branch `team/<team>-<step>`, so your checkout is not
+  touched.
+- **What they may do without asking** — *ask me* / *edit files freely* / *everything, no
+  questions*, turned into each agent's own option (`--permission-mode acceptEdits`,
+  `--dangerously-skip-permissions`, Codex's sandbox and `--yolo`) where its version has it.
+  *Everything* is said in red under the folder, whoever chose it.
+- **How much it goes on alone**
+  - *Ask me at the end of each round*: you press **Continue**. The safest way to start.
+  - *Go on, stop if something goes wrong*: two failed checks in a row, or BLOCKED.
+  - *Go on until the goal*: until the judge says DONE, or the rounds run out (10 by default, 30 at
+    most). Two failed checks in a row still stop it.
+- **At most, rounds**, and the buttons for files and packs (below).
 
-A team is a **graph**: steps, and arrows between them. Each template is one, ready to change.
+More opens by itself when something in it needs you — no agent among your launchers, or a start
+that was refused.
+
+## What a turn is, step by step
+
+```mermaid
+sequenceDiagram
+  participant D as Argus (director)
+  participant A as agent (its own session)
+  participant L as TEAM.argus.md
+  participant C as check (its own session)
+  D->>A: starts it, first prompt on its command line
+  A->>D: team_task — goal, duty, round, what came before
+  Note over A: one turn of work
+  A->>D: team_done — summary (+ verdict if it judges)
+  D->>L: writes the turn, signed
+  A--xD: tries to stop without reporting? the Stop guard sends it back (twice at most)
+  D->>C: runs the check, if the flow says so
+  C->>L: PASS / FAIL, exit code and the last lines
+  D->>D: follows the arrow for PASS/FAIL or the verdict
+```
+
+1. **An agent starts when its turn first comes**, not all at once. Its first prompt travels on its
+   command line (`claude "…"`, `codex "…"`, `gemini -i "…"`), so it runs as soon as the agent is
+   ready, whatever the agent asks first; and the folder is recorded as trusted in Claude Code and
+   Codex beforehand — the answer you would give to "trust this folder?".
+2. **The prompt** says who it is, the goal, the folder, its duty, who came before it this round, a
+   failed check to deal with first, and how to report.
+3. **It reports.** Argus checks the report (is it this agent's turn? has it reported already? did a
+   judge give a verdict?) and writes it into the log.
+4. **The check**, when the arrow leads to one, is typed into the team's check session as if you
+   had typed it. Its exit code decides; its last lines go in the log, in front of whoever is next.
+5. **The next turn** goes to whoever the arrow says. A join waits for every arrow coming in; two
+   steps after one arrow start together.
+
+## How an agent reports its turn
+
+Three ways, in the order Argus offers them. The first is the one to have.
+
+### 1. The Argus tools (the plugin)
+
+With the [Argus plugin](The-Argus-plugin) installed in Claude Code, Codex or Gemini, the agent has
+two tools:
+
+- **`team_task`** — its task, structured: the team, the goal, its role and duty, the round of the
+  maximum, *whether it is its turn*, what the steps before it said last, the work it should read,
+  and the last check (PASS/FAIL, how long).
+- **`team_done`** `{summary, status?, details?}` — its report. A judge must give `status` (OK,
+  REDO, DONE, BLOCKED); anyone may say BLOCKED. Refused, with the reason, when it is not its turn,
+  when it already reported, or when a judge left the verdict out — so a mistake is said to the
+  agent there and then, not discovered in the log an hour later.
+
+The plugin also brings the **`argus-team` skill** — the protocol in one page, so the agent knows it
+without being told in every prompt — and the **Stop guard**: when an agent in a team tries to end
+its turn without having reported, the plugin's Stop hook refuses the stop and tells it to report
+first. It says so **twice at most** per turn, so an agent that cannot report is never held for
+ever. Outside a team the hook is the ordinary bell. (Measured on Claude Code and on Codex 0.160:
+both carry on with the reason as their next instruction.)
+
+### 2. The shell: `argus-say`
+
+```bash
+argus-say task                                   # the same as team_task, as JSON
+argus-say turn "made the hash join 30% faster"   # the same as team_done
+argus-say turn --status REDO "the benchmark is not the one asked for"
+argus-say turn --status OK --file notes.md "keep it; next: the index"
+```
+
+It finds its session from tmux and Argus from the config (https too). Any agent that can run a
+command can use it.
+
+### 3. The file, as a last resort
+
+With neither, the prompt shows the block to append to the log, as a heredoc so the shell runs
+nothing in it:
+
+```bash
+cat >> TEAM.argus.md <<'ARGUS_TURN'
+@TURN who=EXECUTOR round=2
+made the hash join 30% faster; tests pass
+@END
+ARGUS_TURN
+```
+
+The director reads `@TURN … @END` blocks too, so a team runs with any agent at all. A report made
+with the tools is written in exactly this form — the log reads the same whichever way it came.
+
+## The shapes that ship
 
 | | Shape | Who decides |
 |---|---|---|
-| **Optimise** | executor → check → reviewer | the reviewer, from the change and the numbers |
-| **Tournament** | planner → two executors **in parallel**, each with its own check → join → reviewer | the reviewer keeps the better of the two |
-| **Split the work** | planner → two executors **at once in the same folder**, each on the files it was given → join → check → reviewer | the check, then the reviewer |
-| **Fix a bug** | executor → check | the check: it passes, the bug is fixed |
-| **Feature with tests** | planner → coder → check → reviewer → docs | the tests, then the reviewer |
 | **Build and review** | executor → reviewer | the reviewer |
+| **Optimise** | executor → check → reviewer | the reviewer, from the change and the numbers |
+| **Fix a bug** | executor → check | the check: it passes, the bug is fixed |
 | **Write** | researcher → writer → **two critics in parallel** (method, style) → join | the critics |
+| **Tournament** | planner → two executors **in parallel**, each with its own check → join → reviewer | the reviewer keeps the better |
+| **Split the work** | planner → two executors **at once in the same folder**, each on its files → join → check → reviewer | the check, then the reviewer |
+| **Feature with tests** | planner → coder → check → reviewer → docs | the tests, then the reviewer |
 
-A round is one pass through the graph: going back to a step that already ran this round starts
-the next one. The judge ends its turn with a verdict: **OK** (keep it, next step), **REDO** (say
-what is wrong), **DONE** (the goal is met), **BLOCKED** (a person must decide). A failed check is
-not worth a review: the arrow marked *fail* goes straight back to whoever wrote the code, with
-the failure in front of it.
+A failed check is not worth a review: its *FAIL* arrow goes straight back to whoever wrote the
+code, with the failure in front of it.
 
-## Changing the graph
+## Drawing your own
 
-The sheet draws the team. **Click a step** and a panel opens under the picture:
+Three ways to the same graph; use whichever is quicker.
 
-- its **name**, its **role** (executor, reviewer, planner, writer, critic, tester…), whether it
-  **judges**, and its duty in your own words if the role's usual one is not it;
-- for a check, the **command** and whose work it checks;
-- its **arrows**: a condition (*always*, *if PASS*, *if REDO*…) and where it goes — change,
-  remove, add;
-- **+ agent after**, **+ agent in parallel**, **+ check after**, **+ join after**, *the team
-  starts here*, and **Remove this step** (its arrows are wired around it).
+### Clicks
 
-Two steps side by side start together; a **join** waits for every arrow coming in. Argus checks
-the graph before starting it — an arrow to a step that is not there, a step that would start
-itself again for ever (an arrow back into itself with no condition), a join nothing leads into,
-no step to start from, more than 12 steps or 8 agents — and says what is wrong. It does not
-look for a step nobody reaches: that one simply never runs.
+**Click a step** and a panel opens under the picture: its name, its **role**, whether it
+**judges**, its duty in your words; for a check, the command and whose work it checks; its
+**arrows** (condition and target — change, remove, add); and **+ agent after**, **+ agent in
+parallel**, **+ check after**, **+ join after**, *the team starts here*, **Remove this step** (its
+arrows are wired around it).
 
-**Save as my model** keeps the shape (not the sessions) as a card of your own, next to the
-templates, on every device.
+### Mermaid
 
-**Where a card comes from** is on it: **Argus** for the templates, **yours** for what you saved,
-the **pack's name** for what a pack brought, **team.yaml** for the project's own. Yours can go:
-the ✕ on a model's card forgets it, *Forget this role* in a step's panel forgets a role, and
-**Remove a pack…** takes back exactly what a pack brought — never a role or model you already had
-under the same name. Teams already started are not touched.
+**Edit as text** opens on the team as a Mermaid flowchart, with the graph **drawn beside it as you
+type**; a wrong line is named (*line 4: 'maybe' is not a condition*) and **Apply** puts it in the
+picture. GitHub, GitLab and most editors draw the same text, so a team can live in a README.
 
-**Packs** are roles and models in one JSON or YAML file, to share or download: **Examples…** lists
-the ones this copy ships (trading research, security review, paper review), **Open a file…** takes
-one from disk, **Export mine** writes yours. A model in a pack may carry a **goal**: choosing its
-card fills the goal box when it is empty, never over words you typed. Nothing in a pack is ever a
-default.
+| You write | It means |
+|---|---|
+| `flowchart LR` (or `graph TD`) | the first line |
+| `quant["quant developer"]` | an agent step, `quant`, with role *quant developer* |
+| `risk["risk manager · judges"]` | …that judges (the word *judges* anywhere in the label) |
+| `check{{"pytest -q"}}` | a check and its command; its work is the agent pointing into it |
+| `j{join}` | a join |
+| `done` or `done((done))` | the end |
+| `a --> b` | always |
+| `a -->\|PASS\| b`, `a -->\|OK, REDO\| b` | only on that result or verdict (several, with commas) |
+| `a --> b --> c` | a chain |
+| `a --> b & c`, `b & c --> j` | parallel branches, and joining them |
+| `%% start: a, b` | where it starts (the first step otherwise) |
 
-**A team as YAML.** A `team.yaml` in the folder (or at the top of its repository) is offered as a
-card; **Save as YAML** writes the team you drew as one:
+`-.->` and `==>` are read as `-->`; `style`, `classDef` and `subgraph` lines are ignored. What a
+diagram cannot say — a step's own duty, its worktree, what it reads — is **kept** from the team
+being edited, step by step, so drawing never throws them away. The tab remembers which of Mermaid
+and YAML you used last.
+
+### YAML
+
+The other tab of **Edit as text**, and **Save as YAML** under More. The whole team, duties
+included; a `team.yaml` in the folder (or at the top of its repository) is offered as a card of its
+own whenever that folder is chosen:
 
 ```yaml
 name: Quick fix
 goal: fix the crash on empty input
+permissions: edit           # ask | edit | everything
 steps:
-  fixer: {role: executor, worktree: true}
+  fixer: {role: executor, worktree: true, duty: "Find the cause before changing anything."}
   tests: {check: pytest -q, of: fixer}
 flow:
   - fixer -> tests
@@ -106,54 +237,69 @@ flow:
   - tests -> fixer if FAIL
 ```
 
-**Roles of your own.** Write a step's duty, then **Save as a role of mine**: the name, the duty
-and whether it judges are kept with your preferences (`teamRoles`), and offered under *your
-roles* in every team, on every device. A duty can name the agent's own skills — *"use your
-/security-review skill on the diff"*.
+Argus checks any graph before starting it — an arrow to a step that is not there, a step that would
+start itself for ever, a join nothing leads into, no start, more than 12 steps or 8 agents — and
+says what is wrong.
 
-A step added with **+ agent in parallel** takes the *in its own copy* setting of the one beside
-it. Ticked, two executors try two ideas in the same project, each in its worktree
-(`team/<team>-<step>`), without touching each other or your checkout; unticked, as in Split the
-work, they share the folder and the planner's file list is what keeps them apart.
+## Roles, models and packs
 
-## How it works
-
-- **An agent starts when its turn first comes**, not all at once with the team, and its first
-  prompt travels **on its command line** (`claude "…"`, `codex "…"`, `gemini -i "…"`): it runs it
-  once the agent is ready, whatever the agent asks first. Before that, the team's folder is
-  recorded as trusted in Claude Code and Codex — what you would answer to "trust this folder?".
-  Typing the first prompt into a session that was still asking that question is how agents used
-  not to start at all. Its window opens in the team's desk.
-- **Stop** asks whether to end the team's sessions too — its agents and its checks, with what runs
-  in them. The log, the files and any worktree stay.
-
-- **The log is a file in the project**, `TEAM.argus.md`. Every turn is appended there
-  (`@TURN who=… round=… status=…` … `@END`), and so is every check result and every decision
-  Argus takes. It is what the agents read before each turn, and what you read to know what
-  happened. Nobody reads a screen.
-- **Argus directs.** It types a role's prompt into its session, waits for that role's turn to
-  appear in the log, runs the check when the flow says so, and moves on. The agents do not talk
-  to each other; each is told to write its turn and stop.
-- **Each check runs in a session of the team's own**, `<team>-<step>`, as if you had typed it: you
-  can watch it, and stop it. Its exit code decides PASS or FAIL; the last lines of its output go
-  in the log.
-- **An agent that stops without writing its turn** is reminded once, after two minutes; after
-  five, you are asked.
+- **A role of your own**: write a step's duty, then **Save as a role of mine** — the name, the duty
+  and whether it judges are kept with your preferences, on every device. A duty can name the
+  agent's own skills: *"use your /security-review skill on the diff"*.
+- **A model of your own**: **Save as my model** keeps the shape (not the sessions) as a card.
+- **Packs** are roles and models in one JSON or YAML file, to share: **Examples…** lists those this
+  copy ships (trading research, security review, paper review), **Open a file…** takes one from
+  disk, **Export mine** writes yours, **Remove a pack…** takes back exactly what a pack brought.
+  A model in a pack may carry a goal and `permissions`. Nothing in a pack is ever a default.
+- **Where a card comes from** is on it: *Argus*, *yours*, the pack's name, or *team.yaml*. The ✕ on
+  a card of yours forgets it; teams already started are not touched.
 
 ## Watching it
 
-**The team is a window of the desk**, opened with it: its graph, large and live — whose turn it is
-(a pulse while an agent works, amber when it has stopped) — the round, the last check (PASS or
-FAIL, and how long it took), **Continue**, **Pause** (the turn under way finishes; nothing new
-starts), **Stop**, **Log** (opened beside) and **Story**, what happened in words. Moved, resized and
-tiled like any other window. Over the desk a compact line per team says the same in one row, with
-**Graph** to open the window again if you closed it. When the team needs you, the line turns amber
-and the bell rings with the reason. A team shows in the desk it was started from.
+**The team is a window of the desk**, opened with it: its graph, large and live — a pulse while an
+agent works, amber when it has stopped — the round, the last check (PASS/FAIL and how long),
+**Continue**, **Pause** (the turn under way finishes; nothing new starts), **Stop**, **Log**
+(opened beside) and **Story**, newest first, keeping your place as it grows. Over the desk a one-row
+line per team says the same, with **Graph** to bring the window back. When the team needs you,
+the line turns amber and the bell rings with the reason.
 
-## What it will not do
+**Stop** asks whether to end the team's sessions too — its agents and its checks, with what runs in
+them. The log, the files and any worktree stay.
 
-Only the full token, and only with `--allow-write`: a team writes its log into the project and
-can make a worktree, and its check is a command line. An agent's key cannot start one.
+From an agent, or a script: `team_task` / `teams` (MCP), `argus-say teams`, `GET /api/teams`.
+
+## When something is stuck
+
+| You see | Why, and what to do |
+|---|---|
+| *X has not started — its prompt may be waiting for Enter* | The agent asked something before running its first prompt (a permissions warning, a hooks review). Open its window and answer; Argus never types blind into an agent. |
+| *X stopped without reporting its turn: reminded* | Two minutes quiet with no report: Argus sent it the reminder once. Five minutes: you are asked, and **Continue** retries that step. With the plugin this rarely happens — the Stop guard catches it first. |
+| A check fails every round | Read its last lines in the log, or its session `<team>-check`. Two FAILs in a row stop a team that is not on *ask me*. |
+| `team_done` says *it is not your turn* | Another step has the turn; the agent should stop and wait. |
+| The agent has no `team_task` tool | The plugin is not installed, or not reloaded: Settings → Plugins shows it, and offers install, update and reload. `argus-say` works meanwhile. |
+| Argus is served over https and the hooks never ring | Plugin 0.1.7 or later: the hooks, `argus-say` and the tools read the scheme and port from Argus's config. Update the plugin. |
+| Two teams with the same name | Not any more: a name already taken is numbered (*Optimise 2*). |
+
+## Questions
+
+**Why not let the agents talk to each other?** Because then nobody decides. Here the graph decides
+who goes next, the check decides whether it works, the judge decides whether it is good — and every
+one of those decisions is in the log, signed.
+
+**Why a file at all, now that there are tools?** It is the record you read, keep under git, and
+hand to the next agent. The tools are how a turn *arrives*; the log is where it *stays*.
+
+**Can a team run with the browser shut?** Yes: the director is on the server. You find it where you
+left it, and the bell (and ntfy, if you set it up) tells you when it needs you.
+
+**Can I use a skill of my own in a team?** Write it into the duty of a role: *"use your
+/kraken-backtest skill"*. The agent uses its own skills; Argus only says when.
+
+**What may a team do?** Only with the full token and `--allow-write`: it writes a log into the
+project, can make worktrees, and its check is a command line. An agent's key cannot start one, but
+can read its task and report its turn.
 
 The API: `GET /api/teams`, `GET /api/teams/suggest?path=&goal=`, `POST /api/teams`,
-`POST /api/teams/{id}/go|pause|stop`, `DELETE /api/teams/{id}`. See [The API](The-API).
+`POST /api/teams/{id}/go|pause|stop`, `DELETE /api/teams/{id}`, `POST /api/teams/yaml`,
+`POST /api/teams/mermaid`, and for agents `GET /api/teams/task`, `POST /api/teams/done`,
+`GET /api/teams/expecting`. See [The API](The-API).

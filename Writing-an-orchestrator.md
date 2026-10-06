@@ -57,6 +57,9 @@ a = Argus(base="http://…", token="…")   # or say so yourself
 | `a.prefs()` | what the browser remembers, as the machine has it: the desks, the windows, and — the reason a script wants it — the prompt library and the placeholder sets |
 | `a.prompts()` | the prompt library alone, or `[]` if no browser has synced yet |
 | `a.desk(name, folder=None, show=True, rename=None)` | the desk called `name`, made empty if there is none, and switched to in every open page; `launch(..., desk="name")` then puts windows in it. `rename="Desk 11"` gives that desk the name `name` instead |
+| `a.team_task(session="")` | this agent's task in its team — goal, role, duty, round, whether it is its turn, what the steps before it said last, the last check. `session` defaults to the tmux session it runs in |
+| `a.team_done(summary, status="", details="", session="")` | report this agent's turn; a judge adds OK, REDO, DONE or BLOCKED. Argus checks it and writes the turn into the team's log; refused when it is not its turn or it already reported |
+| `own_session()` | the tmux session this program runs in: `$ARGUS_SESSION`, else asked of tmux for this pane; `""` outside tmux |
 | `a.todos()` | the to-do list kept in Argus, each with its number `n` (the "#3" shown beside it, never reused), `status` and `by` |
 | `a.teams()` | the [teams](Teams) Argus is directing: goal, round, status, and each step's state and outcome — read only |
 | `a.worktrees(path)` | the repository that path is in, and every checkout of it |
