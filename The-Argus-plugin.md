@@ -11,6 +11,33 @@ One install that connects an agent to Argus, both ways:
   worktree), read the `teams` and your `prompts`. See
   [what that is good for](An-agent-driving-Argus#as-mcp-tools-the-agent-sees-for-itself).
 
+## What you can ask it
+
+Say it in your own words to Claude or Codex; it picks the tool from what you asked.
+
+| You say | It does | Tool |
+|---|---|---|
+| "open a new desk called pippo" | the tab appears in your browser and switches to it | `open_desk` |
+| "rename the desk Desk 11 to Pippo" | renamed on the machine and on every open page | `rename_desk` |
+| "open a Claude and a Codex in pippo, in ~/work/parser" | two sessions start, their windows land in that desk | `start_agent` (`desk`) |
+| "start a Codex reviewer on branch fix-42 with this brief…" | a new session in its own git worktree, prompt sent | `start_agent` (`worktree_branch`, `prompt`) |
+| "start Claude with sonnet, allowed to edit files" | the flags come from the agent's own `--help` | `launchers`, `start_agent` (`options`) |
+| "who else is working here?" | every session, its agent, folder, working or waiting | `who` |
+| "tell the reviewer the diff is ready" | the sentence typed into that session | `relay` |
+| "ask me before you delete anything" | the question on your phone with buttons; it waits for the tap | `ask` |
+| "ring me when you're done" | one bell, with what happened | `ring` |
+| "how is the team doing?" | round, whose turn, the last check | `teams` |
+| "use my Referee prompt" | your prompt library, read from Argus | `prompts` |
+| "make me a worktree on branch x" | a second checkout, inside the folders Argus serves | `worktree` |
+
+And without being asked, through the hooks: it tells Argus when a turn starts, when it ends (with
+its last words) and when it is waiting for you (naming what it wants to run) — the lights on the
+desk tabs and the bells come from there.
+
+What it cannot do, on purpose: answer a question meant for you, start an agent that asks nobody
+anything (`--dangerously-skip-permissions`), start, pause or stop a team, remove a desk or anything
+in it, delete files. Those stay with you.
+
 Argus must be running on the same machine; the plugin finds it through
 `~/.config/argus/config.yaml`, as `argus-say` does.
 
@@ -35,6 +62,18 @@ do not run. Its MCP calls ask for approval the first time, as any tool does.
 
 **Gemini CLI** gets the tools as an extension (`plugin/gemini-extension.json`); its hooks come
 from *Settings → Let your agents ring* in Argus.
+
+## Updating it
+
+```text
+/plugin marketplace update argus
+/plugin update argus@argus
+/reload-plugins
+```
+
+An agent refreshes an installed plugin only when its version changes; the repository's tests keep
+the version moving with the content (on 2026-10-06 a tool added under the same version never
+reached anyone who updated). A new tool is there after `/reload-plugins`, or in a new session.
 
 ## The plugin or the switch?
 
