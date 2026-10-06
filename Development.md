@@ -1,11 +1,15 @@
 # Development
 
 ```bash
-python3 -m pytest -q -m "not browser"   # the quick loop: Python only, about half a minute
-python3 -m pytest -q                    # everything, the browser suite included: ~3 minutes
+python3 -m pytest -q -n 16              # everything, the browser suite included: under 2 minutes
+python3 -m pytest -q -n 16 -m "not browser"   # the quick loop: Python only
+npm test                                # the first line
 npm ci                                  # once: ESLint and the parser the checks use
 ```
 
+`-n` is [pytest-xdist](https://pypi.org/project/pytest-xdist/) (in `requirements.txt`): each
+worker starts its own Argus, port, temp HOME, tmux socket and Chromium, so the browser suite runs
+in parallel safely — 12 minutes on one worker, under 2 on sixteen. CI uses four.
 The count changes most weeks; `pytest` is the truth. Node is used for **checks only** — the
 app itself has no build step and no dependencies, and without `npm ci` those checks skip rather
 than fail (CI sets `ARGUS_BROWSER_REQUIRED=1`, which turns a missing browser or linter into a
