@@ -36,14 +36,23 @@ So the modifier says which question you are asking:
 |---|---|
 | `?` | this list — the one bare key, because it is what you press when lost |
 | `F11` | full screen |
+| `Alt+V` | which Argus is running: version, commit and date, a pull waiting for a restart, a newer release, the plugin in each agent |
+| `Ctrl+Shift+G` | Got it, all — set every waiting agent aside |
 | `Ctrl+Alt+F` | Files |
 | `Ctrl+Alt+S` | Sessions |
 | `Ctrl+Alt+W` | Windows |
 | `Ctrl+Alt+P` | Prompts |
 | `Ctrl+Alt+Y` | System |
 | `Ctrl+Alt+,` | Settings |
+| `Ctrl+Alt+A` | While you were away |
+| `Ctrl+Alt+O` | To do |
+| `Ctrl+Alt+V` | Placeholders |
+| `Ctrl+Alt+J` | Journal |
 | `Ctrl+Alt+B` | show or hide the file sidebar |
 | `Ctrl+Alt+→` `Ctrl+Alt+←` | the next or previous screen in the sidebar, wrapping at the ends |
+| `Ctrl+Shift+X` | New session — an agent or a shell |
+| `Ctrl+Shift+M` | a team of agents |
+| `Ctrl+Shift+H` | the list of this desk's windows |
 | `Ctrl+Shift+E` | a new file browser in this desk |
 | `Ctrl+Shift+L` | the link tray |
 | `Ctrl+Shift+Y` | the prompts window |
@@ -53,6 +62,10 @@ So the modifier says which question you are asking:
 | `Ctrl+Alt+Shift+K` | as columns |
 | `Ctrl+Alt+Shift+J` | as rows |
 | `Ctrl+Alt+Shift+U` | back to your own arrangement |
+
+The desk's shortcuts press the desk's own buttons by their label as shown, in your language: until
+2026-10-06 they looked for the English words, and in an Italian, Spanish or French Argus they did
+nothing at all. Every one of them can be changed: press `?`, press the row, hold the new keys.
 
 C for columns and R for rows are the obvious letters and both are spoken for — Ctrl+Shift+C
 is the element picker, Ctrl+Shift+R is a hard reload — so J and K, where a vim hand already
@@ -75,7 +88,7 @@ If yours still swallows one, change it: nothing here is fixed.
 ## Four groups, two columns, and a box to search them
 
 The list is grouped the way the scheme is — *Everywhere*, *The sidebar*, *This desk*,
-*Arrangements* — because eighteen rows in one column read as eighteen unrelated facts, and
+*Arrangements* — because twenty-seven rows in one column read as twenty-seven unrelated facts, and
 four short lists read as a rule you can remember without opening the sheet again. Over 820px
 it is two columns, with the headings spanning both. The box at the top hides what does not
 match, headings included, for when you know the word and not the key.
