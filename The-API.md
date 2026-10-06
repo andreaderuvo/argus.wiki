@@ -64,10 +64,13 @@ anything not on offer. The answer's `command` is the line that was run.
 
 ## Teams
 
-`GET /api/teams` → `{teams, templates}`; `GET /api/teams/suggest?path=&goal=` → the template a
-goal reads like and the checks a folder offers; `POST /api/teams` with `{name, goal, template,
-path, roles: {role: {launcher, options, worktree}}, check, gate, max_rounds, ws}` starts the
-agents and the team; `POST /api/teams/{id}/go|pause|stop`; `DELETE /api/teams/{id}` forgets a
+`GET /api/teams` → `{teams, templates, roles, conditions}`; each team carries its `nodes` (with
+`state` and `outcome`), `edges` and `start`. `GET /api/teams/suggest?path=&goal=` → the template
+a goal reads like and the checks a folder offers; `POST /api/teams` with `{name, goal, template,
+graph?, path, agents: {step: {launcher, options, worktree}}, check, checks: {step: command}, gate,
+max_rounds, ws}` starts the agents and the team. `graph` is `{nodes: [{id, kind: agent|check|join|end,
+role, judge, duty, of, command}], edges: [{from, to, when}], start: [ids]}`; left out, the
+template's is used; `POST /api/teams/{id}/go|pause|stop`; `DELETE /api/teams/{id}` forgets a
 finished one. Full token and `--allow-write` only. See [Teams](Teams).
 
 ## After a reboot
