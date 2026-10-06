@@ -4,12 +4,27 @@ The reference for [`tools/argus_orchestra.py`](https://github.com/andreaderuvo/a
 [Orchestrating several agents](Orchestrating-several-agents) — this page is the surface, not
 the tour.
 
+## Do you need to write one?
+
+Often not, any more. Two things arrived after this framework that cover a lot of what people
+wrote orchestrators for:
+
+| You want | Use | Code to write |
+|---|---|---|
+| agents taking turns on one goal, a test or benchmark between turns, going on with the browser shut | **[Teams](Teams)** — a graph you draw with clicks (parallel branches, joins, conditions), directed by the server | none |
+| to tell an agent "start a reviewer in its own worktree", "open a desk with a Claude and a Codex", "ask me before you delete it" | **[the Argus plugin](The-Argus-plugin)** — the agent does it with its own tools | none |
+| your own loop: a fan-out of N ideas, a round-trip until a file says ALL GREEN, a decision only Python can make | **this framework** | a short script |
+
+Teams are the server's loop, with a fixed vocabulary (verdicts, checks, rounds) and a log in the
+project; the framework is *your* loop, with `while`, `if` and `try` meaning what they always mean.
+When the shape fits a team, a team is less to maintain.
+
 ## Three layers, and which one you want
 
 | | |
 |---|---|
 | **The API** | HTTP, documented in [The API](The-API) and live at `Settings → Go to → The API, live`. Everything else here is a client of it. Use it directly from a language that is not Python, or from `curl`. |
-| **[`tools/argus_client.py`](https://github.com/andreaderuvo/argus/blob/master/tools/argus_client.py)** | the *transport*: `who`, `launch`, `relay`, `ring`, `worktree`, `prefs`, `prompts`, `bells`. It reads the config, prefers the [agent key](An-agent-driving-Argus), and knows the four awkward things about the bell stream. One call in, one answer out. |
+| **[`tools/argus_client.py`](https://github.com/andreaderuvo/argus/blob/master/tools/argus_client.py)** | the *transport*: `who`, `launch` (with an agent's options, into a named desk), `relay`, `ring`, `ask`, `desk`, `teams`, `worktree`, `prefs`, `prompts`, `bells`. It reads the config, prefers the [agent key](An-agent-driving-Argus), and knows the four awkward things about the bell stream. One call in, one answer out. `argus-mcp` serves the same verbs to an agent as MCP tools. |
 | **[`tools/argus_orchestra.py`](https://github.com/andreaderuvo/argus/blob/master/tools/argus_orchestra.py)** | the *framework*: several agents, in an order, each waiting for something. It owns the contract in each prompt, the waiting, the names, the worktrees and the report. |
 
 Reach for the client when what you are writing is one call — a hook that rings, a cron job that
@@ -49,9 +64,10 @@ a = Argus(base="http://…", token="…")   # or say so yourself
 
 | | |
 |---|---|
-| `a.launch(launcher, name, where=".", prompt="", run=False, worktree=None, wait=True, wait_seconds=None, desk=False, options=None)` | start something from the launcher list. `options` are the agent's options by name, as `launchers(versions=True)` lists them (`{"permissions": "edits", "model": "sonnet"}`); an agent key cannot choose *everything, no questions*. `run=False` types the prompt in and leaves the return to a person; `worktree="branch"` cuts a checkout first and starts in it; `desk=True` puts a window for it on whoever has Argus open. The answer says whether it **settled** before the prompt went in, which is the failure this is designed around |
+| `a.launch(launcher, name, where=".", prompt="", run=False, worktree=None, wait=True, wait_seconds=None, desk=False, options=None)` | start something from the launcher list. `options` are the agent's options by name, as `launchers(versions=True)` lists them (`{"permissions": "edits", "model": "sonnet"}`); an agent key cannot choose *everything, no questions*. `run=False` types the prompt in and leaves the return to a person; `worktree="branch"` cuts a checkout first and starts in it; `desk=True` puts a window for it on whoever has Argus open, `desk="pippo"` in the desk of that name (made if missing). The answer says whether it **settled** before the prompt went in, which is the failure this is designed around |
 | `a.relay(to, text, run=False)` | a sentence into a session that is already running — what dragging a prompt onto a terminal does, offered to a program |
 | `a.ring(text="", why="asking", session="")` | call the person. `asking` waits for one; `done` and `failed` only report. `session` defaults to `$ARGUS_SESSION` |
+| `a.ask(text, options=None, wait=300, session="", patience=6*3600)` | a question to the person, and **wait for the answer** — with `options` it is one tap on the phone. Returns what they said, or `None` when nobody answered within `patience`: decide for yourself or stop and say why |
 | `a.worktree(repo, branch, to=None)` | a second checkout on its own branch. Refuses a path that already exists, and never removes one |
 
 **Waiting**
