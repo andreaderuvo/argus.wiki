@@ -81,6 +81,13 @@ You are told when it is time:
   the version it offers and, when it is newer, Claude shows *"Argus plugin 0.1.5 is available…"*
   at the top of the session. It says nothing when Argus is not there or is up to date.
 
+**Each window says when its session is behind.** The plugin's hooks tell Argus which plugin
+version their session runs (at session start, and with every bell), so a terminal window whose
+agent still runs an older one shows **plugin 0.1.4 — reload** (Claude: one press types
+`/reload-plugins`, only if the session sits at its prompt) or **plugin 0.1.4 — restart** (Codex,
+which has no reload and takes the plugin when the session starts again). A session that never
+said is not guessed about.
+
 After an update, sessions already open still run the old plugin until they reload. Argus offers
 **Reload in N waiting**: it types `/reload-plugins` into the Claude sessions sitting at their
 prompt — the ones whose last word was *done*. Never into one that is working, and never into one
