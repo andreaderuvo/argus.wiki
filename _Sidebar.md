@@ -19,6 +19,7 @@
 - [Keyboard shortcuts](Keyboard)
 - [On a phone](On-a-phone)
 - [An agent driving Argus](An-agent-driving-Argus)
+- [The Argus plugin](The-Argus-plugin)
 - [Orchestrating several agents](Orchestrating-several-agents)
 - [Writing an orchestrator](Writing-an-orchestrator)
 

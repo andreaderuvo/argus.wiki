@@ -151,7 +151,8 @@ own tools, so it reaches for them unprompted. What that buys, in practice:
 - **It uses your prompts.** "Review it with my Referee prompt": it reads the library you keep in
   Argus rather than you pasting it.
 
-Register it once per agent:
+The simplest way is [the Argus plugin](The-Argus-plugin), which brings these tools and the hooks
+in one install. Or register just the tools, once per agent:
 
 ```bash
 claude mcp add argus -- argus-mcp          # Claude Code

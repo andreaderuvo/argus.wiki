@@ -11,25 +11,37 @@ is who can do them.
 |---|---|---|---|---|
 | Terminal, files, documents, prompts | yes | yes | yes | yes |
 | Prompts, with the Enter pressed for you | yes | yes | yes | yes |
-| [Two agents on one job](Two-agents) | yes | yes | yes | — |
-| **Rings when it finishes or wants you** | yes — `Stop` and `Notification` hooks | yes — `notify`, at the end of a turn | **no** — nothing to hook | no |
+| [Teams](Teams) | yes | yes | yes | — |
+| **Says when a turn starts** | yes — `UserPromptSubmit` | yes — `UserPromptSubmit` (0.160 and later) | no | no |
+| **Rings when it finishes or wants you** | yes — `Stop`, `Notification` | yes — `Stop`, `PermissionRequest`; `notify` before its hooks are reviewed | yes, on versions with hooks — `AfterAgent`, `Notification` | no |
 | **Says which folder it is in** | yes — the status line hook | **no** | **no** | not needed |
 | Folder shown with nothing wired | where it started | where it started | where it started | where it is, live |
+| [Argus as MCP tools](An-agent-driving-Argus#as-mcp-tools-the-agent-sees-for-itself) | yes | yes | yes | — |
+| [The Argus plugin](The-Argus-plugin) (hooks + tools in one install) | yes | yes | tools only (an extension) | — |
 
-Both of the bold rows are switches in *Settings*, and both write into the agent's own
-configuration file: **Let your agents ring** and **Let your agents say where they are**. They
-keep a copy of the file as it was before Argus first touched it, they report a hook you wrote
-yourself rather than replacing it, and turning them off takes back only what carries Argus's
-own marker.
+The bold rows are switches in *Settings*, and they write into the agent's own configuration
+file: **Let your agents ring** and **Let your agents say where they are**. They keep a copy of
+the file as it was before Argus first touched it, they report a hook you wrote yourself rather
+than replacing it, and turning them off takes back only what carries Argus's own marker. The
+plugin is the other way to the same hooks, installed from the agent instead.
 
-## Why the ring cannot be automatic for Gemini
+An agent that says when it starts and stops is **believed over its pane**: Argus no longer has to
+guess "working" from the screen redrawing, which a long command's silence used to fool. Without
+hooks the pane is still watched, and still right most of the time.
 
-Because there is nothing to wire. `~/.gemini/settings.json` holds an auth type and a theme,
-and the CLI's own help offers no hook, no notify and no status line. Checked, rather than
-assumed — and it will change the day Gemini grows one, which is when this table changes too.
+## Codex: one review, then it speaks for itself
 
-Gemini sessions are otherwise ordinary sessions: the bell is the only thing missing, and you
-can still be told by watching, which is what everybody did before the button existed.
+Codex 0.160 has Claude Code's hooks — the same file shape (`~/.codex/hooks.json`), the same
+event names, the same JSON on stdin — measured on an isolated Codex with every event logged.
+Codex runs a hook only after a person has reviewed it, so the first time it starts after you
+turn the bell on (or install the plugin) it asks you to approve the Argus hooks. Until then
+`notify` rings at the end of each turn, as before.
+
+## Gemini
+
+Recent Gemini CLI versions have hooks (`AfterAgent`, `Notification`) and *Let your agents ring*
+wires them. Early ones (0.1.x) have none: there the bell is the only thing missing, and the pane
+is still watched.
 
 ## Why "says which folder it is in" is only Claude Code
 

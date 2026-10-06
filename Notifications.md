@@ -98,8 +98,11 @@ the conversation the agent is in and what lets Argus resume it after a reboot (s
 [Sessions and the terminal](Sessions-and-the-terminal#after-a-reboot)). Which tmux session it
 is, it asks tmux directly.
 
-**Codex** — in `~/.codex/config.toml`, `notify` is called with a JSON argument whose type
-is `agent-turn-complete`:
+**Codex** — since 0.160 it has Claude Code's hooks, in `~/.codex/hooks.json`: Argus wires
+`UserPromptSubmit` (start), `Stop` (done, with its last words) and `PermissionRequest` (asking,
+naming the command). Codex runs them only after you review them once, in Codex; until then the
+older `notify` in `~/.codex/config.toml` rings at the end of a turn — called with a JSON
+argument whose type is `agent-turn-complete`:
 
 ```toml
 notify = ["/home/you/bin/argus-bell", "done"]
