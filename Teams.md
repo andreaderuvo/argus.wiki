@@ -5,7 +5,12 @@ so a team goes on with every browser shut.
 
 ## Starting one
 
-**Team** in the desk's toolbar asks three things.
+**Team** in the desk's toolbar asks three things, and one place.
+
+**The folder is required.** A team writes its log and its files there, so it is chosen, never
+defaulted to your home: the desk's own folder is suggested when it has one, otherwise the box is
+empty and *Start the team* stays off until you write one. A folder that does not exist yet is
+made, inside the folders Argus serves.
 
 1. **What should the team get done?** In words: *make the alignment faster without changing its
    results*. The template follows from the words — *faster* means Optimise, *crash* means Fix a
@@ -73,6 +78,33 @@ look for a step nobody reaches: that one simply never runs.
 
 **Save as my model** keeps the shape (not the sessions) as a card of your own, next to the
 templates, on every device.
+
+**Where a card comes from** is on it: **Argus** for the templates, **yours** for what you saved,
+the **pack's name** for what a pack brought, **team.yaml** for the project's own. Yours can go:
+the ✕ on a model's card forgets it, *Forget this role* in a step's panel forgets a role, and
+**Remove a pack…** takes back exactly what a pack brought — never a role or model you already had
+under the same name. Teams already started are not touched.
+
+**Packs** are roles and models in one JSON or YAML file, to share or download: **Examples…** lists
+the ones this copy ships (trading research, security review, paper review), **Open a file…** takes
+one from disk, **Export mine** writes yours. A model in a pack may carry a **goal**: choosing its
+card fills the goal box when it is empty, never over words you typed. Nothing in a pack is ever a
+default.
+
+**A team as YAML.** A `team.yaml` in the folder (or at the top of its repository) is offered as a
+card; **Save as YAML** writes the team you drew as one:
+
+```yaml
+name: Quick fix
+goal: fix the crash on empty input
+steps:
+  fixer: {role: executor, worktree: true}
+  tests: {check: pytest -q, of: fixer}
+flow:
+  - fixer -> tests
+  - tests -> done if PASS
+  - tests -> fixer if FAIL
+```
 
 **Roles of your own.** Write a step's duty, then **Save as a role of mine**: the name, the duty
 and whether it judges are kept with your preferences (`teamRoles`), and offered under *your
