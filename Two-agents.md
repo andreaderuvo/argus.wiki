@@ -1,8 +1,8 @@
-# Two agents
+# Two agents on one job
 
 > For more than two, for a check between turns (tests, a benchmark), or for a team that goes on
 > with the browser shut, see [Teams](Teams).
- on one job
+
 
 Handing work from one session to the next is a [baton](Sessions-and-the-terminal#two-agents-one-job):
 one sentence, one pointer, one direction. This page is about the other shape — two agents
