@@ -132,6 +132,12 @@ There is a tool called `argus-say` on this machine.
 `argus-say` needs the prompt to mention it. **`argus-mcp`** puts the same verbs among the agent's
 own tools, so it reaches for them unprompted. What that buys, in practice:
 
+- **It lays out a desk for you.** You type, to Claude or Codex: *"open a new desk called pippo
+  with a Codex and a Claude Code in it, both in ~/work/parser"*. It calls `open_desk`, the tab
+  appears in your browser and switches to it, then `start_agent` twice with `desk: "pippo"`: two
+  windows, in that desk, already running. It knows to use Argus because these are among its own
+  tools, described in words ("open a desk in Argus…"), and your sentence matches them; without
+  the plugin or `argus-mcp` it has no idea Argus exists.
 - **It asks you instead of guessing, and you answer from the phone.** You leave Claude on a long
   analysis and go out. Halfway through: *"4 isolates are missing more than 10% of loci. Drop them,
   keep them, or stop?"* The question appears in Argus with three buttons; you tap *drop* on the
@@ -166,7 +172,8 @@ gemini mcp add argus argus-mcp             # Gemini CLI
 | `ask` | a question to you, with options to tap on the phone; it waits for the answer (up to an hour) |
 | `ring` | a bell: *done*, *failed* or *asking* |
 | `relay` | types text into another session, with or without its Enter |
-| `start_agent` | starts a launcher in a new session with its first instruction, in its own worktree if asked, with its options by name (`{"permissions": "edits", "model": "sonnet"}`) |
+| `open_desk` | a desk by name — made empty if there is none — and every open page switched to it |
+| `start_agent` | starts a launcher in a new session with its first instruction, in its own worktree if asked, with its options by name (`{"permissions": "edits", "model": "sonnet"}`), into a named `desk` if you give one |
 | `launchers` | what this machine can start, the versions, and the options each takes |
 | `teams` | the [teams](Teams) Argus is directing: round, whose turn, the last check |
 | `worktree` | a second checkout on its own branch |
