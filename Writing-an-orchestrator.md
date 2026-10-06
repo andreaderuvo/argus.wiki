@@ -57,6 +57,7 @@ a = Argus(base="http://…", token="…")   # or say so yourself
 | `a.prefs()` | what the browser remembers, as the machine has it: the desks, the windows, and — the reason a script wants it — the prompt library and the placeholder sets |
 | `a.prompts()` | the prompt library alone, or `[]` if no browser has synced yet |
 | `a.desk(name, folder=None, show=True, rename=None)` | the desk called `name`, made empty if there is none, and switched to in every open page; `launch(..., desk="name")` then puts windows in it. `rename="Desk 11"` gives that desk the name `name` instead |
+| `a.todos()` | the to-do list kept in Argus, each with its number `n` (the "#3" shown beside it, never reused), `status` and `by` |
 | `a.teams()` | the [teams](Teams) Argus is directing: goal, round, status, and each step's state and outcome — read only |
 | `a.worktrees(path)` | the repository that path is in, and every checkout of it |
 
@@ -68,6 +69,7 @@ a = Argus(base="http://…", token="…")   # or say so yourself
 | `a.relay(to, text, run=False)` | a sentence into a session that is already running — what dragging a prompt onto a terminal does, offered to a program |
 | `a.ring(text="", why="asking", session="")` | call the person. `asking` waits for one; `done` and `failed` only report. `session` defaults to `$ARGUS_SESSION` |
 | `a.ask(text, options=None, wait=300, session="", patience=6*3600)` | a question to the person, and **wait for the answer** — with `options` it is one tap on the phone. Returns what they said, or `None` when nobody answered within `patience`: decide for yourself or stop and say why |
+| `a.todo(note=None, ident=None, status=None, by="")` | add a to-do (`note` alone), or move one along: `ident` is its number (`3`, `"#3"`) or id, `status` open · doing · done, signed with `by` (default `$ARGUS_SESSION`). Nothing here removes one |
 | `a.worktree(repo, branch, to=None)` | a second checkout on its own branch. Refuses a path that already exists, and never removes one |
 
 **Waiting**

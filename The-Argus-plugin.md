@@ -22,6 +22,8 @@ Say it in your own words to Claude or Codex; it picks the tool from what you ask
 | "open a Claude and a Codex in pippo, in ~/work/parser" | two sessions start, their windows land in that desk | `start_agent` (`desk`) |
 | "start a Codex reviewer on branch fix-42 with this brief…" | a new session in its own git worktree, prompt sent | `start_agent` (`worktree_branch`, `prompt`) |
 | "start Claude with sonnet, allowed to edit files" | the flags come from the agent's own `--help` | `launchers`, `start_agent` (`options`) |
+| "work on to-do #3 and mark it done when you have" | marks #3 *doing*, works on it, marks it *done*; the To do screen shows "by" its session | `todos`, `todo_set` |
+| "add a to-do to check the CI later" | a new line on your list, with the next number | `todo_add` |
 | "who else is working here?" | every session, its agent, folder, working or waiting | `who` |
 | "tell the reviewer the diff is ready" | the sentence typed into that session | `relay` |
 | "ask me before you delete anything" | the question on your phone with buttons; it waits for the tap | `ask` |
