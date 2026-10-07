@@ -40,11 +40,12 @@ started with `--allow-write`.
 ## Choosing several, like a file manager
 
 - **Ctrl+click** (⌘ on a Mac) adds a file to the selection or takes it away; **Shift+click** takes
-  the range from the last one; **dragging on empty space** in the listing — under the rows — draws
+  the range from the last one; **dragging on empty space** in the listing — under the rows, or round
+  the icons, where only an icon and its name take a press — draws
   a dashed box and takes everything it touches (Ctrl held: added to what was chosen);
   **Ctrl+A** takes them all; **Escape**, or a plain click, lets go. A plain click still opens, as
   always.
-- With something chosen, a **bar over the listing** says how many and offers **Move N to…**,
+- With something chosen, a **bar floating at the foot of the listing** (it never pushes the rows) says how many and offers **Move N to…**,
   **Copy N to…** (the other pane prefilled), **Copy their paths**, **Download N** (files) and
   **Delete N…**.
 - **The Delete key** deletes the selection — one question naming them; a second one, once, if
