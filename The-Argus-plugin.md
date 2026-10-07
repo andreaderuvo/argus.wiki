@@ -13,6 +13,10 @@ One install that connects an agent to Argus, both ways:
 
 ## What you can ask it
 
+The whole list — what it does by itself, what it does on your tap, what it cannot do and why — is
+[What an agent can do](What-an-agent-can-do). The plugin's **`argus`** skill carries the same table,
+so the agent knows it without being told.
+
 Say it in your own words to Claude or Codex; it picks the tool from what you asked.
 
 | You say | It does | Tool |
@@ -49,6 +53,11 @@ YAML), the rules Argus checks and what makes a good team, with examples — so "
 that…" works without pasting the documentation. With `team_check` and `team_propose` the agent
 writes it, checks it and leaves it for you to start. See
 [Asking an agent to design one](Teams#asking-an-agent-to-design-one).
+
+**With your OK** — the tool **`request`**: what its key cannot do (start a team in a desk, continue
+or stop one, end or rename a session, start an agent with no questions, remove a worktree, delete a
+to-do) it *asks* for; you get **Do it / No**, and on Do it Argus does it. "Start the team Kraken
+paper in the desk Trading" works this way.
 
 What it cannot do, on purpose: answer a question meant for you, start an agent that asks nobody
 anything (`--dangerously-skip-permissions`), start, pause or stop a team, remove a desk or anything

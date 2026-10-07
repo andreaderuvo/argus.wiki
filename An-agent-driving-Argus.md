@@ -40,6 +40,7 @@ What it may do, by what it is for (`AGENT_ROUTES` in `app/auth.py` is the list):
 | know where a team is | `GET /api/teams` — read only; starting, pausing and stopping stay with you |
 | take part in a team | `GET /api/teams/task`, `POST /api/teams/done`, `GET /api/teams/expecting` — its own task and its own report, nothing else |
 | design a team | `POST /api/teams/check` (read only) and `POST /api/teams/propose` — a `team.yaml` in a folder, and a bell; never a team started |
+| ask for anything else, on your tap | `GET /api/agent/actions`, `POST /api/agent/request`, `GET /api/agent/request/<id>` — put to you as Do it / No; done by Argus only on Do it. See [What an agent can do](What-an-agent-can-do) |
 
 And what it may not: read, write or delete a single file; kill or rename a session; proxy a
 port; start, pause or stop a team; answer a question; mint or revoke a token, empty the
@@ -201,6 +202,7 @@ gemini mcp add argus argus-mcp             # Gemini CLI
 | `team_done` | in a team: reports its turn — a summary, and OK / REDO / DONE / BLOCKED if it judges |
 | `team_check` | checks a team it wrote (Mermaid or YAML): OK with a summary, or the line that is wrong |
 | `team_propose` | proposes it: written as `team.yaml` in the folder, and you are rung — you start it |
+| `request`, `request_status` | anything its key cannot do, on the list in [What an agent can do](What-an-agent-can-do): you tap Do it / No |
 | `worktree` | a second checkout on its own branch |
 | `prompts` | your prompt library |
 

@@ -1,0 +1,115 @@
+# What an agent can do in Argus
+
+Everything you might ask Claude, Codex or Gemini to do *in Argus*, in one table: what it does by
+itself, what it does **after you tap Do it**, and what it cannot do — with why, and what to do
+instead. It assumes the [Argus plugin](The-Argus-plugin) (or `argus-mcp`, or `argus-say` from a
+shell): the tools named here are what the agent uses.
+
+**✅ by itself** — the agent's key allows it. **👆 with your OK** — the agent *requests* it; you get
+the question with **Do it / No** (a bell, on the phone too); on Do it Argus does it, through the same
+checks as when you do it. **❌ no** — not through Argus, on purpose.
+
+## Desks and windows
+
+| You say to the agent | | How | Notes |
+|---|---|---|---|
+| "open a desk called Trading" | ✅ | `open_desk` | made empty if there is none; every open page switches to it |
+| "rename the desk Desk 11 to Pippo" | ✅ | `rename_desk` | refused if the name is taken |
+| "put the session kraken-risk on the desk Trading" | ✅ | `open_desk` with `session` | a window on an existing session; nothing started |
+| "open a Claude and a Codex in Trading, in ~/work/x" | ✅ | `start_agent` with `desk` | the windows land in that desk |
+| "close the desk" / "remove the windows" / "tile them" | ❌ | — | the desk is yours: ✕ on its tab, the window list, the layout menu |
+
+## Sessions and agents
+
+| You say | | How | Notes |
+|---|---|---|---|
+| "who else is working here?" | ✅ | `who` | every session, its agent, folder, working or waiting |
+| "start Codex with sonnet… on this, with this prompt" | ✅ | `start_agent` | options by name, from the agent's own `--help`: model, effort, *edit files freely* |
+| "…in its own git worktree" | ✅ | `start_agent` with `worktree_branch` | a checkout on its own branch, so two agents never edit one tree |
+| "…with no questions at all" (`--dangerously-skip-permissions`, `--yolo`) | 👆 | `request` `start_agent` | always asked, even if you let other actions through |
+| "tell the reviewer the diff is ready" | ✅ | `relay` | typed into that session, with or without Enter |
+| "end the session kraken-check" | 👆 | `request` `kill_session` | and everything running in it |
+| "rename the session x to y" | 👆 | `request` `rename_session` | |
+| "read what the other agent wrote on its screen" | ❌ | — | Argus never reads a pane (it can crash tmux on some builds); ask the other agent to write it to a file, or `relay` |
+| "open a terminal into …" | ❌ | — | a terminal can type anywhere; that stays with the browser |
+| "bring back the agents lost in the reboot" | ❌ | — | the Sessions screen offers them, one press |
+
+## Teams
+
+| You say | | How | Notes |
+|---|---|---|---|
+| "how is the team doing?" | ✅ | `teams` | round, whose turn, the last check |
+| "make me a team that …" | ✅ | `team_check`, `team_propose` | written, checked, left in the folder as `team.yaml`; waits over your desk and in Team. See [Asking an agent to design one](Teams#asking-an-agent-to-design-one) |
+| "start the team Kraken paper in the desk Trading" | 👆 | `request` `start_team` | a proposal, one of your models, a template or the folder's team.yaml, by name; the question says the folder, the goal, which agent runs each step and what they may do |
+| "continue / pause the team" | 👆 | `request` `team_go` / `team_pause` | |
+| "stop the team (and close its sessions)" | 👆 | `request` `team_stop` (`kill`) | the log, the files and the worktrees stay |
+| in a team: "what is my task?" / "I'm done" | ✅ | `team_task`, `team_done` | the agent's own turn — see [How an agent reports its turn](Teams#how-an-agent-reports-its-turn) |
+| "change the running team's graph" | ❌ | — | for nobody: stop it and start the changed one |
+| "forget the finished team" | ❌ | — | its window's buttons |
+
+## You
+
+| You say | | How | Notes |
+|---|---|---|---|
+| "ask me before deleting anything" | ✅ | `ask` | the question on your phone, with buttons; it waits for the tap |
+| "ring me when you're done" | ✅ | `ring` | *done*, *failed* or *asking*; on the phone through ntfy if you set it up |
+| (answer its own question) | ❌ | — | never: the point of asking is that a person answered |
+
+## To-do
+
+| You say | | How | Notes |
+|---|---|---|---|
+| "what's on my list?" | ✅ | `todos` | |
+| "add: check the CI later" | ✅ | `todo_add` | |
+| "work on #3 and mark it done" | ✅ | `todo_set` | *doing* when it starts, *done* when it finishes; the list shows who |
+| "take #3 off the list" | 👆 | `request` `todo_delete` | |
+
+## Files, git, prompts
+
+| You say | | How | Notes |
+|---|---|---|---|
+| read, write, edit files | ✅ | the agent's own tools | it works on the disk directly, as always; Argus's file routes are for the browser |
+| "make a worktree on branch x" | ✅ | `worktree` | inside the folders Argus serves |
+| "remove that worktree" | 👆 | `request` `remove_worktree` | deleting a checkout deletes work |
+| "use my Referee prompt" | ✅ | `prompts` | read only |
+| "save this as a prompt" / "change my settings" | ❌ | — | your preferences are read only to it |
+
+## The machine and Argus itself
+
+| You say | | Notes |
+|---|---|---|
+| "what's running, how loaded is it?" | ✅ `who`; `GET /api/overview` | ❌ the System screen's detail |
+| "open port 5002 to my phone" | ❌ | Ports screen: proxying a port is your call |
+| label a process, tokens and devices, the journal, tmux config, plugin install/update, stopping Argus | ❌ | Settings — each changes who can reach what |
+
+## Letting some through without asking
+
+In `~/.config/argus/config.yaml`:
+
+```yaml
+agents_without_asking: [team_pause, team_go, todo_delete]
+```
+
+Those are then done on request straight away (you still get the bell saying it was done). Starting
+agents with no questions is asked whatever this says. The list of what can be requested is also
+`GET /api/agent/actions` (and `argus-say request …` from a shell).
+
+## How a request goes
+
+```mermaid
+sequenceDiagram
+  participant You
+  participant A as the agent
+  participant Argus
+  You->>A: "start the team Kraken paper in the desk Trading"
+  A->>Argus: request start_team {team, desk}
+  Argus->>Argus: finds the team, its folder and goal, an agent per step
+  Argus-->>You: "claude-1 asks to start the team Kraken paper in … — Do it / No"
+  You->>Argus: Do it
+  Argus->>Argus: the desk, then POST /api/teams with the full key
+  Argus-->>You: the team's window and its agents', in Trading
+  Argus-->>A: done
+```
+
+Something that cannot be done as asked — a team that does not exist, no goal, a check with no
+command — is refused *before* you are asked, with the reason, so the agent can fix it.

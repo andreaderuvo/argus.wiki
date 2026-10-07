@@ -27,6 +27,7 @@ your phone. Nothing to install inside the agent: if it runs in a terminal, it wo
 - [Security](Security) — what protects it, and what does not
 - [Troubleshooting](Troubleshooting) — the things that surprise people
 - [Everything it does](Everything-it-does) — the whole catalogue, one page, searchable
+- [What an agent can do](What-an-agent-can-do) — the table: by itself, with your tap (Do it / No), and not at all
 - [An agent driving Argus](An-agent-driving-Argus) — a key of its own for an agent, and the
   calls that let your agents ask you, ring, and hand work to each other
 - [The Argus plugin](The-Argus-plugin) — one install for Claude Code or Codex: hooks that say

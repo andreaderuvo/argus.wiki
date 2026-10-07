@@ -280,8 +280,11 @@ sequenceDiagram
    proposes a team: … — Open · Dismiss*) and a card marked **proposed** first in Team, whatever
    folder the box holds — choosing it moves the folder to the proposal's. It stays until a team is
    started in that folder, you dismiss it (the file stays), or its file is gone or made yours.
-4. **You start it** — or change it first, or ignore it. An agent never starts a team: a team writes
-   files and runs a command, and that stays your decision, as *everything, no questions* does.
+4. **You start it** — or change it first, or ignore it. Or say to the agent *"start it in the desk
+   Trading"*: it **requests** it, and you get the question — the folder, the goal, which agent runs
+   each step, what they may do — with **Do it / No**. On Do it the team starts and its windows land
+   in that desk. An agent never starts a team on its own: a team writes files and runs a command,
+   and that stays your decision. See [What an agent can do](What-an-agent-can-do).
 
 A `team.yaml` you wrote yourself is never overwritten: the proposal is refused and the agent is
 told to ask you. One an agent proposed earlier is replaced (version 2). Delete the first line and

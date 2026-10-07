@@ -108,6 +108,15 @@ the reason (not its turn, already reported, a judge without a verdict); `GET
 /api/teams/expecting?session=` → `{expecting, reason}`, true while the agent in that session has a
 turn it has not reported, at most twice per turn: the plugin's Stop guard.
 
+**What an agent requests, and you approve** (agent key): `GET /api/agent/actions` → `{actions:
+[{action, what, asks}]}`; `POST /api/agent/request` `{action, args, why?, session?, wait?}` → `{id,
+state: asked|doing|done|refused|failed|unanswered, text, question?, result?, error?}` — 400 with the
+reason when it cannot be done as asked (nothing is asked then); otherwise an ask with Do it / No
+(`question` is its id), and on Do it the action through the app's own routes with the full key.
+`GET /api/agent/request/{id}?wait=` comes back for it. `agents_without_asking` in the config lists
+actions done at once (starting agents with no questions is asked regardless). `POST /api/desks`
+also takes `session`: a window on that existing session in the desk.
+
 **For an agent designing a team** (agent key too): `POST /api/teams/check` `{text}` (Mermaid or
 YAML) → always 200, `{ok: true, format, name, goal?, summary, graph}` or `{ok: false, error}`;
 `POST /api/teams/propose` `{text, folder, session?}` writes `<folder>/team.yaml` (first line

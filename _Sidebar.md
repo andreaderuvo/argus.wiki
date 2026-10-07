@@ -19,6 +19,7 @@
 - [What each agent can do](Agents)
 - [Keyboard shortcuts](Keyboard)
 - [On a phone](On-a-phone)
+- [What an agent can do](What-an-agent-can-do)
 - [An agent driving Argus](An-agent-driving-Argus)
 - [The Argus plugin](The-Argus-plugin)
 - [Orchestrating several agents](Orchestrating-several-agents)
