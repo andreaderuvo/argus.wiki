@@ -178,7 +178,7 @@ all — a cron job, a Makefile, another machine that can reach Argus.
 
 - the window that rang is **outlined**, green for *finished* and amber for *waiting*
 - the tab of the desk holding it gets a **mark**, so it is visible from another desk
-- a **message** you can tap to jump straight to that session
+- a **message** in the bottom-right corner you can tap to jump straight to that session (a question waits there with its answers instead)
 - **two short tones**, switchable off in Settings
 - a **notification from the browser**, if you have allowed it
 - with **ntfy** configured, a notification on your phone, even with every browser shut:
@@ -190,6 +190,19 @@ have seen it and nothing needs doing, **Got it, all** in the tab strip sets ever
 aside at once, or **Got it** on the desk card (see
 [Desks and windows](Desks-and-windows)) sets that wait aside on every device until the agent
 has worked and stopped again.
+
+## The corner: messages and questions
+
+Everything Argus tells you on screen arrives in the **bottom-right corner** (across the bottom on a
+phone), **stacked** — newest at the bottom, each one whole, never cut. A message **fades** after
+the time set in *Settings → Interruptions → How long they stay*: **3 seconds** by default, or 5,
+10, 20, *by their length*, or *until I close them*. The pointer on one holds it; **✕** closes it.
+*Notifications on screen* off keeps only the ones saying something failed.
+
+A **question** — an agent's `ask`, or its request for your OK with **Do it / No** — is a card in
+the same corner that **does not fade**: it waits with its answers until you answer, here or on
+any other device, and is back after a reload while it is still open. ✕ only hides it on this page;
+it stays in *While you were away*.
 
 ## Choosing which sessions ring
 

@@ -6,7 +6,7 @@ instead. It assumes the [Argus plugin](The-Argus-plugin) (or `argus-mcp`, or `ar
 shell): the tools named here are what the agent uses.
 
 **✅ by itself** — the agent's key allows it. **👆 with your OK** — the agent *requests* it; you get
-the question with **Do it / No** — a bell (on the phone too), and a line over every desk that stays
+the question with **Do it / No** — a bell (on the phone too), and a card in the bottom-right corner, on every screen, that stays
 until you answer; on Do it Argus does it, through the same checks as when you do it. Nothing happens
 before your tap: a team asked for in a desk is started — and its desk made — only on Do it. **❌ no** — not through Argus, on purpose.
 
