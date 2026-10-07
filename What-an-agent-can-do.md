@@ -43,6 +43,7 @@ before your tap: a team asked for in a desk is started — and its desk made —
 | "make me a team that …" | ✅ | `team_check`, `team_propose` | written, checked, left in the folder as `team.yaml`; waits over your desk and in Team. See [Asking an agent to design one](Teams#asking-an-agent-to-design-one) |
 | "start the team Kraken paper in the desk Trading" | 👆 | `request` `start_team` | a proposal, one of your models, a template or the folder's team.yaml, by name; the question says the folder, the goal, which agent runs each step and what they may do |
 | "continue / pause the team" | 👆 | `request` `team_go` / `team_pause` | |
+| "reset the team" / "restart it from scratch" | 👆 | `request` `team_reset` / `team_restart` | deletes what its `reset:` declares — the question lists the files; restart also reads its team file again and starts from round 1. Always asked. See [Pause, Stop, Reset, Restart](Teams#pause-stop-reset-restart) |
 | "stop the team (and close its sessions)" | 👆 | `request` `team_stop` (`kill`) | the log, the files and the worktrees stay |
 | in a team: "what is my task?" / "I'm done" | ✅ | `team_task`, `team_done` | the agent's own turn — see [How an agent reports its turn](Teams#how-an-agent-reports-its-turn) |
 | "change the running team's graph" | ❌ | — | for nobody: stop it and start the changed one |

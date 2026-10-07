@@ -470,6 +470,9 @@ services.</sub>
 - **An agent can design one**: asked "make me a team that…", it writes it (the plugin's
   `argus-team-author` skill), checks it (`team_check`) and proposes it (`team_propose`): a
   `team.yaml` in the project and a bell; your tap opens Team on it. Only you start it.
+- **Pause, Stop, Reset, Restart** — and *what "from clean" means* declared in the team file
+  (`reset:` — the files that are a run's state, a command, the log archived): Restart stops, resets,
+  reads the file again and starts from round 1, after showing the exact list.
 - **Packs**: roles and models in one JSON or YAML file — examples ship, yours import, export and
   come back out cleanly (*Remove a pack…*). Never a default.
 - **Your own roles and models**: a role is a name and a duty in your words, saved and offered

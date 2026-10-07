@@ -107,7 +107,10 @@ graph?, path, agents: {step: {launcher, options, worktree}}, check, checks: {ste
 max_rounds, ws}` starts the agents and the team. `graph` is `{nodes: [{id, kind: agent|check|join|end,
 role, judge, duty, of, command}], edges: [{from, to, when}], start: [ids]}`; left out, the
 template's is used; `POST /api/teams/{id}/go|pause|stop` (stop with `{kill: true}` also ends the
-team's sessions → `{team, ended}`); `DELETE /api/teams/{id}` forgets a finished one. The config's
+team's sessions → `{team, ended}`); `GET /api/teams/{id}/reset` → `{folder, files, run, log,
+declared, file}`, what a reset would do, resolved; `POST /api/teams/{id}/reset` (a stopped team;
+409 otherwise) → `{team, deleted, log, ran}`; `POST /api/teams/{id}/restart` → the new start, with
+`reset` and `ended` — same id, the team file read again; `DELETE /api/teams/{id}` forgets a finished one. The config's
 or a device's token, and `--allow-write`; never an agent's key by itself (it may request it).
 
 A team as text, both ways: `POST /api/teams/yaml` and `POST /api/teams/mermaid` take `{text}` and

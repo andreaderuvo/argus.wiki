@@ -26,6 +26,7 @@ part of it.
 - [Asking an agent to design one](#asking-an-agent-to-design-one) — it writes, checks and proposes; you start
 - [Roles, models and packs](#roles-models-and-packs)
 - [Watching it](#watching-it)
+- [Pause, Stop, Reset, Restart](#pause-stop-reset-restart) — and what "from clean" means for your team
 - [When something is stuck](#when-something-is-stuck)
 - [Questions](#questions)
 
@@ -263,7 +264,7 @@ flow:
 ```
 
 **Keys.** Top level: `name`, `goal`, `gate` (ask, auto, goal), `rounds` (1–30), `permissions`
-(ask, edit, everything), `start`, `steps`, `flow`. A step: `role`, `judge`, `duty`, `worktree`,
+(ask, edit, everything), `start`, `steps`, `flow`, `reset` ([what "from clean" means](#pause-stop-reset-restart)). A step: `role`, `judge`, `duty`, `worktree`,
 `reads`; a check: `check` (its command) and `of`; a join: `join: true`. Flow: `a -> b`,
 `a -> b, c` (parallel), `… if PASS`, `if OK, REDO`… — fan-in is one line per arrow (`a -> j`,
 `b -> j`). Besides `team.yaml`, Argus reads `team.yml` and `.argus/team.yaml`.
@@ -349,9 +350,51 @@ line per team says the same, with **Graph** to bring the window back. When the t
 the line turns amber and the bell rings with the reason.
 
 **Stop** asks whether to end the team's sessions too — its agents and its checks, with what runs in
-them. The log, the files and any worktree stay.
+them. The log, the files and any worktree stay. **Restart** and **Reset** are the next section.
 
 From an agent, or a script: `team_task` / `teams` (MCP), `argus-say teams`, `GET /api/teams`.
+
+## Pause, Stop, Reset, Restart
+
+Four things you can do to a team, each with one meaning:
+
+| | What it does | Its files | Its sessions |
+|---|---|---|---|
+| **Pause** | the turn under way finishes, then nothing new starts; **Continue** goes on from there | kept | kept |
+| **Stop** | the team ends | kept | kept, or ended if you tick the box |
+| **Reset** | on a stopped or finished team: carries out its `reset:` | as `reset:` says | kept |
+| **Restart** | Stop, then Reset, then **its team file read again**, then round 1 with new agents | as `reset:` says | the agents' and checks' end, and start again fresh |
+
+**What "from clean" means is declared by the team**, once, in its file — because only the team
+knows which of its files are *a run's state* (a ledger, positions, a journal, a cache) and which are
+its code and its data:
+
+```yaml
+reset:
+  files: [ledger.csv, JOURNAL.md, "state/*.json"]   # paths or globs, inside the team's folder
+  run: python3 reset_paper.py                        # optional: a command, run in the folder afterwards
+  log: archive                                       # TEAM.argus.md: archive (default) | keep | clear
+```
+
+- **Nothing is touched before you press.** Reset and Restart first show the exact list — the globs
+  already resolved: `state/*.json` → `state/a.json`, `state/b.json` — the command, and what becomes
+  of the log.
+- **Only inside the team's folder.** Absolute paths and `..` are refused when the file is read; a
+  symlink pointing out of the folder is skipped; `.git`, `team.yaml` (`team.yml`, `.argus/`) and the
+  log are never deleted by a glob. Only files: folders stay, emptied.
+- **The log is archived by default** — `TEAM.argus.20261007-153000.md` beside the new one — so the
+  story of every run is kept. `keep` leaves it growing; `clear` deletes it.
+- **`run`** runs in the team's folder in a login shell, after the deletions, for at most ten
+  minutes; its exit code goes in the team's story.
+- **No `reset:`** — Reset deletes nothing and only archives the log. A team that does not declare it
+  never loses a file by accident.
+- **Restart keeps the team**: the same id and name, the same launchers and options, the same desk
+  — the window watching it goes on watching it — and it reads **the team file again** when the team
+  came from one (a `team.yaml`, a proposal), so it is how an edited `team.yaml` takes effect. A step
+  the new file adds gets the launcher of the first agent. A team started from a template or a card
+  of yours restarts with the same graph.
+- **From an agent**: `request` `team_reset` or `team_restart` — always put to you as Do it / No, with
+  the list of files, whatever `agents_without_asking` says.
 
 ## When something is stuck
 
@@ -372,8 +415,9 @@ From an agent, or a script: `team_task` / `teams` (MCP), `argus-say teams`, `GET
 **I changed team.yaml while the team runs. What happens?** Nothing, to that team. Start takes a copy
 of the team — steps, arrows, roles, duties, the check's command, the rounds — and the director
 follows that copy to the end; it never reads the file again. The change shows the next time Team
-is opened on that folder, as its card. To make it count: **Stop** (leave its sessions open if you
-like), open Team on the folder, **Start** — the log stays, so the new run knows what happened. A
+is opened on that folder, as its card. To make it count: **Restart** — it reads the file again
+(see [Pause, Stop, Reset, Restart](#pause-stop-reset-restart)); or Stop, open Team on the folder,
+Start. A
 file the agents read by themselves (a `RULES.md` their duty names) is different: they see an edit
 at their next turn, if their duty says to read it every turn.
 
@@ -405,7 +449,7 @@ log of turns is `TEAM.argus.md` in the team's folder.
 The language is small enough that it gets it right, and `team_check` tells it when it does not.
 
 The API: `GET /api/teams`, `GET /api/teams/suggest?path=&goal=`, `POST /api/teams`,
-`POST /api/teams/{id}/go|pause|stop`, `DELETE /api/teams/{id}`, `POST /api/teams/yaml`,
+`POST /api/teams/{id}/go|pause|stop|reset|restart`, `GET /api/teams/{id}/reset` (the plan), `DELETE /api/teams/{id}`, `POST /api/teams/yaml`,
 `POST /api/teams/mermaid`, and for agents `GET /api/teams/task`, `POST /api/teams/done`,
 `GET /api/teams/expecting`, `POST /api/teams/check`, `POST /api/teams/propose`; packs:
 `GET /api/teams/packs`, `POST /api/teams/pack`; proposals: `DELETE /api/teams/proposals?folder=`;
