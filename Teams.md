@@ -266,6 +266,26 @@ flow:
   - tests -> fixer if FAIL
 ```
 
+**Checked while you type.** A team file has a JSON Schema,
+[`team.schema.json`](https://andreaderuvo.github.io/argus/team.schema.json) (in the repository as
+`docs/team.schema.json`, and served by your own Argus at `/team.schema.json`). Every `team.yaml`
+Argus writes starts with the line that points an editor at it:
+
+```yaml
+# yaml-language-server: $schema=https://andreaderuvo.github.io/argus/team.schema.json
+```
+
+With it, VS Code (the *YAML* extension by Red Hat), Neovim, JetBrains — anything speaking
+yaml-language-server — underlines a wrong key as you type (`judges:` → *did you mean `judge:`*), a
+value that is not allowed (`gate: maybe`), a step name with capitals, an arrow that is not one,
+a `reset.files` path outside the folder; it completes keys and shows what each one means. Add the
+line by hand to a file you wrote yourself.
+
+The schema checks the **shape**. What only the whole team can tell — an arrow to a step that is not
+there, a step that would restart itself for ever, an arrow on a result its step never gives — is
+checked by Argus when it reads the file: **Edit as text** and an agent's `team_check` say both,
+the schema's points included (they carry the word *schema*).
+
 **Keys.** Top level: `name`, `goal`, `gate` (ask, auto, goal), `rounds` (1–30), `permissions`
 (ask, edit, everything), `start`, `steps`, `flow`, `reset` ([what "from clean" means](#pause-stop-reset-restart)). A step: `role`, `judge`, `duty`, `worktree`,
 `reads`; a check: `check` (its command) and `of`; a join: `join: true`. Flow: `a -> b`,
