@@ -136,4 +136,7 @@ opened the link. A QR code, though, is usually opened by whatever read it — Go
 camera of a Samsung or a Xiaomi, a chat app — in a browser of *its own*, which keeps nothing for
 Chrome or Safari. Argus notices that and says so, once per visit, with **Open in Chrome** (Android)
 and **Copy the link** (anywhere): open it there once and it stays remembered. Use the same address
-each time too — an IP and a hostname are two different sites to a browser.
+each time too — an IP, a short name and a full name are three different sites to a browser,
+each remembering the token on its own. That is why the QR code is drawn for one address only
+(`address` in the config, else the machine's full name; the others are folded under it), and why
+Argus, opened at another, offers to move you there.

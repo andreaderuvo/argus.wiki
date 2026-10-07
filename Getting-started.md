@@ -135,7 +135,7 @@ fails if a flag ever ships without its sentence. The same list, to read here:
 | `--mounts` | add every real filesystem on the machine to the browsable roots |
 | `--drop-keep-days N` | delete files in the drop folder after N days, swept at startup and once a day. 0, the default, keeps them for ever |
 | `--print-url` | print the URL with the token and exit |
-| `--qr` | print a QR code of the URL for every address this machine answers on, and exit |
+| `--qr` | print a QR code of the URL at the address to use (`address`, else the machine's full name), and exit; `--qr all` for every address it answers on |
 
 ## Requirements
 
@@ -160,6 +160,7 @@ Everything is a key in `~/.config/argus/config.yaml`. A few also have a flag for
 | `roots` | `~` | the only paths that can be read at all |
 | `allow_write` | `false` | rename, move, delete, upload, save |
 | `allow_proxy` | `false` | reverse-proxy a loopback port |
+| `address` | the machine's full name | the one address other devices use: the QR code, the banner, and the invite to move there when Argus is opened at another. A browser remembers the token per address, so the IP, the short name and the full name would each ask for it |
 | `include_mounts` | `false` | add every mount point to the roots |
 | `launchers` | Claude Code, Codex, Gemini, a shell | what *Start something here* may start: a name and a shell line each. Yours replaces the shipped list — see [Starting an agent](Starting-an-agent) |
 | `agents` | none | keys for the agents running here: a name and a token each, able to do [five things](An-agent-driving-Argus) and nothing else |

@@ -12,7 +12,8 @@ The token is kept by the browser that opened the link (localStorage, and a cooki
 so even a cleared page gets it back). Asked again means a *different* browser: the scanner's
 embedded one — open the link in Chrome or Safari once; Argus offers the button when it sees it is
 in one — or a different address (the IP one day, the hostname the next), which a browser treats as
-another site. Safari also clears a site's storage after seven days without a visit; the server's
+another site. Argus offers one QR code, at the address to use (`address` in the config, else the
+machine's full name), and when it is opened at another it offers to move there, token included. Safari also clears a site's storage after seven days without a visit; the server's
 cookie covers that.
 
 ## Words repeat themselves when I type on a phone
