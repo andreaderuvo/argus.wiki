@@ -22,6 +22,7 @@ part of it.
 - [How an agent reports its turn](#how-an-agent-reports-its-turn) — the Argus tools, the shell, the file
 - [The shapes that ship](#the-shapes-that-ship)
 - [Drawing your own](#drawing-your-own) — clicks, Mermaid, YAML
+- [Asking an agent to design one](#asking-an-agent-to-design-one) — it writes, checks and proposes; you start
 - [Roles, models and packs](#roles-models-and-packs)
 - [Watching it](#watching-it)
 - [When something is stuck](#when-something-is-stuck)
@@ -241,6 +242,49 @@ Argus checks any graph before starting it — an arrow to a step that is not the
 start itself for ever, a join nothing leads into, no start, more than 12 steps or 8 agents — and
 says what is wrong.
 
+## Asking an agent to design one
+
+You can ask an agent for the team itself, in words: *"make me a team that speeds up the parser:
+someone who tries ideas, the benchmark as the check, a reviewer who keeps the faster one"*. With
+the [Argus plugin](The-Argus-plugin) it knows how, and it goes like this:
+
+```mermaid
+sequenceDiagram
+  participant You
+  participant A as the agent
+  participant Argus
+  You->>A: "make me a team that…"
+  Note over A: writes it — Mermaid or YAML<br/>(the argus-team-author skill)
+  A->>Argus: team_check(text)
+  Argus-->>A: "line 4: 'maybe' is not a condition"
+  A->>Argus: team_check(fixed text)
+  Argus-->>A: OK — 2 agents, 1 check, judged by rev, starts at quant
+  A->>Argus: team_propose(text, folder)
+  Argus->>Argus: writes <folder>/team.yaml
+  Argus-->>You: bell: "proposes a team: Faster parser — …"
+  You->>Argus: tap → Team opens on that folder, the team chosen
+  You->>Argus: look, change, Start
+```
+
+1. **It writes the team** in the [same language](#drawing-your-own) you would — a Mermaid flowchart
+   (with `%% name:` and `%% goal:` comments) or YAML. The plugin's **`argus-team-author`** skill
+   teaches it: the shapes, the arrows, the roles, the rules Argus checks, and what makes a good
+   team (let a command decide, one judge, worktrees for parallel executors, small).
+2. **It checks it** with the tool **`team_check`**: *OK* with a one-line summary — agents, checks,
+   who judges, where it starts — or the line that is wrong. It fixes and checks again. Nothing is
+   started or written.
+3. **It proposes it** with **`team_propose`** and the project's folder. Argus checks it once more,
+   writes it as **`team.yaml`** in that folder — the first line says who proposed it — and rings
+   you. **Tap the bell** (or open Team and choose the folder): the sheet opens on that folder with
+   the proposed team chosen, its goal filled in.
+4. **You start it** — or change it first, or ignore it. An agent never starts a team: a team writes
+   files and runs a command, and that stays your decision, as *everything, no questions* does.
+
+A `team.yaml` you wrote yourself is never overwritten: the proposal is refused and the agent is
+told to ask you. One an agent proposed earlier is replaced (version 2). Delete the first line and
+the file is yours. From a shell, the same as tools: `argus-say team-check team.mmd` and
+`argus-say team-propose team.mmd --in ~/work/parser`.
+
 ## Roles, models and packs
 
 - **A role of your own**: write a step's duty, then **Save as a role of mine** — the name, the duty
@@ -297,9 +341,12 @@ left it, and the bell (and ntfy, if you set it up) tells you when it needs you.
 
 **What may a team do?** Only with the full token and `--allow-write`: it writes a log into the
 project, can make worktrees, and its check is a command line. An agent's key cannot start one, but
-can read its task and report its turn.
+can read its task, report its turn, and check and propose a team for you to start.
+
+**Can an agent write a team?** Yes — see [Asking an agent to design one](#asking-an-agent-to-design-one).
+The language is small enough that it gets it right, and `team_check` tells it when it does not.
 
 The API: `GET /api/teams`, `GET /api/teams/suggest?path=&goal=`, `POST /api/teams`,
 `POST /api/teams/{id}/go|pause|stop`, `DELETE /api/teams/{id}`, `POST /api/teams/yaml`,
 `POST /api/teams/mermaid`, and for agents `GET /api/teams/task`, `POST /api/teams/done`,
-`GET /api/teams/expecting`. See [The API](The-API).
+`GET /api/teams/expecting`, `POST /api/teams/check`, `POST /api/teams/propose`. See [The API](The-API).

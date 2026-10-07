@@ -65,7 +65,8 @@ Argus prompts each in turn, runs your tests or benchmark between turns, and stop
 it to: at every round, at the first trouble, or at the goal, with a limit on rounds either way.
 It works with any agent; with the [Argus plugin](The-Argus-plugin) installed, each agent reports
 its turn through a tool and is sent back if it stops without doing so. A team can also be written
-as a Mermaid flowchart. See [Teams](Teams). (The older **Two agents** button is
+as a Mermaid flowchart — or you can ask an agent to design it: it writes it, checks it and
+proposes it, and you start it. See [Teams](Teams). (The older **Two agents** button is
 gone; [its page](Two-agents) remains for pairs started with it.)
 
 ## Can a prompt press Enter for me?

@@ -106,7 +106,14 @@ last_check, statuses}`, or `{none, why}` outside a team; `POST /api/teams/done` 
 status?, details?}` reports a turn and answers `{recorded, team, you, round, status}` — or 409 with
 the reason (not its turn, already reported, a judge without a verdict); `GET
 /api/teams/expecting?session=` → `{expecting, reason}`, true while the agent in that session has a
-turn it has not reported, at most twice per turn: the plugin's Stop guard. See [Teams](Teams).
+turn it has not reported, at most twice per turn: the plugin's Stop guard.
+
+**For an agent designing a team** (agent key too): `POST /api/teams/check` `{text}` (Mermaid or
+YAML) → always 200, `{ok: true, format, name, goal?, summary, graph}` or `{ok: false, error}`;
+`POST /api/teams/propose` `{text, folder, session?}` writes `<folder>/team.yaml` (first line
+`# proposed by <session> through Argus`) and rings with `team_proposal: {folder, name, file}` on
+the bell — 400 not a team, 403 outside the roots or a read-only server, 409 when the folder's
+`team.yaml` is the person's own. Neither starts anything. See [Teams](Teams).
 
 ## After a reboot
 

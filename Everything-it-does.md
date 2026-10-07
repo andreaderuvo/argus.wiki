@@ -456,6 +456,9 @@ services.</sub>
   REDO*…). Click a step to change its role, its duty, its arrows, or add one after it or beside
   it — or **write it as a Mermaid flowchart**, drawn beside the text as you type, or as YAML.
   Argus checks the graph before it starts.
+- **An agent can design one**: asked "make me a team that…", it writes it (the plugin's
+  `argus-team-author` skill), checks it (`team_check`) and proposes it (`team_propose`): a
+  `team.yaml` in the project and a bell; your tap opens Team on it. Only you start it.
 - **Your own roles and models**: a role is a name and a duty in your words, saved and offered
   again; **Save as my model** keeps a shape as a card next to the templates.
 - **A worktree per parallel branch**, in a git repository, so two executors try two ideas
@@ -482,7 +485,7 @@ for pairs started with it.
   you, naming what it wants to run. See [The Argus plugin](The-Argus-plugin).
 - **`argus-mcp`**: Argus as tools the agent sees for itself — `who`, `ring`, `ask` (a question
   on your phone, and it waits for the tap), `relay`, `open_desk`, `rename_desk`, `launchers`,
-  `start_agent`, `teams`, `team_task`, `team_done`, `todos`, `todo_set`, `todo_add`, `worktree`,
+  `start_agent`, `teams`, `team_task`, `team_done`, `team_check`, `team_propose`, `todos`, `todo_set`, `todo_add`, `worktree`,
   `prompts`. The plugin registers it; without the plugin,
   `claude mcp add argus -- argus-mcp`.
 - **Desks by name, from an agent**: "open a desk called pippo with a Codex and a Claude in it"

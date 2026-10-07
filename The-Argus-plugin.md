@@ -30,6 +30,7 @@ Say it in your own words to Claude or Codex; it picks the tool from what you ask
 | "ring me when you're done" | one bell, with what happened | `ring` |
 | "how is the team doing?" | round, whose turn, the last check | `teams` |
 | *(in a team, by itself)* "what is my task?" / "I'm done" | reads its task; reports its turn with a summary and a verdict | `team_task`, `team_done` |
+| "make me a team that speeds up the parser, with a reviewer" | writes the team, checks it, writes it as `team.yaml` and rings you — you start it | `team_check`, `team_propose` |
 | "use my Referee prompt" | your prompt library, read from Argus | `prompts` |
 | "make me a worktree on branch x" | a second checkout, inside the folders Argus serves | `worktree` |
 
@@ -42,6 +43,12 @@ protocol in every prompt: the **`argus-team` skill** (the protocol in one page: 
 one turn, report it, stop), the tools **`team_task`** and **`team_done`**, and the **Stop guard** —
 an agent that tries to stop with its turn unreported is sent back to report it, twice at most. See
 [Teams](Teams#how-an-agent-reports-its-turn).
+
+**Designing a team** is the other skill, **`argus-team-author`**: the team language (Mermaid and
+YAML), the rules Argus checks and what makes a good team, with examples — so "make me a team
+that…" works without pasting the documentation. With `team_check` and `team_propose` the agent
+writes it, checks it and leaves it for you to start. See
+[Asking an agent to design one](Teams#asking-an-agent-to-design-one).
 
 What it cannot do, on purpose: answer a question meant for you, start an agent that asks nobody
 anything (`--dangerously-skip-permissions`), start, pause or stop a team, remove a desk or anything
@@ -125,7 +132,8 @@ harm: the two rings of one turn are folded into one.
 `plugin/` in the repository: `.claude-plugin/plugin.json`, `hooks/hooks.json` (hooks calling
 `argus-bell` with `start`, `done` or `asking`, and on Stop `argus-stop` — the team guard, which
 otherwise rings as `argus-bell done` does), `.mcp.json` (the `argus-mcp` server),
-`skills/argus-team/SKILL.md`, `gemini-extension.json`, and `bin/` — copies of `tools/argus-bell`,
+`skills/argus-team/SKILL.md` and `skills/argus-team-author/SKILL.md` (its examples are checked by
+the tests), `gemini-extension.json`, and `bin/` — copies of `tools/argus-bell`,
 `argus_client.py` and `argus_mcp.py`, kept identical by the tests.
 
 **Where it finds Argus**: `~/.config/argus/config.yaml` — its `listen` port and, when `tls_cert` is

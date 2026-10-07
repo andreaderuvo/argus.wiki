@@ -39,6 +39,7 @@ What it may do, by what it is for (`AGENT_ROUTES` in `app/auth.py` is the list):
 | show an orchestration | `GET` and `POST /api/runs` — the noticeboard a watched run draws on |
 | know where a team is | `GET /api/teams` — read only; starting, pausing and stopping stay with you |
 | take part in a team | `GET /api/teams/task`, `POST /api/teams/done`, `GET /api/teams/expecting` — its own task and its own report, nothing else |
+| design a team | `POST /api/teams/check` (read only) and `POST /api/teams/propose` — a `team.yaml` in a folder, and a bell; never a team started |
 
 And what it may not: read, write or delete a single file; kill or rename a session; proxy a
 port; start, pause or stop a team; answer a question; mint or revoke a token, empty the
@@ -125,6 +126,8 @@ argus-say relay reviewer "the diff is on main, tell me what is wrong with it" --
 argus-say ring "stuck on the credentials"
 argus-say task                                    # in a team: my task, as JSON
 argus-say turn --status OK "kept it; next: the index"   # in a team: my turn, reported
+argus-say team-check team.mmd                     # a team I wrote: does it check?
+argus-say team-propose team.mmd --in ~/work/api   # …then offer it to the person
 argus-say start "Claude Code" --name fix-42 --in ~/work/api \
           --worktree fix-42 --prompt "read the failing test and fix it"
 ```
@@ -196,6 +199,8 @@ gemini mcp add argus argus-mcp             # Gemini CLI
 | `teams` | the [teams](Teams) Argus is directing: round, whose turn, the last check |
 | `team_task` | in a team: its task — goal, role and duty, round, whether it is its turn, what came before, the last check |
 | `team_done` | in a team: reports its turn — a summary, and OK / REDO / DONE / BLOCKED if it judges |
+| `team_check` | checks a team it wrote (Mermaid or YAML): OK with a summary, or the line that is wrong |
+| `team_propose` | proposes it: written as `team.yaml` in the folder, and you are rung — you start it |
 | `worktree` | a second checkout on its own branch |
 | `prompts` | your prompt library |
 
@@ -203,7 +208,8 @@ Nothing here is new power: each tool is a route the agent key already opens, thr
 `argus_client`, with the same brakes. Two refusals are on purpose. An agent cannot **answer** a
 question (the value of asking is that a person did), and it cannot start another agent with
 *everything, no questions* (`--dangerously-skip-permissions` and the like): the agent key gets a
-403 saying that choice is yours. Teams are read only, bar an agent's own task and its own report. Standard library, stdio, no SDK; checked
+403 saying that choice is yours. Teams are read only, bar an agent's own task and its own report,
+and a team it proposes — written for you to start, never started. Standard library, stdio, no SDK; checked
 against a real `claude -p` calling `who`, `relay` and `ring`.
 
 ## The brakes, and what they are not
