@@ -58,6 +58,9 @@ a = Argus(base="http://…", token="…")   # or say so yourself
 | `a.prompts()` | the prompt library alone, or `[]` if no browser has synced yet |
 | `a.desk(name, folder=None, show=True, rename=None)` | the desk called `name`, made empty if there is none, and switched to in every open page; `launch(..., desk="name")` then puts windows in it. `rename="Desk 11"` gives that desk the name `name` instead |
 | `a.team_task(session="")` | this agent's task in its team — goal, role, duty, round, whether it is its turn, what the steps before it said last, the last check. `session` defaults to the tmux session it runs in |
+| `a.actions()` | what this key cannot do but may request: `{action, what, asks}` each |
+| `a.request(action, args=None, why="", wait=300, session="")` | ask the person to have one done — they tap Do it / No, Argus does it; returns `{id, state, text, result?, error?}`. See [What an agent can do](What-an-agent-can-do) |
+| `a.request_status(ident, wait=0)` | where a request stands: asked, doing, done, refused, failed, unanswered |
 | `a.team_check(text)` | check a team written as Mermaid or YAML: `{ok, format, name, summary, graph}` or `{ok: False, error}` naming the line. Starts nothing |
 | `a.team_propose(text, folder, session="")` | propose a team to the person: checked, written as `<folder>/team.yaml`, and a bell whose tap opens Team on it. Starting it is theirs |
 | `a.team_done(summary, status="", details="", session="")` | report this agent's turn; a judge adds OK, REDO, DONE or BLOCKED. Argus checks it and writes the turn into the team's log; refused when it is not its turn or it already reported |
