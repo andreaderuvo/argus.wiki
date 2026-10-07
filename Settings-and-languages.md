@@ -36,7 +36,7 @@ built:
 | | |
 |---|---|
 | **Go to** | the keyboard list, the tmux configuration, prompts and placeholders, the QR code for another device, the live API, installing it on this device (until it is installed), and the language. Not settings — doors. They are first because three of them are why people open this screen. |
-| **Look** | the theme, and *Bar along the bottom* — whether a phone gets one. |
+| **Look** | *Name in the browser tab* — "Argus · GPU", to tell several Argus apart (kept on the machine, so every device opening it shows the same), the theme, and *Bar along the bottom* — whether a phone gets one. |
 | **Files** | hidden files, the sidebar, split panes, tree view, whether a file opened from a desk stays in the desk, and *Keep dropped files for* (only with `--allow-write` and a `drop_dir`). |
 | **Documents** | *Wrap long lines*, *Line numbers*, which viewer each extension gets, *PDF viewer* (built in or the browser's), *Diagram colours* (auto, colourful, forest, flat), and *How a PDF opens* (whole page, page width, as it comes). |
 | **Interruptions** | the sound, *Notifications on screen* (on; off keeps only failures), *How long they stay* (3 s by default, 5, 10, 20, by their length, until I close them), *Desktop notifications* (over HTTPS only), *Let your agents ring* (wires their hooks), and *The Argus plugin in Claude Code / Codex* — installed or not, which version, **Install** / **Update**, the sessions still on an older plugin and *Reload in N waiting*. |

@@ -366,7 +366,7 @@ the file is yours. From a shell, the same as tools: `argus-say team-check team.m
 
 **The team is a window of the desk**, opened with it: its graph, large and live — a pulse while an
 agent works, amber when it has stopped — the round, the last check (PASS/FAIL and how long),
-**Continue** ▶, **Pause** ⏸ (the turn under way finishes; nothing new starts), **Stop** ■, **Restart**, **Reset**, **Log**
+**Continue** ▶, **Pause** ⏸ (the turn under way finishes; nothing new starts), **Stop** ■, **Restart**, **Reset**, **Log**, **Goal** (the goal, whole, to read again)
 (opened beside) and **Story**, newest first, filling the window under the graph and keeping your
 place as it grows. Over the desk a one-row
 line per team says the same, with **Graph** to bring the window back. When the team needs you,
