@@ -115,6 +115,15 @@ toolbar on a 390px phone against 802px before any of it.
 
 ## Windows
 
+- **Pin a window where you put it.** The pin in its title bar: a pinned window is left alone by
+  **Grid**, **Columns** and **Rows**, which lay the others out in the room it leaves — put a log
+  along the bottom, pin it, press Columns, and the terminals share the space above it. Its title
+  bar is underlined while pinned; press the pin again to let it go. Kept with the desk.
+- **Close the windows of ended sessions at once.** A window whose session has ended says *gone*;
+  while there are any, the toolbar shows **Close N gone**, which closes them all (only windows —
+  the sessions are already gone). An agent can do the same: `close_gone_windows`, or
+  `argus-say close-gone [--desk NAME]`.
+
 - **Also →: the prompt you are writing, to another agent as well.** While you type into an agent
   with other agents on the desk, a small button at the foot of its window offers the next one
   (▾ for another). Press it and the line goes there

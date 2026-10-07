@@ -128,3 +128,10 @@ original keys back* undoes the lot.
 
 Your choices are kept with your other preferences on the server, so every device you open
 Argus on gets the same keys.
+
+## In a file listing
+
+Not on the list above, because they belong to the listing you last touched rather than to the
+app: **Delete** deletes the files chosen (one question), **Ctrl+A** chooses them all, **Escape**
+lets go, **Ctrl/⌘+click** and **Shift+click** choose. They do nothing while you are typing, in a
+terminal, or with a dialog open. See [Files](Files#choosing-several-like-a-file-manager).

@@ -96,6 +96,9 @@ Everything else is under **More**, and good as suggested:
   Whatever you chose, BLOCKED (from anyone) stops it and asks you, and so does a verdict with no
   arrow drawn for it.
 - **At most, rounds**, and the buttons for files and packs (below).
+- **Arrange the desk** — as a grid (the default), in columns, in rows, or leave it as it is: how
+  the team's windows are laid out when it starts and each time one of its agents arrives, so they
+  sit side by side instead of one on top of the other. A pinned window stays where you put it.
 
 More opens by itself when something in it needs you — no agent among your launchers, or a start
 that was refused.
@@ -343,7 +346,7 @@ the file is yours. From a shell, the same as tools: `argus-say team-check team.m
 
 **The team is a window of the desk**, opened with it: its graph, large and live — a pulse while an
 agent works, amber when it has stopped — the round, the last check (PASS/FAIL and how long),
-**Continue**, **Pause** (the turn under way finishes; nothing new starts), **Stop**, **Log**
+**Continue** ▶, **Pause** ⏸ (the turn under way finishes; nothing new starts), **Stop** ■, **Restart**, **Reset**, **Log**
 (opened beside) and **Story**, newest first, filling the window under the graph and keeping your
 place as it grows. Over the desk a one-row
 line per team says the same, with **Graph** to bring the window back. When the team needs you,

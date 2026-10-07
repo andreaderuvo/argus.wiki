@@ -266,6 +266,8 @@ services.</sub>
 
 ### Files
 
+- **A file manager's gestures**: Ctrl/Shift+click and a dashed box to choose several, a bar of what
+  to do to them, the Delete key, and a right-click menu beside the file.
 - Browse and search, always; rename, move, copy, delete, upload (drag and drop), make folders
   only with `allow_write` (off by default).
 - **Paste a screenshot straight into a folder.** Ctrl+V in a listing writes the clipboard

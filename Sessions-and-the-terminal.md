@@ -18,6 +18,13 @@ poll of `capture-pane`, so full-screen programs, colour and mouse mode all work.
   than as an anonymous number on the System screen. It costs one `list-panes` and one
   `ps` for the whole server, not per session, and it is only read when this screen opens.
 
+## A team's sessions
+
+A session that belongs to a team carries the team's name as a badge on its row in **Sessions**. Above
+the list, **Teams:** has a button per team (with how many sessions it has here): pressed, the list
+shows that team's sessions alone, **all ticked** — ready for *End N selected*; pressed again,
+everything comes back.
+
 ## Working, or waiting for you
 
 Every session with an agent in it says which: **working** while the agent is at it, **waiting for

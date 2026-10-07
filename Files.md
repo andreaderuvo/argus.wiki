@@ -37,6 +37,23 @@ started with `--allow-write`.
   something actually changed. Trees are left to the ↻ button — re-running one would close
   every branch you had opened.
 
+## Choosing several, like a file manager
+
+- **Ctrl+click** (⌘ on a Mac) adds a file to the selection or takes it away; **Shift+click** takes
+  the range from the last one; **dragging on empty space** in the listing — under the rows — draws
+  a dashed box and takes everything it touches (Ctrl held: added to what was chosen);
+  **Ctrl+A** takes them all; **Escape**, or a plain click, lets go. A plain click still opens, as
+  always.
+- With something chosen, a **bar over the listing** says how many and offers **Move N to…**,
+  **Copy N to…** (the other pane prefilled), **Copy their paths**, **Download N** (files) and
+  **Delete N…**.
+- **The Delete key** deletes the selection — one question naming them; a second one, once, if
+  folders among them are not empty. Not while you are typing, in a terminal or a dialog.
+- **A right-click** (a long press on a touch screen) opens the actions **beside the file**, as a
+  menu where the pointer is — Open in a window, Download, Copy path, Rename, Move, Copy, Upload
+  here, favourites, Delete. On a file that is part of the selection, the menu is the selection's.
+  On a phone it is the sheet, whose rows a thumb can hit.
+
 ## Changing things
 
 Rename, move, copy, delete, new folder, upload. Nothing is ever overwritten silently: a
