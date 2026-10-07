@@ -115,7 +115,7 @@ Agents working on one goal in turns, directed by the server: whose turn it is, t
 | POST | `/api/teams/yaml` | Read a team written as YAML — `{text}` → `{name, graph, gate?, rounds?, goal?}`, or 400 saying which line is wrong. `{graph, name}` the other way → `{text}`, a team file to keep in the project. |  |
 | DELETE | `/api/teams/{team_id}` | Forget a finished team |  |
 | GET | `/api/teams/{team_id}/reset` | What a reset of this team would do — `{folder, files, run, log, declared}` — the files a reset (or a restart) would delete, resolved from the team's `reset:` globs, the command it would run and what becomes of the log. What the person confirms, before anything is touched. |  |
-| POST | `/api/teams/{team_id}/{action}` | Continue, pause or stop a team |  |
+| POST | `/api/teams/{team_id}/{action}` | Continue, pause, stop, reset or restart a team |  |
 
 ## Notifications
 
