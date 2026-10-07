@@ -7,6 +7,11 @@ and proxied web pages, side by side.
 
 ## Desks
 
+A desk made on the machine — by an agent ("open a desk called pippo"), or from another device — is
+kept on the machine and adopted by every page: one that was open, one that opens later, and one
+that missed the news (Argus restarted under it) — its next save keeps the desk instead of
+overwriting it.
+
 Making one opens the list of tmux sessions straight away and takes **as many as you
 tick** — a desk is usually two or three sessions, and closing the sheet after each one
 meant opening it three times. The same sheet, from **Sessions** in the toolbar, adds more

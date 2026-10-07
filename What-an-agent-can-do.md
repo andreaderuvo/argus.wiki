@@ -6,14 +6,15 @@ instead. It assumes the [Argus plugin](The-Argus-plugin) (or `argus-mcp`, or `ar
 shell): the tools named here are what the agent uses.
 
 **✅ by itself** — the agent's key allows it. **👆 with your OK** — the agent *requests* it; you get
-the question with **Do it / No** (a bell, on the phone too); on Do it Argus does it, through the same
-checks as when you do it. **❌ no** — not through Argus, on purpose.
+the question with **Do it / No** — a bell (on the phone too), and a line over every desk that stays
+until you answer; on Do it Argus does it, through the same checks as when you do it. Nothing happens
+before your tap: a team asked for in a desk is started — and its desk made — only on Do it. **❌ no** — not through Argus, on purpose.
 
 ## Desks and windows
 
 | You say to the agent | | How | Notes |
 |---|---|---|---|
-| "open a desk called Trading" | ✅ | `open_desk` | made empty if there is none; every open page switches to it |
+| "open a desk called Trading" | ✅ | `open_desk` | made empty if there is none; every open page switches to it, and a page that was not open or not told (Argus restarting) still gets it — it is kept on the machine, not lost when that page saves its own desks |
 | "rename the desk Desk 11 to Pippo" | ✅ | `rename_desk` | refused if the name is taken |
 | "put the session kraken-risk on the desk Trading" | ✅ | `open_desk` with `session` | a window on an existing session; nothing started |
 | "open a Claude and a Codex in Trading, in ~/work/x" | ✅ | `start_agent` with `desk` | the windows land in that desk |
