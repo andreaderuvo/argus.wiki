@@ -275,8 +275,11 @@ sequenceDiagram
    started or written.
 3. **It proposes it** with **`team_propose`** and the project's folder. Argus checks it once more,
    writes it as **`team.yaml`** in that folder — the first line says who proposed it — and rings
-   you. **Tap the bell** (or open Team and choose the folder): the sheet opens on that folder with
-   the proposed team chosen, its goal filled in.
+   you. **Tap the bell**: the sheet opens on that folder with the proposed team chosen, its goal
+   filled in. **Missed the bell?** The proposal waits: a dashed line over the desk (*claude-1
+   proposes a team: … — Open · Dismiss*) and a card marked **proposed** first in Team, whatever
+   folder the box holds — choosing it moves the folder to the proposal's. It stays until a team is
+   started in that folder, you dismiss it (the file stays), or its file is gone or made yours.
 4. **You start it** — or change it first, or ignore it. An agent never starts a team: a team writes
    files and runs a command, and that stays your decision, as *everything, no questions* does.
 

@@ -113,7 +113,9 @@ YAML) → always 200, `{ok: true, format, name, goal?, summary, graph}` or `{ok:
 `POST /api/teams/propose` `{text, folder, session?}` writes `<folder>/team.yaml` (first line
 `# proposed by <session> through Argus`) and rings with `team_proposal: {folder, name, file}` on
 the bell — 400 not a team, 403 outside the roots or a read-only server, 409 when the folder's
-`team.yaml` is the person's own. Neither starts anything. See [Teams](Teams).
+`team.yaml` is the person's own. Neither starts anything. A proposal is listed in `GET /api/teams`
+as `proposals: [{folder, file, name, by, at, summary, graph, goal?}]` until a team starts in that
+folder, `DELETE /api/teams/proposals?folder=` dismisses it, or its file stops being a proposal. See [Teams](Teams).
 
 ## After a reboot
 
