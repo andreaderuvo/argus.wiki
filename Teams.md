@@ -369,6 +369,14 @@ From an agent, or a script: `team_task` / `teams` (MCP), `argus-say teams`, `GET
 
 ## Questions
 
+**I changed team.yaml while the team runs. What happens?** Nothing, to that team. Start takes a copy
+of the team — steps, arrows, roles, duties, the check's command, the rounds — and the director
+follows that copy to the end; it never reads the file again. The change shows the next time Team
+is opened on that folder, as its card. To make it count: **Stop** (leave its sessions open if you
+like), open Team on the folder, **Start** — the log stays, so the new run knows what happened. A
+file the agents read by themselves (a `RULES.md` their duty names) is different: they see an edit
+at their next turn, if their duty says to read it every turn.
+
 **Why not let the agents talk to each other?** Because then nobody decides. Here the graph decides
 who goes next, the check decides whether it works, the judge decides whether it is good — and every
 one of those decisions is in the log, signed.
