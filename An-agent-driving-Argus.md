@@ -130,7 +130,12 @@ config; `$ARGUS_SESSION` names its session when tmux cannot). The verbs: `who [-
 `relay <session> "<text>" [--file F] [--run]`, `ring "<text>" [--why asking|done|failed]`,
 `start <launcher> --name N [--in DIR] [--prompt P] [--run] [--worktree BRANCH] [--option K=V] [--desk]`,
 `teams`, `task`, `turn [--status S] [--file F] "<summary>"`, `team-check [FILE]`,
-`team-propose [FILE] [--in DIR]`, `request <action> [key=value…] [--why W] [--wait S]`:
+`team-propose [FILE] [--in DIR]`, `request <action> [key=value…] [--why W] [--wait S]`.
+
+**Which session am I?** `$ARGUS_SESSION` (every session Argus starts sets it, and puts `argus-say`
+on its PATH), else tmux (`$TMUX_PANE`), else Argus is asked with the process's pid
+(`GET /api/tmux/whoami?pid=`) and walks up its parents to a pane — for a program started with a
+bare environment, as Codex starts its MCP servers and hooks:
 
 ```bash
 argus-say who

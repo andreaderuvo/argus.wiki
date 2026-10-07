@@ -63,6 +63,14 @@ front, three things:
    *outside the folders Argus serves* — that last one means the path is not under any of the
    `roots` in the config, and Start stays off.
 
+**Before you start**, the sheet says what each agent chosen would be missing in a team, with the
+fix where there is one: no Argus plugin, or an old one (**Install / update** — without it the agent
+reports by writing to the log, which works but nobody checks until the next round); Codex asking
+before `team_task` and `team_done` (**Allow them** — in a team nobody is there to say yes; it writes
+`approval_mode = "approve"` for the two in `~/.codex/config.toml`, keeping a copy); Codex's hooks
+never heard yet (open Codex once and accept them, or there is no Stop guard); Gemini (no Stop guard);
+a shell (not an agent: it takes no turn). Nothing stops you starting anyway.
+
 When a step is a check with no command yet, **the check** asks for one, suggested from the folder
 (`cargo test --release`, a benchmark script, `python3 -m pytest -q`, `npm test`, `make test`,
 `nextflow run main.nf -profile test`). That one box fills every check step without a command; to
@@ -354,6 +362,7 @@ From an agent, or a script: `team_task` / `teams` (MCP), `argus-say teams`, `GET
 | *X stopped without reporting its turn: reminded* | Two minutes after its turn began, if it sits waiting with no report: Argus sent it the reminder once. Five minutes: you are asked, and **Continue** retries that step. With the plugin this rarely happens — the Stop guard catches it first. |
 | A check fails every round | Read its last lines in the log (the last 25), or its session `<team>-<check step>` (`Optimise-check`, `Tournament-check-a`). Two FAILs in a row stop a team on *stop if something goes wrong*. |
 | `team_done` says *it is not your turn* | Another step has the turn; the agent should stop and wait. |
+| *could not associate with the session* / `team_done` does not know whose turn | Codex starts its MCP servers with a bare environment, without `TMUX_PANE`: since 0.1.13 the tools ask Argus, which finds the session from the process's parents (`GET /api/tmux/whoami`). Update the plugin, reload or restart the agent |
 | The agent has no `team_task` tool | The plugin is not installed, or not reloaded: Settings → Interruptions (or Alt+V) shows it, and offers install, update and reload. `argus-say` works meanwhile. |
 | Argus is served over https and the hooks never ring | Plugin 0.1.7 or later: the hooks, `argus-say` and the tools read the scheme and port from Argus's config. Update the plugin. |
 | Two teams with the same name | Not any more: a name already taken is numbered (`Optimise-2`). Names are made session-safe: *Kraken paper* runs as `Kraken-paper` — use that name when asking an agent to pause or stop it. |
