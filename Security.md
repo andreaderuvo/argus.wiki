@@ -23,11 +23,14 @@ running Argus can run. Treat it exactly like an SSH private key.
 
 ## What does not
 
-- **No TLS.** Over plain HTTP the token crosses the network in the clear, and so does
-  everything you type. Use [Tailscale, a tunnel or a reverse
-  proxy](Reaching-it-from-outside) on anything but a trusted LAN.
-- **The token appears in the pairing URL**, so it lands in browser history and server logs.
-  Rotate it by editing `~/.config/argus/config.yaml` and restarting.
+- **Plain HTTP by default.** Over HTTP the token crosses the network in the clear, and so does
+  everything you type. Either give Argus a certificate (below, [HTTPS](#https)) or put it behind
+  [Tailscale, a tunnel or a reverse proxy](Reaching-it-from-outside) on anything but a trusted LAN.
+- **The token is in the link you open once** — as `#token=`, a fragment, which a browser never
+  sends to a server or a proxy, so it is in your browser's history but not in a log. What does
+  still put `?token=` in a reverse proxy's access log: the terminal's WebSocket, downloads and
+  images, and `/proxy/<port>/`. Rotate the token by editing `~/.config/argus/config.yaml` and
+  restarting.
 - **No second factor, no accounts, and no throttle on guessing.** A wrong token is refused as
   fast as you can send it. What there is: one key per device, weaker keys for boards and agents,
   a cap on how many agents start in a minute (`launches_a_minute`, 12 by default), and the
@@ -81,8 +84,25 @@ Two properties worth knowing:
   revoke, and the middleware enforces that rather than the interface hiding it. A phone that is
   lost cannot mint itself a second key, and cannot lock you out of your own machine.
 
-What this does *not* give you is an audit trail. The list says when each device was last used,
-and nothing records which of them did what.
+The list says when each device was last used, and the [journal](#the-journal) records which of
+them did what, by name.
+
+## HTTPS
+
+Argus serves HTTPS itself when the config names a certificate and its key:
+
+```yaml
+tls_cert: /etc/ssl/argus/fullchain.pem
+tls_key:  /etc/ssl/argus/privkey.pem
+```
+
+Both or neither (one alone refuses to start). The links it prints (`--print-url`, `--qr`, the
+banner) then say `https://`. The plugin's hooks, `argus-say` and `argus-mcp` read the same two keys
+and talk to it over https on loopback, without checking the certificate there — it names the public
+host, not 127.0.0.1, and nothing leaves the machine. A certificate is also what makes the page a
+*secure context*: the service worker (install as an app, the Reload bar), desktop notifications and
+the in-app QR scanner only exist there. A certificate from mkcert, Let's Encrypt or your company's
+CA all work; `tailscale serve` is the other way to the same result without touching the config.
 
 ## Signing in once per browser
 
@@ -127,22 +147,30 @@ agents:
     token: <a different one>
 ```
 
-An agent key opens 17 routes and nothing else. It may see who is here and what they are doing,
-ring the bell, ask you a question and wait for the answer, pass a sentence to another session,
-start something from the launcher list, make a git worktree, post a run, read the teams and make
-or rename a desk. The full list is in [An agent driving Argus](An-agent-driving-Argus).
+An agent key opens a fixed list of routes (`AGENT_ROUTES` in `app/auth.py`, held by a test) and
+nothing else. It may see who is here and what they are doing, read your preferences and prompts,
+ring the bell and hear the bells, ask you a question and wait for the answer, pass a sentence to
+another session, start something from the launcher list, make a git worktree, post a run, make or
+rename a desk, read and move along the to-do list, read the teams, take part in one (its task, its
+report) and check or propose one — and **request** a fixed list of other actions, which you
+approve with a tap. The full list is in [An agent driving Argus](An-agent-driving-Argus), the
+whole table in [What an agent can do](What-an-agent-can-do).
 
 What it cannot do:
 
 - **Answer a question.** It may wait for your answer, never give one for you.
 - **Open a WebSocket.** The terminal is one, and a terminal could type into any session.
-- **Start an agent that asks nobody.** A choice marked as dangerous, such as
-  `--dangerously-skip-permissions`, is refused with 403. That choice is yours.
-- **Delete, kill or expose anything.** No file writes, no killing a session, no proxied port,
-  no device tokens, no labels, no journal, no stopping the server, no starting or stopping a team.
+- **Start an agent that asks nobody, by itself.** A choice marked as dangerous, such as
+  `--dangerously-skip-permissions`, is refused with 403. It may *request* it; you tap Do it or No.
+- **Kill a session, start, pause or stop a team, remove a worktree, delete a to-do — by itself.**
+  The same: only as a request you approve. `agents_without_asking` in the config lets listed
+  ones through without the tap (never letting agents loose).
+- **Expose or administer anything.** No file writes through Argus, no proxied port, no device
+  tokens, no labels, no journal, no tmux config, no stopping the server.
 - **Be remembered.** `/api/remember` never keeps an agent's key.
 
-Everything else answers 403. What an agent does shows up in the journal under its own name.
+Everything else answers 403. What an agent's key does shows up in the journal under its name
+(`claude (agent)`); what Argus did on a request you approved shows as the config token.
 
 ## A token that may only watch
 

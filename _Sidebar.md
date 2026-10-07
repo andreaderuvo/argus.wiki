@@ -16,7 +16,7 @@
 - [The machine](The-machine)
 - [The journal](Security#the-journal)
 - [Notifications](Notifications)
-- [What each agent can do](Agents)
+- [Claude, Codex, Gemini compared](Agents)
 - [Keyboard shortcuts](Keyboard)
 - [On a phone](On-a-phone)
 - [What an agent can do](What-an-agent-can-do)
@@ -30,11 +30,13 @@
 - [Settings and languages](Settings-and-languages)
 - [Security](Security)
 
+**When something is wrong**
 - [Troubleshooting](Troubleshooting)
 
 **All of it**
 - [Everything it does](Everything-it-does)
 - [The API](The-API)
+- [API reference](API-reference)
 - [Development](Development)
 
 [github.com/andreaderuvo/argus](https://github.com/andreaderuvo/argus)

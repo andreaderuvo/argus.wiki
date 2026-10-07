@@ -2,14 +2,15 @@
 
 ## The app looks like the old version
 
-Argus is a PWA with a service worker. When a new version is deployed a bar offers
-**Reload**; if you never see it, force it — Ctrl+Shift+R on a desktop, or close and reopen
+Argus is a PWA with a service worker — over HTTPS (or on localhost) only. There, when a new
+version is deployed a bar offers **Reload**; over plain http to a LAN address there is no worker
+and no bar, and a normal reload is enough. If you never see it, force it — Ctrl+Shift+R on a desktop, or close and reopen
 the tab on a phone. Almost every "that feature isn't there" turns out to be this.
 
 ## The phone asks for the token every time, or I scan the QR code every time
 
 The token is kept by the browser that opened the link (localStorage, and a cookie the server sets
-so even a cleared page gets it back). Asked again means a *different* browser: the scanner's
+so even a cleared page gets it back — for a config or a device token, per address). Asked again means a *different* browser: the scanner's
 embedded one — open the link in Chrome or Safari once; Argus offers the button when it sees it is
 in one — or a different address (the IP one day, the hostname the next), which a browser treats as
 another site. Argus offers one QR code, at the address to use (`address` in the config, else the
@@ -24,7 +25,7 @@ drops a second identical chunk within 250ms of a composition ending. If it still
 say which keyboard: the guard is deliberately narrow so that a keyboard which does *not*
 duplicate never loses a word.
 
-## The ↓ button does not bring me back
+## *Back to the live end* (the ↓ over the terminal) does not bring me back
 
 It asks tmux to leave copy-mode, so it only works when tmux is holding the history. When a
 program has taken the mouse — an agent's own transcript view, a pager — that program is
@@ -81,16 +82,18 @@ out to be the tmux version rather than Argus.
 
 ## A shortcut opens something while I am reading
 
-Every default now takes two modifiers — `Ctrl+Alt` for the screens down the side,
-`Ctrl+Shift` for the desk you are on — because a bare letter fires anywhere that is not a
+Every default that could fire while you read now takes modifiers — `Ctrl+Alt` for the screens
+down the side, `Ctrl+Shift` for the desk you are on, `Ctrl+Alt+Shift` for arranging it (`?`,
+F11 and Alt+V are the exceptions) — because a bare letter fires anywhere that is not a
 terminal or a text box, and a listing, a document and the journal are none of those. If
 yours are still bare letters, or single-Ctrl ones the browser eats, they are what an older
 version set: open the list with `?` and *Put the original keys back*.
 
 ## The terminal keeps resizing under me
 
-Two clients on one session cannot both choose the size. Press **🔒** on the one that is
-only watching, or **⤢** on the one you are working in. See
+Two clients on one session cannot both choose the size. Press **Watch without changing the
+size** (🔒) on the one that is only watching, or **Fit the session to this screen** (⤢) on the one
+you are working in. See
 [Sessions and the terminal](Sessions-and-the-terminal).
 
 ## A folder does not show a file that is there
@@ -98,10 +101,10 @@ only watching, or **⤢** on the one you are working in. See
 A listing re-reads itself every few seconds and redraws when something changed. In tree
 view it does not — that would close every branch you opened — so use the ↻ button.
 
-## Everything is refused with "read-only"
+## Everything is refused with "this server is read-only"
 
-Start the server with `--allow-write`. Browsing works without it; nothing that changes a
-file does.
+Start the server with `--allow-write` (the installer's service does). Browsing works without
+it; nothing that writes does — files, starting or proposing a team, git worktrees.
 
 ## A PDF cannot be searched
 

@@ -15,7 +15,7 @@ working towards **one goal** over time, with roles.
 
 It was one button: **Two agents**, in the desk's toolbar, on any desk with two terminals
 open in it. It was removed on 2026-10-06; for new work, press **Team** in the same toolbar and
-pick [Build and review or Split the work](Teams#the-templates).
+pick [Build and review or Split the work](Teams#the-shapes-that-ship).
 
 ## There is no protocol, and that is the design
 

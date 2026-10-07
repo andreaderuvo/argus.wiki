@@ -18,7 +18,7 @@ your phone. Nothing to install inside the agent: if it runs in a terminal, it wo
   the server so it goes on with the browser shut
 - [Two agents on one job](Two-agents) — the older pair, now replaced by Teams
 - [Notifications](Notifications) — being told when it has finished, or when it wants you
-- [What each agent can do](Agents) — the matrix: who rings, who can say where it is
+- [Claude, Codex, Gemini compared](Agents) — which agent rings, which can say where it is (what an agent may *do* in Argus is [What an agent can do](What-an-agent-can-do))
 - [Keyboard shortcuts](Keyboard) — the keys, and how to change them
 - [On a phone](On-a-phone) — the drawer, the window sheet, and what a thumb can reach
 - [The machine](The-machine) — health, disks, listening ports
@@ -26,6 +26,7 @@ your phone. Nothing to install inside the agent: if it runs in a terminal, it wo
 - [Settings and languages](Settings-and-languages)
 - [Security](Security) — what protects it, and what does not
 - [Troubleshooting](Troubleshooting) — the things that surprise people
+- [FAQ](FAQ) — the questions people actually ask
 - [Everything it does](Everything-it-does) — the whole catalogue, one page, searchable
 - [What an agent can do](What-an-agent-can-do) — the table: by itself, with your tap (Do it / No), and not at all
 - [An agent driving Argus](An-agent-driving-Argus) — a key of its own for an agent, and the
@@ -38,6 +39,7 @@ your phone. Nothing to install inside the agent: if it runs in a terminal, it wo
   when a team is not enough and you want a script of your own
 - [The API](The-API) — the browser is one client of it, not a privileged one, and Swagger on
   your own machine
+- [API reference](API-reference) — every route, generated from the code
 - [Development](Development) — the tests, the three scripts, the vendored code
 
 ## What it is
@@ -47,7 +49,8 @@ you already have, the way another terminal window would, and puts a filesystem, 
 viewer and the machine's own health next to them.
 
 It is **not** a tmux replacement: kill Argus and every session carries on. It is **not**
-multi-user: one token, one machine, one person's work. And it **is** remote shell access,
+multi-user: one person's work on one machine (with a token per device, and narrower keys for
+agents and boards). And it **is** remote shell access,
 so read [Security](Security) before putting it anywhere but a trusted network.
 
 ## What it is for

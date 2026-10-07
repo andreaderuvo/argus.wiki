@@ -36,8 +36,12 @@ or changes its name, on the machine and on every open page.
   been waiting or working, the ones waiting first. **Got it** on one of them means "seen, nothing
   to do": the desk stops asking for it until it has worked and stopped again, on every device.
   **All seen** does the same for every agent in the card.
-- **Rename, colour, reorder** by dragging the tab; **pin** the ones that stay, and they are
-  held at the front however a drag ends.
+- **Making one**: the **New workspace** button (a folder with a +) at the end of the tab strip. The
+  app says *workspace* where this wiki says *desk* — the same thing.
+- **The tab's menu** (hold it, or right-click): **Rename…** (or double-click the tab), **Change
+  colour…**, the folder it opens in, **Placeholders: {set}**, its own link, **Close every window
+  (N)**, **Pin to the front** / **Unpin**, *Put it away*, *Close this workspace*. **Reorder** by
+  dragging the tab; a pinned one is held at the front however a drag ends.
 - **Its own link**: `#/wall?ws=3`, copied from the tab menu. Opening it lands on that desk
   whatever was open last, on any device.
 - **The tab menu is on the tab**: the **⋮** beside the name. Holding the tab and
@@ -56,10 +60,11 @@ or changes its name, on the machine and on every open page.
   a desk is about one project, several levels down. Type it and folder names complete as
   you go; **Tab** finishes the word, or as far as the candidates agree, the way a shell
   does. The pencil beside a shortcut loads it into the field to carry on from. A folder
-  that is not there is refused on the spot rather than quietly stored — a desk starting
-  nowhere just sends every browser home with no explanation.
-- Windows can be **moved or duplicated** to another desk: the → button in the title bar, or
-  by dragging the window onto another tab (hold Ctrl to duplicate).
+  that is not there says so (*not there yet*) and offers **Create it?**, making the missing
+  folders — a desk starting nowhere would send every browser home with no explanation.
+- Windows can be **moved or duplicated** to another desk: *Move or duplicate to another workspace*
+  in the title bar, or by dragging the window onto another tab (hold Ctrl or Alt to duplicate).
+  A title bar also has **Full screen** (the window alone) and, for a session, **Change colour**.
 - **Closing a desk** is the ✕ on the tab you are on, or *Close this workspace* in its menu. A desk
   with windows asks first, and the last desk always stays. Its windows go; the tmux sessions behind them carry on. The dialog also offers to
   **end the desk's sessions** and everything running in them, as a checkbox that starts
@@ -69,8 +74,9 @@ or changes its name, on the machine and on every open page.
 ### The toolbar
 
 It answers two questions, and it is ruled into two to say so. On the left, flat, what is
-**on the desk**: New session, Sessions, Team, Windows, Links, Prompts, Browser, and Text
-when the server can write — the ones that open a window or count what is already there. Then a divider, and on the right the ones that say **how it is
+**on the desk**: New session, Sessions, Team, Windows (the list of this desk's windows — not the *Windows*
+screen, which is the desks themselves, `#/wall`, Ctrl+Alt+W), Links, Prompts, Browser, and Text
+when the server can write and has a `drop_dir` — the ones that open a window or count what is already there. Then a divider, and on the right the ones that say **how it is
 arranged**, gathered into controls rather than left loose: `Grid │ Columns │ Rows` and
 `Custom │ 🖫`.
 
@@ -110,8 +116,8 @@ toolbar on a 390px phone against 802px before any of it.
   at once, typed and with its Enter; the Enter in the window you are writing in stays yours.
   Missed it: for eight seconds after the Enter it offers to send what you just sent. The line is rebuilt from
   what you typed, never read off the screen, so nothing is offered once an arrow, a history
-  recall or a Ctrl key means it is no longer known exactly. Not in a chained session, where
-  everything typed already goes to the others.
+  recall or a Ctrl key means it is no longer known exactly. Sessions chained to the one you type in
+  are not offered — what you type already reaches them.
 - **Select, and hand it to another session.** Select text in one terminal of a desk and a
   button appears where the mouse let go. It lists the desk's other sessions, agents first with
   what they are doing (the one waiting for you on top), and types the text into the one you
@@ -149,7 +155,7 @@ toolbar on a 390px phone against 802px before any of it.
   phone never triggered at all: a window there is about 380 wide, so nine buttons stayed on
   the bar and ate the session's name. The menu is read off the bar itself, so a window
   carrying buttons of its own needs no special case. See [On a phone](On-a-phone).
-- **A desk can be put away.** The `_` on its tab — beside the cross, because those are the
+- **A desk can be put away.** The `_` (*Put it away*) on the tab of the desk you are on — beside the cross, because those are the
   two ways a desk leaves the strip and only one of them is final — or *Put it away* in its
   menu. It leaves the strip for the
   rail — between the places the app can go and the windows you have open, with its colour, its

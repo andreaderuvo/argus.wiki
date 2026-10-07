@@ -24,9 +24,9 @@ checks as when you do it. **❌ no** — not through Argus, on purpose.
 | You say | | How | Notes |
 |---|---|---|---|
 | "who else is working here?" | ✅ | `who` | every session, its agent, folder, working or waiting |
-| "start Codex with sonnet… on this, with this prompt" | ✅ | `start_agent` | options by name, from the agent's own `--help`: model, effort, *edit files freely* |
+| "start Claude with sonnet, high effort, on this, with this prompt" | ✅ | `start_agent` | options by name, from the agent's own `--help`: model, effort, *edit files freely* |
 | "…in its own git worktree" | ✅ | `start_agent` with `worktree_branch` | a checkout on its own branch, so two agents never edit one tree |
-| "…with no questions at all" (`--dangerously-skip-permissions`, `--yolo`) | 👆 | `request` `start_agent` | always asked, even if you let other actions through |
+| "…with no questions at all" (`--dangerously-skip-permissions`, `--yolo`) | 👆 | `request` `start_agent` | always asked, whatever `agents_without_asking` says |
 | "tell the reviewer the diff is ready" | ✅ | `relay` | typed into that session, with or without Enter |
 | "end the session kraken-check" | 👆 | `request` `kill_session` | and everything running in it |
 | "rename the session x to y" | 👆 | `request` `rename_session` | |
@@ -91,8 +91,9 @@ agents_without_asking: [team_pause, team_go, todo_delete]
 ```
 
 Those are then done on request straight away (you still get the bell saying it was done). Starting
-agents with no questions is asked whatever this says. The list of what can be requested is also
-`GET /api/agent/actions` (and `argus-say request …` from a shell).
+agents with no questions (a `start_agent` request, or a team with *everything*) is asked whatever
+this says. The list of what can be requested is `GET /api/agent/actions`, and the `request` tool's
+own list of actions; from a shell, `argus-say request <action> key=value…`.
 
 ## How a request goes
 

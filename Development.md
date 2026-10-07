@@ -4,6 +4,9 @@
 python3 -m pytest -q -n 16              # everything, the browser suite included: under 2 minutes
 python3 -m pytest -q -n 16 -m "not browser"   # the quick loop: Python only
 npm test                                # the first line
+npm run test:quick                      # the second
+npm run lint                            # ESLint on static/
+npm run relink                          # regenerate the frontend modules' import blocks
 npm ci                                  # once: ESLint and the parser the checks use
 ```
 
@@ -31,6 +34,7 @@ The tooling, since a folder of unexplained scripts is worse than no folder:
 | [`scripts/surface.py`](https://github.com/andreaderuvo/argus/blob/master/scripts/surface.py) | lists every public name in `tools/` and fails if one has no docstring, or — given a checkout of this wiki — if one is named nowhere on it. The test suite runs both; CI clones the wiki so the second one is real there rather than skipped. It exists because the client was once documented eight methods out of fourteen and nothing noticed. |
 | [`scripts/record.mjs`](https://github.com/andreaderuvo/argus/blob/master/scripts/record.mjs) | drives a Chromium over the debugging protocol to record those clips, from the demo instance. |
 | [`scripts/modules.mjs`](https://github.com/andreaderuvo/argus/blob/master/scripts/modules.mjs) | `npm run relink`: regenerates the import block at the top of every frontend module from what the module actually uses. Also moves code between modules without breaking it — see below. |
+| [`scripts/apiref.py`](https://github.com/andreaderuvo/argus/blob/master/scripts/apiref.py) | writes this wiki's [API reference](API-reference) from `docs/openapi.json` (itself from `scripts/openapi.py`): `python3 scripts/apiref.py ~/argus.wiki/API-reference.md`. `tests/test_wiki.py` fails when it is not current, when a wiki link or `#anchor` goes nowhere, or an image points at a branch that does not exist — with the wiki cloned at `~/argus.wiki`; skipped otherwise. |
 | [`tests/browser/`](https://github.com/andreaderuvo/argus/blob/master/tests/browser/) | the browser suite: a real Argus driven by a real headless Chromium. See below. |
 
 ## The frontend

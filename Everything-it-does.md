@@ -36,7 +36,7 @@ about how you use tmux** — kill Argus and every session carries on.
 > [Security](Security) and [Reaching it from outside](Reaching-it-from-outside) before
 > putting it anywhere but a trusted network.
 
-![Two agents working in tmux, the folder they are writing into, and the report they produced, all in one workspace](https://raw.githubusercontent.com/andreaderuvo/argus/main/docs/img/agents.png)
+![Two agents working in tmux, the folder they are writing into, and the report they produced, all in one workspace](https://raw.githubusercontent.com/andreaderuvo/argus/master/docs/img/agents.png)
 
 <div align="center"><sub><i>Named for the herdsman of a hundred eyes, who was set to watch
 and never slept.</i></sub></div>
@@ -70,8 +70,9 @@ the filesystem are the same room here:
   search box, Word, images, a log that starts at the end
 - a screenshot you paste lands in the folder you are looking at and **hands you back its
   path**, ready to paste into the session as the next instruction
-- a file you **drag onto the session itself** is uploaded and its absolute path goes to
-  your clipboard — the shortest way to get something off your laptop and into a prompt
+- a file you **drag onto the session itself** is uploaded and its absolute path is **typed into
+  the session** (quoted, without Enter) and copied to the clipboard — the shortest way to get
+  something off your laptop and into a prompt
 - and a large piece of **text** you paste into a window becomes a file the same way, for when
   what you have is not a file yet
 - **Ctrl+V a screenshot into the session itself**, cursor still in the prompt: it becomes a
@@ -97,11 +98,11 @@ what the container is for, what happens when you log out, and what it sends anyw
 
 | | |
 |---|---|
-| ![A workspace holding a terminal, a file browser and a log](https://raw.githubusercontent.com/andreaderuvo/argus/main/docs/img/desk.png) | ![A session attached, with a key bar for the modifiers a phone lacks](https://raw.githubusercontent.com/andreaderuvo/argus/main/docs/img/terminal.png) |
+| ![A workspace holding a terminal, a file browser and a log](https://raw.githubusercontent.com/andreaderuvo/argus/master/docs/img/desk.png) | ![A session attached, with a key bar for the modifiers a phone lacks](https://raw.githubusercontent.com/andreaderuvo/argus/master/docs/img/terminal.png) |
 | Windows you arrange yourself, snapping to each other | A real PTY, not a poll of `capture-pane` |
-| ![The file tree](https://raw.githubusercontent.com/andreaderuvo/argus/main/docs/img/files.png) | ![A rendered markdown document](https://raw.githubusercontent.com/andreaderuvo/argus/main/docs/img/preview.png) |
+| ![The file tree](https://raw.githubusercontent.com/andreaderuvo/argus/master/docs/img/files.png) | ![A rendered markdown document](https://raw.githubusercontent.com/andreaderuvo/argus/master/docs/img/preview.png) |
 | Files as a list or a tree, with icons and sizes on demand | Markdown, PDF, Word, images, logs — rendered, not downloaded |
-| ![The machine at a glance](https://raw.githubusercontent.com/andreaderuvo/argus/main/docs/img/system.png) | ![A session on a phone](https://raw.githubusercontent.com/andreaderuvo/argus/main/docs/img/phone-terminal.png) |
+| ![The machine at a glance](https://raw.githubusercontent.com/andreaderuvo/argus/master/docs/img/system.png) | ![A session on a phone](https://raw.githubusercontent.com/andreaderuvo/argus/master/docs/img/phone-terminal.png) |
 | CPU, memory, swap, GPUs, disks, listening ports | The same session, on the device you actually have with you |
 
 <sub>The screenshots come from a demo instance with fabricated sessions, files and
@@ -156,12 +157,12 @@ services.</sub>
 - **Chain two sessions and type into both.** A chain button on each terminal; what you
   type in any chained window reaches all the others, Enter and Ctrl+C included. tmux's
   own `synchronize-panes` only spans the panes of one window and changes what every
-  attached client sees — this crosses sessions and belongs to your browser alone. Chained
+  attached client sees — this crosses sessions, and the chains are kept with your preferences, so every device sees them. Chained
   windows are outlined and counted in the toolbar, because a broadcast you have forgotten
   about is the one genuinely dangerous thing in here.
 - **Hand the work to the other agent.**
 
-  ![A saved prompt, its placeholders already filled in, typed into the other agent's session](https://raw.githubusercontent.com/andreaderuvo/argus/main/docs/img/handover.gif)
+  ![A saved prompt, its placeholders already filled in, typed into the other agent's session](https://raw.githubusercontent.com/andreaderuvo/argus/master/docs/img/handover.gif)
 
   Two agents on one machine share a filesystem, so
   what travels between them is not the work but a baton: a short sentence and a pointer.
@@ -183,9 +184,10 @@ services.</sub>
   this desk's values as you type. The hand-over sheet is for sending; a place you pass
   through in a hurry is the wrong place to keep a library.
 
-  Templates are written with **placeholders**. Three are filled in from the situation:
+  Templates are written with **placeholders**. Some are filled in from the situation:
   `{folder}` — the *sending session's own working directory*, since a desk's folder says
-  nothing about where tmux put the agent — plus `{from}` and `{to}`. They are defaults,
+  nothing about where tmux put the agent — plus `{from}` and `{to}`, and for a pair `{plan}`,
+  `{bridge}`, `{every}`, `{limit}` and `{tries}`. They are defaults,
   not reserved words: define one in a set and yours wins, with the row saying what it is
   covering. The rest
   are yours, kept in **named sets**. A prompt can also name one outright —
@@ -230,8 +232,8 @@ services.</sub>
 
   **A prompt says whether it runs.** "Run the tests" wants to go; "here is the file, now
   tell me what you think" wants a look before Enter. The switch is on the prompt itself,
-  off by default, and a prompt that will run says so with a ↵ in the list — before you
-  tap, not after. It is a mark and not a button: it says what pressing the row will do.
+  off by default, and every prompt in the list says which it does — **sends** (presses Enter
+  for you) or **types** (leaves the Enter to you) — before you tap, not after.
 
   The return goes as a **separate write**, half a second after the text, and that detail is
   the whole of whether it works. An input box does not read lines, it reads writes: one
@@ -255,8 +257,8 @@ services.</sub>
   In a terminal the text is yours and `{...}` already belongs to the shell, so the typed
   form takes **two braces** by default, and `{ }` or `@{ }` if you prefer — the choice is
   in Settings. With the default, `{"a": 1}` and `mv x{,.bak}` can never be touched even by
-  accident. A saved prompt accepts any of the three, since there the whole text is a
-  template.
+  accident. A saved prompt always accepts `{x}` and `{{x}}`, since there the whole text is a
+  template, and `@{x}` too when that is the form chosen in Settings.
 - **Clickable paths.** Hovering a line asks the server which of its words are real files;
   those get underlined, and opening one shows it in the viewer *and* points the file
   browser at it. Relative paths resolve against the pane's own working directory. On a
@@ -264,13 +266,13 @@ services.</sub>
 
 ### Files
 
-- Browse, search, rename, move, copy, delete, upload (drag and drop), make folders.
-  All of it off by default: `allow_write` turns it on.
+- Browse and search, always; rename, move, copy, delete, upload (drag and drop), make folders
+  only with `allow_write` (off by default).
 - **Paste a screenshot straight into a folder.** Ctrl+V in a listing writes the clipboard
   image where you are looking, named `screenshot-1.png`, `screenshot-2.png` — the number
   is the server's, so nothing is ever overwritten and two devices cannot collide.
-- **Drop a file on a terminal** and it lands in `drop_dir` with its absolute path on your
-  clipboard. A terminal is not a folder, so the server picks the one place drops go and
+- **Drop a file on a terminal** and it lands in `drop_dir`, its absolute path typed into the
+  session (without Enter) and copied to the clipboard. A terminal is not a folder, so the server picks the one place drops go and
   makes it the first time it is needed.
 - **Text into a file.** A window you paste a wall of text into, and get a path to it — in the
   drop folder from the desk's row, or in the folder you are looking at from the browser's. It
@@ -321,7 +323,8 @@ services.</sub>
   happened.
 - **A git worktree per job**, when the folder is a repository: a second checkout on its own
   branch, beside the first, so two agents are not editing one tree. New branch or existing one,
-  inside the configured roots, and removal refused while there is uncommitted work in it.
+  inside the configured roots, and removal refused while there is uncommitted work in it (unless
+  forced, `?force=true`).
 
 ### The list, and the workspace
 
@@ -344,8 +347,8 @@ services.</sub>
 
 - **Markdown** rendered, with a source toggle, and the figures beside it on disk shown
   where they belong — `![](results/plot.png)` resolves against the document's own folder.
-- **```mermaid fences are drawn**, in this app's palette rather than mermaid's own themes,
-  and they follow a theme switch. Loaded only when a document actually has one: it is the
+- **```mermaid fences are drawn**, in mermaid's own themes by default or in this app's palette
+  (Settings → *Diagram colours*: auto, colourful, forest, flat), and they follow a theme switch. Loaded only when a document actually has one: it is the
   largest thing vendored here and most documents are not diagrams. One that will not parse
   keeps its source, with a line saying what the parser objected to.
 - **PDFs are drawn by Argus**, with pdf.js, and **open where you left them** — the page,
@@ -363,6 +366,14 @@ services.</sub>
   wants, and says so.
 - Every previewed document is sandboxed into an opaque origin, so a stray HTML report
   cannot read the access token.
+
+- **Spreadsheets** (`.xlsx`, `.xlsm`) as real tables, a sheet each; **3D meshes** (`.stl`) and
+  **STEP** files (`.step`, `.stp`) turned and lit in the page; a `.mmd` or `.mermaid` file drawn as
+  a **diagram on its own**. See
+  [Documents](Documents).
+- **A document being rewritten reloads itself** (the eye on its window, on by default), keeping
+  your place; a **PDF** keeps its page, page width or whole page, zoom, and a finder that lists
+  the hits by page.
 
 ### Workspaces and windows
 
@@ -408,7 +419,7 @@ services.</sub>
   this one — and it goes out when what is on screen is already what is saved. A dot on the
   corner says there is something saved here at all, which is the question you ask from
   across the room.
-- **A narrow window folds its own title bar**: below about 340px the buttons move into a
+- **A narrow window folds its own title bar**: below 520px the buttons move into a
   ⋯, which reads them off the bar itself, so nothing runs past the edge on a phone. It is
   asked of the window, not the screen — a 300px window on a wide monitor has the same
   problem, and a media query cannot tell the two apart.
@@ -422,8 +433,8 @@ services.</sub>
 - **Numbers where they are useful**: the Links button carries how many are waiting and
   moves as things are printed whether or not the tray is open; the List button carries how
   many windows the desk holds; the Sessions tab carries how many tmux sessions exist, and
-  turns amber while one of them is waiting for you. All of them are about the desk you are
-  on, so switching tabs shows that desk's own numbers.
+  turns amber while one of them is waiting for you. The Links and List numbers are about the desk
+  you are on; the Sessions number counts every tmux session on the machine.
 - **A filter in the tray**, for when it holds thirty things and you want the one with
   `report` in it. It says how many of how many, and clearing it brings the rest back.
 - **The tray can empty itself**: 1, 3, 5, 10, 30 minutes or never, per desk. It drops
@@ -459,6 +470,8 @@ services.</sub>
 - **An agent can design one**: asked "make me a team that…", it writes it (the plugin's
   `argus-team-author` skill), checks it (`team_check`) and proposes it (`team_propose`): a
   `team.yaml` in the project and a bell; your tap opens Team on it. Only you start it.
+- **Packs**: roles and models in one JSON or YAML file — examples ship, yours import, export and
+  come back out cleanly (*Remove a pack…*). Never a default.
 - **Your own roles and models**: a role is a name and a duty in your words, saved and offered
   again; **Save as my model** keeps a shape as a card next to the templates.
 - **A worktree per parallel branch**, in a git repository, so two executors try two ideas
@@ -480,22 +493,27 @@ for pairs started with it.
 
 ### Agents driving Argus
 
-- **The Argus plugin**, for Claude Code and Codex: one install, hooks and MCP tools together.
+- **The Argus plugin**, for Claude Code and Codex (and Gemini CLI as an extension with the MCP
+  tools): one install, hooks, MCP tools and skills together.
   The agent says when a turn starts, when it finishes (with its last words) and when it needs
   you, naming what it wants to run. See [The Argus plugin](The-Argus-plugin).
 - **`argus-mcp`**: Argus as tools the agent sees for itself — `who`, `ring`, `ask` (a question
   on your phone, and it waits for the tap), `relay`, `open_desk`, `rename_desk`, `launchers`,
-  `start_agent`, `teams`, `team_task`, `team_done`, `team_check`, `team_propose`, `todos`, `todo_set`, `todo_add`, `worktree`,
-  `prompts`. The plugin registers it; without the plugin,
+  `start_agent`, `teams`, `team_task`, `team_done`, `team_check`, `team_propose`, `request`,
+  `request_status`, `todos`, `todo_set`, `todo_add`, `worktree`, `prompts`. The plugin registers it; without the plugin,
   `claude mcp add argus -- argus-mcp`.
 - **Desks by name, from an agent**: "open a desk called pippo with a Codex and a Claude in it"
   makes the desk, starts both in it, and the tab appears on every open page. Renaming one works
   the same way.
 - **A key of its own.** An agent key reaches only what these need: reading who is here, ringing,
-  asking, relaying, starting from the launcher list, a worktree, reading the teams, making a desk.
-  It cannot answer its own question, start or stop a team, remove a desk, or delete anything.
-  See [An agent driving Argus](An-agent-driving-Argus).
-- **`argus-say`** is the same from a shell: `argus-say ring`, `argus-say who`, `argus-say relay`.
+  asking, relaying, starting from the launcher list, a worktree, making a desk, the to-do list,
+  the teams (reading them, its own turn, checking and proposing one), posting a run.
+- **With your OK, the rest of a fixed list**: start a team in a desk, continue, pause or stop
+  one, end or rename a session, start an agent with no questions, remove a worktree, delete a
+  to-do. The agent *requests* it; you tap **Do it** or **No**; Argus does it. It never answers
+  its own question, and never removes a desk. The whole table: [What an agent can do](What-an-agent-can-do).
+- **`argus-say`** is the same from a shell: `who`, `relay`, `ring`, `start`, `teams`, `task`,
+  `turn`, `team-check`, `team-propose`, `request`.
 
 ### The machine
 
@@ -569,8 +587,8 @@ for pairs started with it.
   takes a full origin with its port; Firefox's `dom.securecontext.allowlist` takes bare
   hostnames and needs a second preference to stop it breaking images; Safari has no
   equivalent at all); put a real certificate in front (`tailscale serve`, or mkcert
-  offline); or point the same hook at ntfy or Gotify as well — Argus does not try to be a
-  push service. The wiki has the steps for each.
+  offline); or turn on Argus's own **ntfy** delivery (the `ntfy` config key), which reaches the phone with
+  every tab shut. [Notifications](Notifications) has the steps for each.
 
 ### Everything else
 
@@ -603,9 +621,10 @@ for pairs started with it.
   list — and a key icon in the header, on screens wide enough to have a keyboard. They fire
   only when you are *not* typing: a terminal, or any box you are writing in, keeps the
   keyboard to itself, because stealing one key from tmux would be worse than having no
-  shortcuts at all. **Two modifiers, and the modifier says where you are going**:
+  shortcuts at all. **The modifier says where you are going**:
   `Ctrl+Alt` reaches the screens down the side, `Ctrl+Shift` works on the desk you are on,
-  and `Ctrl+Shift+1…9` (or `Alt+1…9`) goes to a desk by its number. Bare letters were not
+  and `Ctrl+Shift+1…9` (or `Alt+1…9`) goes to a desk by its number; `Ctrl+Alt+Shift` arranges
+  the windows, and `Alt+V` says which Argus is running (version, commit, the plugin in each agent). Bare letters were not
   enough — plenty of the app is neither a terminal nor a text box — and a single Ctrl is
   worse, because a browser owns nearly every Ctrl+letter at a level a page cannot argue
   with. Changing one is **click the row, then hold the combination**: it records the
@@ -620,12 +639,28 @@ for pairs started with it.
 - **The GitHub mark in the header** (Settings → *About Argus* on a phone) opens the
   repository, this wiki and the landing page, so the documentation is one tap from wherever you are rather than something you have to
   go and look for.
-- **No build step.** The frontend is plain ES modules; xterm.js, marked and the QR
-  library are vendored. `pip install -r requirements.txt` and run it.
+- **No build step.** The frontend is plain ES modules; its libraries are vendored in
+  `static/vendor` (xterm.js, marked, the QR library, highlight.js, mermaid, pdf.js, Swagger UI,
+  three.js, occt-import-js), nothing fetched from a CDN. `pip install -r requirements.txt` and run it.
+
+- **Alt+V: which Argus is running** — version, commit, whether a newer one is on disk or
+  released, and the Argus plugin in each agent, with Install / Update and the sessions still on
+  an older plugin.
+- **The terminal's font size** (Settings, 9–22 px) and the key bar's A− A+.
+- **One address** — the QR code is drawn for the address to use (`address`, else the full name),
+  and Argus opened at another offers to move there with the token; opened in a QR scanner's own
+  browser, it offers to open in the real one, where it is remembered.
+- **While you were away** (`#/since`): what happened while you were not looking — the bells, the
+  questions, what finished. See [Notifications](Notifications).
+- **A token per device** (Settings → Devices): add, rename, revoke one phone without touching the
+  others; and **the journal** (`#/journal`): everything that changed something and everything
+  refused, by which key. See [Security](Security).
+- **What is my public address?** — a button on the System screen that asks a stranger, only when
+  pressed (`ask_outside: false` removes it).
 
 ### Knowing there is a newer one
 
-Once a day Argus asks github.com whether a later tag exists, and says so once if there is.
+Once a day Argus asks github.com for its latest release, and says so once if there is.
 It sends **nothing** — not an identifier, not your configuration, not even which version
 is running — and it never updates anything: this is somebody's shell, and a program that
 can rewrite itself on a schedule can be made to rewrite itself into something else.
@@ -639,7 +674,8 @@ With no route out to the network it stays quiet rather than complaining.
 ### Watching several machines
 
 A machine can hand out a token that opens exactly one door, `GET /api/overview`: hostname,
-uptime, load, memory, the disk in the most trouble, and which tmux sessions are ringing.
+uptime, load, cores, memory and swap, the disk in the most trouble, the tmux sessions and which
+of them are ringing, the version, what can be started, the runs.
 No shell, no files, no writes.
 
 ```yaml
@@ -668,8 +704,8 @@ report_to:
   reach: http://gpu2.internal:8090  # where a browser should go
 ```
 
-It sends what `/api/overview` returns and nothing else — no file, no path, no token, no
-command — and it is off unless you configure it.
+It sends what `/api/overview` returns and nothing else — no file contents, no token, no
+command (the one path in it is the configured root the disk figure is about) — and it is off unless you configure it.
 
 ### Letting a board start and stop things
 

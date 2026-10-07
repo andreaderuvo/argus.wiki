@@ -168,8 +168,8 @@ These are properties of the substrate, not shortcuts, and anything you write wil
 Reading a pane means `capture-pane`, which is scraping a text user interface and — on at least
 one machine this was tested against — a way to take the whole tmux server down. So
 **coordination goes through the filesystem**: the agents write files, the orchestrator reads
-files. Every serious pattern lands there, which is why the two-agent recipes have always used a
-bridge file.
+files. Every serious pattern lands there — the old two-agent recipes used a bridge file, and
+[Teams](Teams) keep a log, `TEAM.argus.md`, though their agents now report through a call.
 
 **There is no implicit "finished".** An agent is done when it says so, and that has to be in the
 prompt: *when you have finished, write X and then run `argus-say ring --why done`*. Writing that

@@ -61,8 +61,9 @@ Codex         codex plugin marketplace add andreaderuvo/argus
               codex plugin add argus@argus
 ```
 
-The plugin's hooks are `UserPromptSubmit` (start), `Stop` (done), `Notification` and
-`PermissionRequest` (asking). Codex asks you to review them once. Gemini CLI gets only the
+The plugin's hooks are `UserPromptSubmit` (start), `Stop` (done — through `argus-stop`, which in a
+team first makes the agent report its turn), `Notification` and `PermissionRequest` (asking), and
+`SessionStart` (which plugin version the session runs). Codex asks you to review them once. Gemini CLI gets only the
 tools from the plugin (an extension); its hooks still come from the Settings button. See
 [The Argus plugin](The-Argus-plugin).
 
@@ -70,7 +71,7 @@ The rest of this section is what the button does, for when you would rather do i
 yourself or the button found a hook of yours in the way.
 
 Every agent this wires up can call a program when a turn ends, and the hook knows which
-of the two cases it is. It posts to Argus:
+of the two cases it is. It posts to Argus — `POST /api/bell` with `{session, why, text}`:
 
 [`tools/argus-bell`](https://github.com/andreaderuvo/argus/blob/master/tools/argus-bell) in the repository is this script, ready to copy into `~/bin`. It reads
 the token from the Argus config rather than keeping a copy, finds the tmux session by
@@ -78,8 +79,10 @@ itself, and unwraps the JSON codex passes to its notify program. In outline:
 
 ```bash
 #!/bin/sh
-# ~/bin/argus-bell — why: done | asking | failed | note
-curl -s -X POST http://127.0.0.1:8090/api/bell \
+# ~/bin/argus-bell — why: start | done | asking | failed | note
+# (the real one reads the port, https and the token from ~/.config/argus/config.yaml,
+#  and names the tmux session only when it runs inside tmux)
+curl -s -X POST http://127.0.0.1:8080/api/bell \
   -H "Authorization: Bearer $ARGUS_TOKEN" \
   -H 'Content-Type: application/json' \
   -d "{\"session\":\"$(tmux display -p '#S' 2>/dev/null)\",\"why\":\"${1:-done}\",\"text\":\"${2:-}\"}"
@@ -137,8 +140,9 @@ idea is still right — run one command, pass `done` or `asking`.
 try to. It reads `~/.claude/settings.json` on its own, by default, alongside its own
 `~/.grok/hooks/` — wiring Claude Code up here wires Grok Build up with it, for free. Turn
 this off in Grok's own config with `[compat.claude] hooks = false`, in which case the
-Claude Code hooks above stop reaching it and there is currently no Grok-specific
-equivalent in this wiki to fall back on — the two are meant to be read together.
+Claude Code hooks above stop reaching it; Argus has no Grok-specific wiring of its own, so
+then nothing rings for Grok. (Grok's behaviour is as its documentation describes it — Argus
+neither tests nor ships anything for it.)
 
 ### 2. The escape sequence — for everything that is not an agent
 
@@ -264,7 +268,7 @@ Paste your Argus address exactly as it appears in the address bar, scheme and po
 included, and set the dropdown to **Enabled**, then relaunch:
 
 ```
-http://10.0.0.5:8090
+http://10.0.0.5:8080          (your machine's address and Argus's port)
 ```
 
 Several origins go in comma-separated. This is the best-behaved of the options: it takes
@@ -300,7 +304,7 @@ the home screen. For Safari the answer is a real certificate, below.
 
 Two ways, neither of which needs a public domain:
 
-- **`tailscale serve --bg 8090`** — a genuine certificate for a name inside your tailnet,
+- **`tailscale serve --bg 8080`** (Argus's port) — a genuine certificate for a name inside your tailnet,
   no configuration and nothing to install in any browser.
 - **[mkcert](https://github.com/FiloSottile/mkcert)** — makes a local certificate
   authority, installs it in your own trust store, and issues a certificate for whatever
@@ -329,11 +333,11 @@ Add this to `~/.config/argus/config.yaml` and restart:
 ntfy:
   server: https://ntfy.sh
   topic: argus-c83e9b12f4474a57    # make this long, random and yours
-  on: [asking, failed, done]
+  on: [asking, failed, done]          # any of asking, failed, done, note
   # token: tk_example              # for an authenticated/self-hosted topic
 ```
 
-Subscribe to the same topic in the ntfy phone app. `asking` and `failed` arrive at urgent
+The topic is 1–128 characters, no spaces. Subscribe to the same topic in the ntfy phone app. `asking` and `failed` arrive at urgent
 priority; `done` is a normal notification. The message contains only the session name and
 the hook's short text — never the Argus address or access token. Delivery is best-effort:
 an unavailable relay never holds up the agent hook or removes the bell from Argus.

@@ -13,7 +13,8 @@ flowchart LR
   rev -->|DONE| done((done))
 ```
 
-That diagram *is* a team: paste it into **Edit as text** and Argus runs it. This page explains every
+That diagram *is* a team: paste it into **Edit as text** and Argus draws it; give it a goal and a
+folder and press Start. This page explains every
 part of it.
 
 - [In one minute](#in-one-minute)
@@ -47,12 +48,14 @@ happened — the agents *tell* it.
 
 ## Starting one
 
-**Team** in the desk's toolbar. Up front, three things:
+**Team** in the desk's toolbar (it needs `--allow-write`: a team writes into the project). Up
+front, three things:
 
 1. **What should the team get done?** In words: *make the alignment faster without changing its
    results*. The shape follows from the words — *faster* picks Optimise, *crash* picks Fix a bug,
    *paper* picks Write — and a card changes it. Four cards are shown (Build and review, Optimise,
-   Fix a bug, Write) plus yours; **N more…** shows the rest.
+   Fix a bug, Write) plus yours and any **proposed** by an agent; **N more…** shows the rest, and
+   **find a team** above them filters every card by name, description, pack or role.
 2. **The team** — the graph, drawn. Click a step to change it (below), or **Edit as text**.
 3. **In** — the folder. **Required**, never defaulted to your home: the team writes its log and
    its files there. **Choose…** walks the folders Argus serves, or makes a new one; a folder that
@@ -61,7 +64,9 @@ happened — the agents *tell* it.
    `roots` in the config, and Start stays off.
 
 When a step is a check with no command yet, **the check** asks for one, suggested from the folder
-(`cargo test --release`, a benchmark script, `python3 -m pytest -q`, `npm test`, `make test`).
+(`cargo test --release`, a benchmark script, `python3 -m pytest -q`, `npm test`, `make test`,
+`nextflow run main.nf -profile test`). That one box fills every check step without a command; to
+give two checks different commands, click each step.
 
 Everything else is under **More**, and good as suggested:
 
@@ -69,15 +74,18 @@ Everything else is under **More**, and good as suggested:
   where there is a choice (two minds, not one twice). In a git repository, each step has *in its own
   copy*: ticked, it works in a worktree on a branch `team/<team>-<step>`, so your checkout is not
   touched.
-- **What they may do without asking** — *ask me* / *edit files freely* / *everything, no
+- **What they may do without asking** — *ask me* / *edit files freely* (the default) / *everything, no
   questions*, turned into each agent's own option (`--permission-mode acceptEdits`,
   `--dangerously-skip-permissions`, Codex's sandbox and `--yolo`) where its version has it.
   *Everything* is said in red under the folder, whoever chose it.
 - **How much it goes on alone**
   - *Ask me at the end of each round*: you press **Continue**. The safest way to start.
-  - *Go on, stop if something goes wrong*: two failed checks in a row, or BLOCKED.
-  - *Go on until the goal*: until the judge says DONE, or the rounds run out (10 by default, 30 at
-    most). Two failed checks in a row still stop it.
+  - *Go on, stop if something goes wrong*: it stops at the second failed check in a row.
+  - *Go on until the goal*: it keeps trying through failed checks, until a judge says DONE or the
+    rounds run out (10 by default, 30 at most).
+
+  Whatever you chose, BLOCKED (from anyone) stops it and asks you, and so does a verdict with no
+  arrow drawn for it.
 - **At most, rounds**, and the buttons for files and packs (below).
 
 More opens by itself when something in it needs you — no agent among your launchers, or a start
@@ -121,8 +129,9 @@ Three ways, in the order Argus offers them. The first is the one to have.
 
 ### 1. The Argus tools (the plugin)
 
-With the [Argus plugin](The-Argus-plugin) installed in Claude Code, Codex or Gemini, the agent has
-two tools:
+With the [Argus plugin](The-Argus-plugin) installed in Claude Code or Codex, the agent has two
+tools (Gemini CLI gets the tools too, from the extension, but no hooks and no skills — so no Stop
+guard):
 
 - **`team_task`** — its task, structured: the team, the goal, its role and duty, the round of the
   maximum, *whether it is its turn*, what the steps before it said last, the work it should read,
@@ -180,7 +189,8 @@ with the tools is written in exactly this form — the log reads the same whiche
 | **Feature with tests** | planner → coder → check → reviewer → docs | the tests, then the reviewer |
 
 A failed check is not worth a review: its *FAIL* arrow goes straight back to whoever wrote the
-code, with the failure in front of it.
+code (in Split the work, to the planner, who divides the work again), with the failure in front of
+it. A Write team ends when **both** critics say DONE.
 
 ## Drawing your own
 
@@ -213,8 +223,14 @@ picture. GitHub, GitLab and most editors draw the same text, so a team can live 
 | `a --> b --> c` | a chain |
 | `a --> b & c`, `b & c --> j` | parallel branches, and joining them |
 | `%% start: a, b` | where it starts (the first step otherwise) |
+| `%% name: …`, `%% goal: …` | the team's name and goal — Mermaid ignores comments, so it still draws |
+| `id(label)` | an agent too, like `id[label]` |
 
-`-.->` and `==>` are read as `-->`; `style`, `classDef` and `subgraph` lines are ignored. What a
+**Step names** (the ids): a lowercase letter, then lowercase letters, digits and `-`, at most 20
+characters; in Mermaid `Bench_A` is accepted and becomes `bench-a`. `-.->`, `==>` and `---` are
+read as `-->`; `style`, `classDef`, `class`, `linkStyle`, `subgraph`, `direction` and `click` lines
+are ignored. A check's work is the agent pointing into it — when exactly one does; otherwise say
+it in YAML with `of:`. What a
 diagram cannot say — a step's own duty, its worktree, what it reads — is **kept** from the team
 being edited, step by step, so drawing never throws them away. The tab remembers which of Mermaid
 and YAML you used last.
@@ -238,9 +254,19 @@ flow:
   - tests -> fixer if FAIL
 ```
 
-Argus checks any graph before starting it — an arrow to a step that is not there, a step that would
-start itself for ever, a join nothing leads into, no start, more than 12 steps or 8 agents — and
-says what is wrong.
+**Keys.** Top level: `name`, `goal`, `gate` (ask, auto, goal), `rounds` (1–30), `permissions`
+(ask, edit, everything), `start`, `steps`, `flow`. A step: `role`, `judge`, `duty`, `worktree`,
+`reads`; a check: `check` (its command) and `of`; a join: `join: true`. Flow: `a -> b`,
+`a -> b, c` (parallel), `… if PASS`, `if OK, REDO`… — fan-in is one line per arrow (`a -> j`,
+`b -> j`). Besides `team.yaml`, Argus reads `team.yml` and `.argus/team.yaml`.
+
+Argus refuses a graph it cannot run — an arrow to a step that is not there, a step that would
+start itself for ever, a join nothing leads into, no start, more than 12 steps or 8 agents, a role
+name over 30 characters or a duty over 4,000 — and says what is wrong. And it **warns** (in Edit
+as text, and to an agent in `team_check`) of what it would run but you almost certainly did not
+mean: an arrow on a result its step never gives (`if DONE` from a step that does not judge,
+`if OK` from a check, `if PASS` from an agent), a key it does not read (`judges:` for `judge:`),
+a team that nothing ends.
 
 ## Asking an agent to design one
 
@@ -298,7 +324,7 @@ the file is yours. From a shell, the same as tools: `argus-say team-check team.m
   agent's own skills: *"use your /security-review skill on the diff"*.
 - **A model of your own**: **Save as my model** keeps the shape (not the sessions) as a card.
 - **Packs** are roles and models in one JSON or YAML file, to share: **Examples…** lists those this
-  copy ships (trading research, security review, paper review), **Open a file…** takes one from
+  copy ships (trading research, security review, paper review), **Open a file…** takes one — or a team written as YAML — from
   disk, **Export mine** writes yours, **Remove a pack…** takes back exactly what a pack brought.
   A model in a pack may carry a goal and `permissions`. Nothing in a pack is ever a default.
 - **Where a card comes from** is on it: *Argus*, *yours*, the pack's name, or *team.yaml*. The ✕ on
@@ -323,12 +349,13 @@ From an agent, or a script: `team_task` / `teams` (MCP), `argus-say teams`, `GET
 | You see | Why, and what to do |
 |---|---|
 | *X has not started — its prompt may be waiting for Enter* | The agent asked something before running its first prompt (a permissions warning, a hooks review). Open its window and answer; Argus never types blind into an agent. |
-| *X stopped without reporting its turn: reminded* | Two minutes quiet with no report: Argus sent it the reminder once. Five minutes: you are asked, and **Continue** retries that step. With the plugin this rarely happens — the Stop guard catches it first. |
-| A check fails every round | Read its last lines in the log, or its session `<team>-check`. Two FAILs in a row stop a team that is not on *ask me*. |
+| *X has not started — its prompt may be waiting for Enter* (after 45 s) | see the row above |
+| *X stopped without reporting its turn: reminded* | Two minutes after its turn began, if it sits waiting with no report: Argus sent it the reminder once. Five minutes: you are asked, and **Continue** retries that step. With the plugin this rarely happens — the Stop guard catches it first. |
+| A check fails every round | Read its last lines in the log (the last 25), or its session `<team>-<check step>` (`Optimise-check`, `Tournament-check-a`). Two FAILs in a row stop a team on *stop if something goes wrong*. |
 | `team_done` says *it is not your turn* | Another step has the turn; the agent should stop and wait. |
-| The agent has no `team_task` tool | The plugin is not installed, or not reloaded: Settings → Plugins shows it, and offers install, update and reload. `argus-say` works meanwhile. |
+| The agent has no `team_task` tool | The plugin is not installed, or not reloaded: Settings → Interruptions (or Alt+V) shows it, and offers install, update and reload. `argus-say` works meanwhile. |
 | Argus is served over https and the hooks never ring | Plugin 0.1.7 or later: the hooks, `argus-say` and the tools read the scheme and port from Argus's config. Update the plugin. |
-| Two teams with the same name | Not any more: a name already taken is numbered (*Optimise 2*). |
+| Two teams with the same name | Not any more: a name already taken is numbered (`Optimise-2`). Names are made session-safe: *Kraken paper* runs as `Kraken-paper` — use that name when asking an agent to pause or stop it. |
 
 ## Questions
 
@@ -346,8 +373,15 @@ left it, and the bell (and ntfy, if you set it up) tells you when it needs you.
 /kraken-backtest skill"*. The agent uses its own skills; Argus only says when.
 
 **What may a team do?** Only with the full token and `--allow-write`: it writes a log into the
-project, can make worktrees, and its check is a command line. An agent's key cannot start one, but
-can read its task, report its turn, and check and propose a team for you to start.
+project, can make worktrees, and its check is a command line. An agent's key cannot start one by
+itself: it reads its task, reports its turn, checks and proposes a team — and *requests* a start,
+continue, pause or stop, which you approve with **Do it** ([What an agent can do](What-an-agent-can-do)).
+Starting one also records the team's folder as trusted in Claude Code (`~/.claude.json`) and Codex
+(`~/.codex/config.toml`).
+
+**Where is it kept?** Beside the config: `teams.json` (every team and its state), `proposals.json`
+(proposals not yet taken up, the last 20) and `teams/<id>/` (each check's output, per round). The
+log of turns is `TEAM.argus.md` in the team's folder.
 
 **Can an agent write a team?** Yes — see [Asking an agent to design one](#asking-an-agent-to-design-one).
 The language is small enough that it gets it right, and `team_check` tells it when it does not.
@@ -355,4 +389,7 @@ The language is small enough that it gets it right, and `team_check` tells it wh
 The API: `GET /api/teams`, `GET /api/teams/suggest?path=&goal=`, `POST /api/teams`,
 `POST /api/teams/{id}/go|pause|stop`, `DELETE /api/teams/{id}`, `POST /api/teams/yaml`,
 `POST /api/teams/mermaid`, and for agents `GET /api/teams/task`, `POST /api/teams/done`,
-`GET /api/teams/expecting`, `POST /api/teams/check`, `POST /api/teams/propose`. See [The API](The-API).
+`GET /api/teams/expecting`, `POST /api/teams/check`, `POST /api/teams/propose`; packs:
+`GET /api/teams/packs`, `POST /api/teams/pack`; proposals: `DELETE /api/teams/proposals?folder=`;
+requests: `GET /api/agent/actions`, `POST /api/agent/request`, `GET /api/agent/request/{id}`. See
+[The API](The-API).

@@ -27,12 +27,17 @@ standard input is the script) and asks anyway is theatre.
 
 - **Run the same line again to update.** The code is replaced, the virtual environment
   refreshed, and `~/.config/argus` — your token, your devices, your journal — is not touched.
-- `… | bash -s -- --service` also writes a **systemd user service** and starts it. It stops
-  when you log out unless lingering is on: `sudo loginctl enable-linger $USER`.
+- `… | bash -s -- --service` also writes a **systemd user service** (running Argus with
+  `--allow-write`, restarted on failure) and starts it. It stops when you log out unless lingering
+  is on: `sudo loginctl enable-linger $USER`. Without systemd (macOS) it says so and installs the
+  rest.
 - `… | bash -s -- uninstall` takes the code and the launcher away and **leaves your
   configuration**, because a token you may still have on three phones is not the
   uninstaller's to throw away.
-- `--dir` puts it somewhere else, `--branch` follows a different branch.
+- `--dir` puts it somewhere else; `--version v0.1.0` installs one release exactly; `--branch next`
+  follows an unreleased branch (development only — a release archive is checked against its
+  `SHA256SUMS`, a branch is not); `--source .` installs a checkout. The same as environment
+  variables: `ARGUS_DIR`, `ARGUS_BIN`, `ARGUS_VERSION`, `ARGUS_BRANCH`, `ARGUS_SOURCE`.
 
 It is checked on every change, on Linux and macOS, by installing into an empty home, starting
 it, listing a real tmux session through the API, updating in place, and uninstalling.
@@ -68,7 +73,10 @@ own binary over the image's (`- /usr/bin/tmux:/usr/bin/tmux:ro`) or install nati
 cannot have the problem at all.
 
 The container listens on 8090, published on `127.0.0.1` only. `ARGUS_PORT=8100 docker compose
-up -d` puts it on another port when 8090 is taken.
+up -d` publishes it on another port when 8090 is taken (the link printed in `docker compose logs`
+still says 8090 — that is the port inside the container). It serves your home (`--root $HOME`,
+which replaces `roots`) and shares `~/.config/argus` — the token, devices, preferences — with a
+native install on the same machine.
 
 Rather pull than build? Every release is also an image, `ghcr.io/andreaderuvo/argus`: swap
 `build: .` for the `image:` line commented out in `docker-compose.yml`.
@@ -112,7 +120,7 @@ program and there is no native Windows build of it.**
 | | |
 |---|---|
 | **Linux** | natively, or in the container |
-| **macOS** | natively — `brew install tmux python@3.13`. No systemd, so the service flag says so and stops rather than pretending |
+| **macOS** | natively — `brew install tmux python@3.13`. No systemd, so `--service` says so and installs the rest without a service |
 | **Windows** | **inside WSL**, which is a Linux machine: the one-line installer works there unchanged. Not in Windows itself, and not because of Argus |
 | **A phone, a tablet, anything** | as the browser, which is the whole point |
 
@@ -149,7 +157,8 @@ dependencies are vendored.
 
 ## Configuration
 
-Everything is a key in `~/.config/argus/config.yaml`. A few also have a flag for one run
+Everything is a key in `~/.config/argus/config.yaml` (or `$XDG_CONFIG_HOME/argus/config.yaml`),
+made with a fresh token the first time Argus runs. A few also have a flag for one run
 (`listen`, `roots`, `tmux_socket` as `--socket`, `allow_write`, `allow_proxy`,
 `include_mounts` as `--mounts`, `drop_keep_days`); the rest are only keys.
 
@@ -157,39 +166,50 @@ Everything is a key in `~/.config/argus/config.yaml`. A few also have a flag for
 |---|---|---|
 | `listen` | `127.0.0.1:8080` | address and port |
 | `token` | generated | the only credential |
-| `roots` | `~` | the only paths that can be read at all |
-| `allow_write` | `false` | rename, move, delete, upload, save |
+| `roots` | `~` (written into a new config) | the only paths that can be read at all. A config with no roots refuses to start |
+| `allow_write` | `false` | rename, move, delete, upload, save — and everything else that writes: starting a team, proposing one, making or removing a git worktree, the drop-retention setting |
 | `allow_proxy` | `false` | reverse-proxy a loopback port |
-| `address` | the machine's full name | the one address other devices use: the QR code, the banner, and the invite to move there when Argus is opened at another. A browser remembers the token per address, so the IP, the short name and the full name would each ask for it |
+| `address` | the machine's full name | the one address other devices use: the QR code (`--qr`, *Open on another device*) and the invite to move there when Argus is opened at another. A browser remembers the token per address, so the IP, the short name and the full name would each ask for it |
 | `include_mounts` | `false` | add every mount point to the roots |
 | `launchers` | Claude Code, Codex, Gemini, a shell | what *Start something here* may start: a name and a shell line each. Yours replaces the shipped list — see [Starting an agent](Starting-an-agent) |
-| `agents` | none | keys for the agents running here: a name and a token each, able to do [five things](An-agent-driving-Argus) and nothing else |
+| `agents` | none | keys for the agents running here: a name and a token each, reaching only [a fixed list of routes](An-agent-driving-Argus) |
+| `agents_without_asking` | none | actions an agent may have done on request without your tap — see [What an agent can do](What-an-agent-can-do#letting-some-through-without-asking) |
 | `launches_a_minute` | 12 | the brake on starting things — a fan-out is a dozen in seconds, a runaway loop is hundreds |
 | `relay_a_minute` | 30 | the same, for sentences pushed into other sessions |
 | `ask_outside` | true | whether the System screen may *offer* to ask a stranger what this machine's public address is. Nothing happens without a press; `false` removes the button |
 | `tmux_socket` | tmux's default | which tmux server to drive |
-| `resize_policy` | `adapt` | `adapt`, `preserve`, `auto` — who sets the window size |
+| `resize_policy` | `adapt` | who sets a window's size: `adapt` — the browser that attaches takes it; `preserve` — the browser watches at whatever size the others have (tmux `ignore-size`); `auto` — takes it only when no other client is attached |
 | `max_preview_bytes` | 2 MiB | past this a text file arrives as its tail |
 | `viewers` | none | per-kind overrides of the cap above (PDF, mesh, spreadsheet, document, image), and telling the server an extension is really something else — see [Documents](Documents#size-caps-and-telling-the-server-what-a-file-really-is) |
 | `max_upload_bytes` | 2 GiB | per-file upload cap, 0 for none |
 | `drop_keep_days` | 0 | delete drops older than this many days, swept at startup and once a day. 0 keeps them for ever. Also `--drop-keep-days N`, and *Keep dropped files for* in Settings |
 | `drop_dir` | `argus-drops` | where a file [dropped on a session](Sessions-and-the-terminal#dropping-a-file-onto-a-session) lands. Relative means inside the first root, which is what keeps the default inside the jail on a machine serving `/data` rather than a home directory. An absolute path is taken as written and must sit inside `roots`. Empty and a session takes no drops |
-| `check_releases` | `true` | ask github.com once a day whether a newer tag exists. Sends nothing |
-| `watchers`, `runnable`, `report_to` | none | for a board across several machines — see [Security](Security#letting-a-board-do-something-without-giving-it-a-shell) |
+| `check_releases` | `true` | ask github.com once a day for the latest release. Sends nothing |
+| `tls_cert`, `tls_key` | none | serve HTTPS — both or neither. See [Security](Security#https) |
+| `watchers`, `runnable`, `report_to`, `obey_board`, `board_may_stop_argus` | none / off | for a board across several machines (a watcher may also carry `may_run`, `may_stop_argus`) — see [Security](Security#letting-a-board-do-something-without-giving-it-a-shell) |
 | `ntfy` | none | optional notifications when the browser is closed: server, an unguessable topic, optional token and the events to send. See [Notifications](Notifications#notifications-that-arrive-with-the-tab-closed) |
 
 ## Running it as a service
 
+The installer's `--service` does this for you. By hand:
+
 ```ini
 [Unit]
 Description=Argus
-After=network-online.target
+After=network.target
 
 [Service]
-ExecStart=/usr/bin/python3 -m app.main
-WorkingDirectory=/path/to/argus
-Restart=always
+ExecStart=%h/.local/bin/argus --allow-write
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
 ```
+
+(`%h/.local/bin/argus` is what the installer puts there; from a checkout use the Python that has
+its dependencies — `/path/to/python3 -m app.main` with `WorkingDirectory=/path/to/argus`. Leave
+out `--allow-write` for a read-only Argus.)
 
 Save as `~/.config/systemd/user/argus.service`, then:
 

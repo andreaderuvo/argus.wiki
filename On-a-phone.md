@@ -13,8 +13,8 @@ The navigation is a drawer that comes in from the left, and the **☰** in the h
 it. Tap the veil, tap a destination, or press Escape, and it goes away.
 
 It holds the rail's destinations — Files, Sessions, Windows, Prompts, Values, To do,
-System, Journal — each with its count. **An amber count means one of those sessions
-has stopped and is waiting for you**, the same as everywhere else.
+System, Journal. Sessions, To do and Windows carry a count. **An amber count means one of those
+sessions has stopped and is waiting for you**, the same as everywhere else.
 
 Two decisions inside that are worth saying out loud:
 
@@ -43,7 +43,7 @@ without opening anything is a real argument, just not the default one.
 ## A window's title bar
 
 A window narrower than **520px** keeps its name, the `i`, a **⋯** and Close. Everything
-else — the bell, the pairing, full screen, moving it to another desk — is in the sheet
+else — the bell, the chain, full screen, moving it to another desk — is in the sheet
 behind the ⋯.
 
 Two things about how that is decided:

@@ -31,7 +31,8 @@ names, or the program of any launcher in your config.
 **The agent's own hooks come first.** An agent wired with *Let your agents ring* or with
 [the Argus plugin](The-Argus-plugin) says when a turn starts and when it stops, and Argus
 believes that over its pane. Claude Code says so through `UserPromptSubmit`, `Stop` and
-`Notification`. Codex 0.160 and later says so through `UserPromptSubmit`, `Stop` and
+`Notification` (and, with the plugin, `PermissionRequest`). Gemini CLI, on versions with hooks,
+through `AfterAgent` and `Notification`. Codex 0.160 and later says so through `UserPromptSubmit`, `Stop` and
 `PermissionRequest`. Codex runs its hooks only after you have reviewed them in Codex, so Argus
 does not count a Codex as hooked until its hooks have actually been heard. Until then its pane
 is watched like any other. See [Agents](Agents).
@@ -79,14 +80,20 @@ on goes after two weeks.
 
 ## The key bar
 
-A phone has no Ctrl, no Esc and no arrows. The bar under the terminal has them, plus:
+A phone has no Ctrl, no Esc and no arrows. The bar under a full-screen terminal (`#/term`) has
+them — Settings → Sessions → *Key bar under a session*: when there is no keyboard (the default),
+always, or never. In a desk window the same copy, fit and hold buttons are in the title bar. In
+order, the bar scrolls sideways:
 
-- **`^B`** — the tmux prefix as one key. Useful on a desktop too: Firefox keeps Ctrl+B for
-  its bookmarks, so the keystroke never reaches the page.
 - **`Ctrl`** — sticky: tap it, then the next character becomes a control code.
-- **⧉ copy**, **⤢ fit**, **🔒 hold**, **A− A+**, and a keyboard toggle.
-
-The bar scrolls sideways; the order is the priority order.
+- **Esc**, **Tab**, the arrows **↑ ↓ ← →** (held, they repeat: 400 ms, then every 40 ms).
+- **Copy the selection** (⧉).
+- **`^B`** — the tmux prefix as one key. Useful on a desktop too: Firefox keeps Ctrl+B for
+  its bookmarks, so the keystroke never reaches the page. Then **`^C`**, **`^D`**, **`^U`**.
+- **Fit the session to this screen** (⤢), **Watch without changing the size** (🔒 — and *Take the
+  size back*), **Smaller** / **Bigger** (A− A+, 5–22 px).
+- **Keyboard** — brings the phone's keyboard up on the terminal.
+- **Write a line in a box instead** (the pencil) — the box below.
 
 ## Two clients, one size
 
@@ -262,7 +269,7 @@ itself, tmux never enters copy-mode, and only that program's own key brings you 
 The same names work at a shell prompt, and in an agent's own input box. Type
 
 ```
-echo {{genpat_paper.paper_tex}}
+echo {{genpat_paper.paper_text}}
 ```
 
 and as the closing braces land it becomes the path. What you typed has already gone to
@@ -273,7 +280,8 @@ then the value.
 unambiguous; in a terminal it is not — `{...}` already belongs to the shell, to JSON, and
 to most languages. The doubled form cannot collide with any of them, so `{"a": 1}` and
 `mv x{,.bak}` are never touched. Settings offers `{{ }}`, `{ }` and `@{ }`; the first is
-the default and a saved prompt accepts all three.
+the default. A saved prompt always accepts `{x}` and `{{x}}`, and `@{x}` only when that is the
+form chosen.
 
 **Typed, pasted, or half of each.** One buffer holds what has gone to the session, so you
 can paste `{{pap`, type `er}}`, and it is still a placeholder — including through the
@@ -308,11 +316,12 @@ Argus drops the clean cases: a word repeated within a moment of the keyboard com
 it, and a whole word repeated within 120ms of itself. Single characters are never dropped
 — two of the same letter are two keystrokes, and losing one would be worse than the bug.
 
-For the rest there is **a box to write in**, from the pencil in the key bar. It is an
+For the rest there is **a box to write in** — already open on a phone (a touch screen with no
+mouse), and the pencil in the key bar shows or hides it. It is an
 ordinary text field, so predictive typing behaves the way it does everywhere else on the
 phone, and the finished line is handed to the session in one go — the bug is in the path
 between the keyboard and the terminal, and this does not take that path. Enter sends,
-Shift+Enter starts a new line, ↵ puts the text in without running it, and placeholders are
+Shift+Enter starts a new line, the ↵ button puts the text in without running it, and placeholders are
 filled in on the way.
 
 It is also simply better for writing a paragraph to an agent, which is most of what a
@@ -378,7 +387,7 @@ closes it on every terminal at once:
 | **model** | what the agent says it is running. Nothing outside it can know: the process is called `claude` whatever is behind it, and a model named in a config is the one it started with rather than the one `/model` chose since |
 | **tmux** | where tmux sees the session, which for an agent is where it was launched. Shown only when it disagrees with the next one — when they agree, one chip carries both |
 | **the agent's name** | where the agent itself says it is working. `claude:` and `codex:` rather than "process", because on a desk holding both that is the distinction that matters |
-| **desk** | the folder this desk opens in — what a browser lands on and what `{folder}` fills in |
+| **desk** | the folder this desk opens in — what a browser lands on (and what `{folder}` falls back to when tmux cannot say where the sending session is) |
 | **values** | the set of placeholders this desk fills from |
 
 The folders are places you can go: press one and a file browser opens there; press *values*
@@ -394,10 +403,10 @@ the program a wrapper was pointed at — and only by basename, so a folder calle
 
 ### An agent that moves without moving
 
-The folder on a terminal's title bar is **the pane's process directory** — what tmux reports
-as `#{pane_current_path}`, which is `/proc/<pid>/cwd` of whatever is running in that pane.
-For a shell that is exactly right: `cd` really does `chdir()`, and the mark follows within
-ten seconds.
+The folder on a terminal's title bar is, in order: what the agent **said** (`@argus_cwd`, below);
+else the directory of the program in the foreground of that pane (`/proc/<pid>/cwd`); else
+tmux's `#{pane_current_path}`; else where the pane started (marked as not live). For a shell that
+is exactly right: `cd` really does `chdir()`, and the mark follows within ten seconds.
 
 For an agent it is right and useless. Claude Code and Codex run your commands in children
 and keep their own idea of where they are; the agent's own process never calls `chdir()`, so
@@ -441,8 +450,8 @@ worth knowing which is which:
 | the desk's folder | where a file browser in that desk lands |
 | the session's directory | where the agent actually is, and what `{folder}` becomes |
 
-Argus asks tmux for it when the prompt is filled in and shows you the answer, falling back to the
-desk's folder if the session cannot say. Nothing here changes where an agent is running:
+Argus asks tmux for it when the prompt is filled in — for the preview (hover, ⋯) as for the
+send, so what you see is what goes — falling back to the desk's folder if the session cannot say. Nothing here changes where an agent is running:
 that was decided when the session was made.
 
 ### Keeping them open instead
@@ -465,9 +474,6 @@ when you do want somewhere else you tap the name and it stays. Being asked "whic
 session?" every single time is the click worth removing; guessing silently is worse than
 asking, which is why it is shown rather than assumed.
 
-Deleting one takes no confirmation: the row is replaced, where it stood, by a red line
-with **Undo** in it, and after five seconds it is done. A dialog for something that small
-charges you a click every time to save you from a mistake you can already take back.
 
 **Hovering a prompt shows what it will actually say**, filled in, without sending
 anything — the placeholders resolved, the folder of the session it would come from, the
@@ -477,8 +483,8 @@ screen the ⋯ shows the same thing.
 **Each prompt says whether it runs.** Open it and the switch is beside its folder:
 *waits for Enter* or *sends it*. Some prompts are errands — run the tests, make the plan —
 and want to go; others hand over something to look at, and pressing Enter for you would be
-presumptuous. It is off by default, and a prompt that will run carries a **↵** in the list,
-so you know before you tap rather than after.
+presumptuous. It is off by default, and every prompt in the list says which it does — **sends**
+or **types** — so you know before you tap rather than after.
 
 The **⋯** on a row is for the times a word wants changing before it goes: it shows the
 text filled in, lets you edit it once and sends it. That edit is not kept — the library is
@@ -491,7 +497,8 @@ taken from the *other* terminal in the desk — the one whose work is being hand
 ### Prompts
 
 The wording is a **prompt**, and prompts are a library that follows you between
-desks. **Prompts**, in the bottom bar, is where they are written: rename, duplicate,
+desks. The **Prompts** screen (`#/prompts` — in the sidebar, or the bottom bar on a phone; not the
+desk's *Prompts* button, which opens the window that sends them) is where they are written: rename, duplicate,
 delete — deleting takes no confirmation, the row becomes a red line with **Undo** in it
 for five seconds — and each one shown filled in as you type. The window on the desk only
 picks one and sends it: a place you pass through in a hurry is the wrong place to keep a
@@ -537,8 +544,8 @@ stays open while the window is there.
 **Counts sit beside the names**, so a shut group still says how much is in it, and a prompt
 says how many placeholders it will fill before you open it.
 
-**A ↵ beside a prompt means it sends itself** — it is a mark, not a button. It says what
-will happen when you press the row; it is not a second thing to press.
+**"sends" or "types" beside a prompt** says what pressing the row will do — sent with its Enter,
+or typed in for you to send; it is a label, not a second thing to press.
 
 **Send to more than one session at once.** The chips at the top say where a prompt is
 going, and you tap them on and off: two agents, three, or one. Sending the same instruction
@@ -561,13 +568,16 @@ sending it.
 
 ### Placeholders
 
-Three are filled in from the situation itself, so you never have to write them down:
+Some are filled in from the situation itself, so you never have to write them down:
 
 | | |
 |---|---|
 | `{folder}` | the **sending session's own working directory** — see above |
 | `{from}` | the session handing over |
 | `{to}` | the session receiving it |
+| `{plan}`, `{bridge}`, `{every}`, `{limit}`, `{tries}` | for an older Two agents pair: its files and its loop settings |
+
+The names that come from the situation cannot be typed over in the Prompts window.
 
 They are defaults, not reserved words: define `folder` in a set and yours wins. That is
 the right answer when every prompt in a project should point at one directory rather than
@@ -620,7 +630,7 @@ And the sheet shows **what will actually be typed**, filled in, before anything 
 
 ### Sending, and the Enter
 
-A prompt goes into the other agent's box and, unless it is marked with ↵, stops there: what
+A prompt goes into the other agent's box and, unless it is marked **sends**, stops there: what
 to do with it is the point of handing it over.
 
 For the ones marked to send themselves, the return is a **separate write** half a second

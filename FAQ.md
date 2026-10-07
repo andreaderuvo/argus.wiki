@@ -18,9 +18,9 @@ but a shell is a shell.
 No. It attaches as an ordinary client, the way a second terminal window would. Kill Argus
 and every session carries on; it keeps no state your work depends on.
 
-The one thing it can change is the *size* of a window, because two clients on one session
-cannot both pick it. That is a choice you make: `resize_policy`, and the lock button on
-each terminal.
+What it changes in tmux it changes because you asked: the *size* of a window (two clients on one
+session cannot both pick it — `resize_policy`, and the lock button on each terminal), a session's
+look or the tmux config when you apply one, and the sessions you start or end.
 
 ## Is there a Docker image?
 
@@ -34,7 +34,7 @@ at the same path, the tmux socket — and the isolation you might expect is give
 
 ## Does it phone home?
 
-It asks **github.com** once a day whether a newer tag exists, and says so once if there is.
+It asks **github.com** once a day for the latest release, and says so once if there is.
 It sends nothing doing it: no identifier, no configuration, not even which version is
 running. It never updates itself.
 
@@ -42,13 +42,17 @@ running. It never updates itself.
 check_releases: false      # and it never asks
 ```
 
-Nothing else leaves the machine. There is no analytics, no error reporting, no account.
+Nothing else leaves the machine on its own. What you can turn on, each of which you set up or
+press: ntfy notifications (`ntfy`), reporting to a board (`report_to`), *what is my public address*
+on the System screen (`ask_outside`), and fetching a link into a folder. There is no analytics, no
+error reporting, no account.
 
 ## Something is running and I want to know when it finishes. Can it tell me?
 
 Yes, per session, and it can tell *finished* apart from *asking you something*. The setup
 is one button for Claude Code, Codex and Gemini (*Settings → Let your agents ring*), or the
-[Argus plugin](The-Argus-plugin) for Claude Code and Codex. See [Notifications](Notifications).
+[Argus plugin](The-Argus-plugin) for Claude Code and Codex (Gemini CLI gets its tools as an
+extension). See [Notifications](Notifications).
 
 Browser notifications normally need HTTPS. Over plain HTTP on a LAN there is a way round
 it, and that page has it.
@@ -71,7 +75,7 @@ gone; [its page](Two-agents) remains for pairs started with it.)
 
 ## Can a prompt press Enter for me?
 
-Yes — a prompt carries a ↵ mark if it should send itself, and the ones that hand work over
+Yes — every prompt in the list says **sends** (it presses Enter) or **types** (you do), and the ones that hand work over
 deliberately do not: what to do with a handover is the point of handing it over.
 
 The return goes as a **separate write** half a second after the text, which sounds like a
@@ -139,8 +143,8 @@ locks — but there are no accounts and no per-user anything.
 
 ## Does it draw mermaid diagrams in a markdown file?
 
-Yes. A fenced block whose language is `mermaid` is drawn, in this app's palette rather than
-mermaid's own themes, and it redraws when you switch theme. The library is vendored like
+Yes. A fenced block whose language is `mermaid` is drawn — in mermaid's own themes by default, or
+the app's palette (Settings → Documents → *Diagram colours*) — and it redraws when you switch theme. The library is vendored like
 everything else and loaded only when a document actually has a diagram in it.
 
 If one does not appear: reload the page — the app's code (`app.js` and its modules) is fetched when the page loads, so an old
@@ -173,7 +177,8 @@ If the folder is a git repository it will also make a **worktree** on a new bran
 agent in there, which is how you get a second agent on the same code without the two of them
 editing one checkout.
 
-Two consequences worth knowing: what it may start is a list you write (so this endpoint is not
+Two consequences worth knowing: what it may start is a list — Claude Code, Codex, Gemini and a
+shell until you write your own `launchers`, which then replaces it (so this endpoint is not
 "run anything", unlike the terminal beside it), and each entry is a shell line run through your
 login shell, so `conda activate x && claude` is a valid launcher. See
 [Starting an agent](Starting-an-agent).
@@ -184,9 +189,11 @@ Yes, if you give it the way to. The [Argus plugin](The-Argus-plugin) (Claude Cod
 `argus-mcp` gives it tools: `ask` you a question and wait for the tap on your phone, `ring`
 you, see `who` else is working, `relay` a sentence to another session, `start_agent` (in its
 own worktree), `open_desk` and `rename_desk` ("open a desk called pippo with a Codex and a
-Claude in it"), and read the `teams` and your `prompts`. It cannot answer its own questions,
-start or stop a team, delete files, or remove a desk. See
-[An agent driving Argus](An-agent-driving-Argus).
+Claude in it"), work your to-do list (`todos`, `todo_set`, `todo_add`), read the `teams`, take
+part in one and design one (`team_check`, `team_propose`), and read your `prompts`. What its key
+cannot do — start or stop a team, end a session, start an agent with no questions — it may
+`request`, and you tap **Do it** or **No**. It never answers its own questions, deletes files
+through Argus, or removes a desk. The whole table: [What an agent can do](What-an-agent-can-do).
 
 ## Which browsers?
 
@@ -194,7 +201,7 @@ Anything current. Chrome, Firefox and Safari are all used; the terminal is xterm
 the PDF viewer is pdf.js, both of which Argus ships rather than relying on the browser's.
 
 The PDF viewer is drawn by Argus precisely so the answer does not depend on which browser
-you have.
+you have — unless you choose the browser's own (Settings → Documents → *PDF viewer*).
 
 ## It is not in my language. How much work is adding one?
 

@@ -1,9 +1,10 @@
 # Reaching it from outside
 
-Argus listens on plain HTTP and is guarded by a token. That is fine on a LAN or a VPN and not
+Argus listens on plain HTTP by default (or HTTPS, with `tls_cert` and `tls_key` in the config —
+see [Security](Security#https)) and is guarded by a token. That is fine on a LAN or a VPN and not
 fine on the open internet, so the question is how the phone gets to the machine.
 
-The examples below use 8080. Use your port: 8080 by default, 8080 in Docker.
+The examples below use 8080. Use your port: 8080 by default, 8090 in the Docker container.
 
 ## The short answer: not by opening a port
 

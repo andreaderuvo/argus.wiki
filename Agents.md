@@ -1,17 +1,18 @@
-# What each agent can do
+# Claude, Codex, Gemini and the rest compared
 
 Argus does not care what runs in a session: if it runs in a terminal, it works — you see it,
 type into it, hand it prompts and read the files it writes. That part has no matrix.
 
 What *does* differ is the handful of things where the agent has to meet Argus halfway: it has
-to tell us something no amount of watching from outside can work out. There are two, and this
-is who can do them.
+to tell us something no amount of watching from outside can work out: when a turn starts, when
+it finishes or wants you, and which folder it is in. This is who can do them.
 
 | | Claude Code | Codex | Gemini CLI | a shell |
 |---|---|---|---|---|
 | Terminal, files, documents, prompts | yes | yes | yes | yes |
 | Prompts, with the Enter pressed for you | yes | yes | yes | yes |
 | [Teams](Teams) | yes | yes | yes | — |
+| In a team: `team_task`/`team_done`, and the Stop guard that sends it back to report | yes (plugin) | yes (plugin) | the tools only, no guard | — |
 | **Says when a turn starts** | yes — `UserPromptSubmit` | yes — `UserPromptSubmit` (0.160 and later) | no | no |
 | **Rings when it finishes or wants you** | yes — `Stop`, `Notification` | yes — `Stop`, `PermissionRequest`; `notify` before its hooks are reviewed | yes, on versions with hooks — `AfterAgent`, `Notification` | no |
 | **Says which folder it is in** | yes — the status line hook | **no** | **no** | not needed |
@@ -19,8 +20,9 @@ is who can do them.
 | [Argus as MCP tools](An-agent-driving-Argus#as-mcp-tools-the-agent-sees-for-itself) | yes | yes | yes | — |
 | [The Argus plugin](The-Argus-plugin) (hooks + tools in one install) | yes | yes | tools only (an extension) | — |
 
-The bold rows are switches in *Settings*, and they write into the agent's own configuration
-file: **Let your agents ring** and **Let your agents say where they are**. They keep a copy of
+The bold rows come from two switches in *Settings*, which write into the agent's own
+configuration file: **Let your agents ring** (the first two rows) and **Let your agents say where
+they are** (the third). They keep a copy of
 the file as it was before Argus first touched it, they report a hook you wrote yourself rather
 than replacing it, and turning them off takes back only what carries Argus's own marker. The
 plugin is the other way to the same hooks, installed from the agent instead.

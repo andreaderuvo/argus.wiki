@@ -5,24 +5,29 @@ started with `--allow-write`.
 
 ## Getting around
 
-- **Type a path where the path is shown.** Click the address in the header and it becomes a
-  box: write `/mnt/data/…`, press Enter, and you are there — no walking three folders a
-  click at a time. `~` means your home. Folders are offered as you type, from the folder
+- **Type a path where the path is shown.** Click the path bar at the top of the pane and it
+  becomes a box: write `/mnt/data/…`, press Enter, and you are there — no walking three folders a
+  click at a time. `~` means Argus's home — the one you set (hold the home button to move it),
+  else the first configured root; not necessarily your `$HOME`. Folders are offered as you type, from the folder
   you are writing into. A path that is not there says so in the box, in red, and the
   listing under it stays where it was rather than emptying. Escape, or clicking away,
   cancels; only Enter commits. Copying the path is now a button inside that box — it used
   to be what clicking the address did, which is a thing wanted rarely and guessable by
   nobody, while going somewhere by name had no way in at all.
-- **List or tree**, switchable per pane; hidden files on or off.
-- **Search** within a folder, recursively, skipping the directories nobody means
-  (`node_modules`, `.git`, `target`, `.cache`…).
+- **Icons, a list, or a tree** (below); hidden files on or off. The **home** button goes home —
+  hold it (or right-click) to pick a place or move home; **↻** reads the folder again; the split
+  button opens a second pane.
+- **Search** within a folder, recursively, by **file name** (not content), skipping hidden
+  directories and the ones nobody means (`node_modules`, `.git`, `target`, `.cache`…): at most 12
+  levels deep, 200 hits, 300,000 entries visited.
 - **Favourites**, kept on the server so every device sees the same ones. There are three
   separate lists — `main` (the Files screen), `sidebar`, and `windows` — because a pane in
   a desk wants different pins from the sidebar. The strip says which list you are looking
-  at. The star pins *the folder you are in*; the ✕ on a row removes that row.
+  at. The star pins *the folder you are in*, the ⋮ on any row pins or unpins that one, and the ✕ on
+  a favourite removes it.
 - **Two panes** side by side, and the second pane is the default destination for a move or
   a copy.
-- **Drag a row where you want it.** Onto the other pane, or onto any folder you can see —
+- **Drag a row where you want it** (with `--allow-write`). Onto the other pane, or onto any folder you can see —
   in either pane, including the one you are dragging from. The folder under the pointer
   wins over the pane behind it, which is the commonest move there is and the one every
   file manager has done since 1984. What is under the pointer is outlined, and the chip
@@ -38,9 +43,10 @@ Rename, move, copy, delete, new folder, upload. Nothing is ever overwritten sile
 name that already exists is refused rather than replaced, and a delete of a non-empty
 folder has to be confirmed.
 
-**Three of them are on the row itself** — copy the path, rename, delete. Everything else
-lives behind the ⋮, which is right for moving, copying and downloading: you do those
-thinking about it. These three are not those. They are what you do to the thing you are
+**Three of them are on a list row itself**, shown when the pointer is over it — copy the path,
+rename, delete. Everything else lives behind the ⋮, which is right for moving, copying and
+downloading: you do those thinking about it. (The ⋮ and these buttons exist with `--allow-write`;
+a tree row has the ⋮ only.) These three are not those. They are what you do to the thing you are
 already looking at, and going through a sheet to reach them is three taps for a two-tap
 thought.
 
@@ -72,13 +78,14 @@ because only one can be on and being adjacent is the whole explanation.
 - **The tree** expands folders in place, for following a path down without losing where you
   came from.
 
-Same click and the same menu in all three: a right-click where there is a right button, a
-**long press** where there is not — half a second, with enough slack for a hand that is never
-quite still, and the tap that would otherwise follow it is swallowed so the menu does not also
-open the folder behind itself. A browser in a
+The same click in all three. **Icons** also open their menu with a right-click, or a **long
+press** on a touch screen — half a second, with enough slack for a hand that is never quite still,
+and the tap that would otherwise follow is swallowed so the menu does not also open the folder;
+list and tree rows have the ⋮ for it. A browser in a
 window remembers its own arrangement; the panes and the sidebar share one.
 
-**Uploading** takes drag-and-drop onto a pane, or the ↑ button. Files are streamed to a
+**Uploading** takes drag-and-drop onto a pane, or **Upload files** (the ↑ button) — at most
+`max_upload_bytes` a file (2 GiB by default), a cap a fetched link obeys too. Files are streamed to a
 dotted part-file and renamed into place only once complete, so an interrupted upload never
 leaves a truncated file wearing the real name.
 
@@ -86,17 +93,19 @@ leaves a truncated file wearing the real name.
 for that and hands you its absolute path, which is what a terminal wants — see [dropping a
 file onto a session](Sessions-and-the-terminal#dropping-a-file-onto-a-session).
 
-**Text you have, rather than a file you have**, is the third button in the row: it opens a
+**Text you have, rather than a file you have**, is the **Paste a large piece of text and get a
+path to it** button in the folder's tool row (after search, New folder, Upload files and *Fetch a
+link into this folder*): it opens a
 window you paste into, and what you paste is written into this folder as a file, with the
 path handed back — see
 [text you have, as a file you can name](Sessions-and-the-terminal#text-you-have-as-a-file-you-can-name).
 
 **Pasting a screenshot** — Ctrl+V in a listing — writes the clipboard image into the folder
-you are looking at, named `screenshot-1.png`, `screenshot-2.png`, and hands the path back
+you are looking at (or, with no pane open, into the drop folder), named `screenshot-1.png`, `screenshot-2.png`, and hands the path back
 to the clipboard so you can paste it into a session as the next instruction. The number is
 the server's: it fills gaps and never overwrites.
 
-**What a folder weighs** is a button on the row, not a column, because finding out means
+**What a folder weighs** is a button on a list or tree row (not on icons), not a column, because finding out means
 walking the tree. It stops at 400k entries or twenty seconds and then says "at least"
 rather than presenting a partial sum as a total. Symlinks are counted as the small things
 they are and never followed.

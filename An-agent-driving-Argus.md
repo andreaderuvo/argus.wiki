@@ -14,7 +14,8 @@ a way to work that does not involve being told a secret it could look up.
 
 Two things follow.
 
-**A key of its own, which opens seventeen routes and nothing else.** The master token can kill sessions, delete
+**A key of its own, which opens a fixed list of routes and nothing else** (`AGENT_ROUTES` in
+`app/auth.py`, held by a test — the table below). The master token can kill sessions, delete
 files, expose a loopback port to the network, mint and revoke device tokens, empty the journal
 and stop the server. None of that is needed to hand work to another agent. So there is a fourth
 kind of key beside the master token, the per-device ones and a board's read-only watcher:
@@ -37,13 +38,15 @@ What it may do, by what it is for (`AGENT_ROUTES` in `app/auth.py` is the list):
 | start another agent | `POST /api/tmux/launch` — from your launcher list; `POST /api/git/worktree` — a checkout of its own (with `--allow-write`, inside the roots; removing one is not here) |
 | lay out a desk | `POST /api/desks` — make one, find one by name, rename one, show it; nothing that removes a desk or what is in it |
 | show an orchestration | `GET` and `POST /api/runs` — the noticeboard a watched run draws on |
-| know where a team is | `GET /api/teams` — read only; starting, pausing and stopping stay with you |
+| know where a team is | `GET /api/teams` — read only; starting, pausing and stopping it may only request |
+| the to-do list | `GET /api/todo`, `POST /api/todo`, `PATCH /api/todo/<id or #n>` — read, add, move along; deleting one it may only request |
 | take part in a team | `GET /api/teams/task`, `POST /api/teams/done`, `GET /api/teams/expecting` — its own task and its own report, nothing else |
 | design a team | `POST /api/teams/check` (read only) and `POST /api/teams/propose` — a `team.yaml` in a folder, and a bell; never a team started |
 | ask for anything else, on your tap | `GET /api/agent/actions`, `POST /api/agent/request`, `GET /api/agent/request/<id>` — put to you as Do it / No; done by Argus only on Do it. See [What an agent can do](What-an-agent-can-do) |
 
-And what it may not: read, write or delete a single file; kill or rename a session; proxy a
-port; start, pause or stop a team; answer a question; mint or revoke a token, empty the
+And what it may not do **by itself**: read, write or delete a file through Argus; kill or rename a
+session; start, pause or stop a team; start an agent with no questions — those it may *request*,
+for your tap. And not at all: proxy a port, answer a question, mint or revoke a token, empty the
 journal, stop the server.
 
 **And no WebSocket, ever.** The terminal is a WebSocket, and holding one is the ability to type
@@ -61,13 +64,16 @@ working will make none.
 {
   "machine": "worklab-01",
   "sessions": [
-    {"name": "builder",  "agent": "claude", "folder": "/srv/work/api", "wants_you": false},
-    {"name": "reviewer", "agent": "codex",  "folder": "/srv/work/api", "wants_you": true}
+    {"name": "builder",  "agent": "claude", "folder": "/srv/work/api", "state": "working", "wants_you": false},
+    {"name": "reviewer", "agent": "codex",  "folder": null, "state": "waiting", "wants_you": true}
   ],
   "asking": ["reviewer"],
   "launchers": ["Claude Code", "Codex", "Gemini", "A shell"]
 }
 ```
+
+(Shortened: each session also carries `state_since`, `model`, `attached` and `windows`. `folder` is
+what the agent *said* — `@argus_cwd`, from its hook — so it is null for one that does not say.)
 
 `POST /api/relay` is what you do when you drag a prompt onto a terminal, offered to the thing
 already in a session: *I have finished, go and look.* It carries text rather than the name of a
@@ -118,8 +124,13 @@ what it is for, and [Writing an orchestrator](Writing-an-orchestrator) for every
 
 ## Without handling a token at all
 
-[`tools/argus-say`](https://github.com/andreaderuvo/argus/blob/master/tools/argus-say) reads the configuration itself, prefers the `agents:` key and falls back to
-the master token only when there is none:
+[`tools/argus-say`](https://github.com/andreaderuvo/argus/blob/master/tools/argus-say) reads the configuration itself: `$ARGUS_TOKEN` and `$ARGUS_URL` win, then the
+`agents:` key, then the master token only when there is none (`$ARGUS_CONFIG` points it at another
+config; `$ARGUS_SESSION` names its session when tmux cannot). The verbs: `who [--json]`,
+`relay <session> "<text>" [--file F] [--run]`, `ring "<text>" [--why asking|done|failed]`,
+`start <launcher> --name N [--in DIR] [--prompt P] [--run] [--worktree BRANCH] [--option K=V] [--desk]`,
+`teams`, `task`, `turn [--status S] [--file F] "<summary>"`, `team-check [FILE]`,
+`team-propose [FILE] [--in DIR]`, `request <action> [key=value…] [--why W] [--wait S]`:
 
 ```bash
 argus-say who
@@ -129,6 +140,8 @@ argus-say task                                    # in a team: my task, as JSON
 argus-say turn --status OK "kept it; next: the index"   # in a team: my turn, reported
 argus-say team-check team.mmd                     # a team I wrote: does it check?
 argus-say team-propose team.mmd --in ~/work/api   # …then offer it to the person
+argus-say request team_pause team=Kraken-paper --why "the market is closed"   # on your tap
+argus-say teams                                   # the teams, round and whose turn
 argus-say start "Claude Code" --name fix-42 --in ~/work/api \
           --worktree fix-42 --prompt "read the failing test and fix it"
 ```
@@ -207,11 +220,17 @@ gemini mcp add argus argus-mcp             # Gemini CLI
 | `prompts` | your prompt library |
 
 Nothing here is new power: each tool is a route the agent key already opens, through
-`argus_client`, with the same brakes. Two refusals are on purpose. An agent cannot **answer** a
-question (the value of asking is that a person did), and it cannot start another agent with
-*everything, no questions* (`--dangerously-skip-permissions` and the like): the agent key gets a
-403 saying that choice is yours. Teams are read only, bar an agent's own task and its own report,
-and a team it proposes — written for you to start, never started. Standard library, stdio, no SDK; checked
+`argus_client`, with the same brakes. An agent cannot **answer** a question (the value of asking
+is that a person did). Starting another agent with *everything, no questions*
+(`--dangerously-skip-permissions` and the like) through `start_agent` is a 403 — it may `request`
+it, and you decide; the same for starting, pausing or stopping a team.
+
+Defaults differ by interface, on purpose: the MCP `start_agent` presses Enter after the prompt and
+puts the window on the desk, where `argus-say start` and the Python `launch()` type the prompt and
+leave the Enter to you unless `--run` / `run=True`; the MCP `ring` defaults to *done*, `argus-say
+ring` to *asking*; `argus-say start --desk` is a switch (the desk on screen), where `start_agent`'s
+`desk` names one. `argus-mcp` is `tools/argus-mcp` in the repository — on the PATH after the
+installer, or registered by the plugin. Standard library, stdio, no SDK; checked
 against a real `claude -p` calling `who`, `relay` and `ring`.
 
 ## The brakes, and what they are not

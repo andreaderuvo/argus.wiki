@@ -1,6 +1,7 @@
 # Settings and languages
 
-Settings is the sliders icon in the header.
+Settings is the sliders icon in the header (`#/settings`). The table is the rows people look for
+most; every group is described below it.
 
 | Setting | What it does |
 |---|---|
@@ -12,8 +13,8 @@ Settings is the sliders icon in the header.
 | Tree view | expand folders in place instead of navigating into them |
 | Wrap long lines | the default when previewing a text file |
 | Open files inside the desk | a file opened from a window becomes a window |
-| Terminal font size | applied the next time a session opens |
-| tmux configuration | edit `~/.tmux.conf` and hand it to every session |
+| Terminal font size | 9–22 px, applied the next time a session opens (its own row, after *About Argus*) |
+| tmux configuration | edit `~/.tmux.conf` (or `~/.config/tmux/tmux.conf`) and hand it to every session (`#/tmuxconf`) |
 | Open on another device | a QR code with the address and the token |
 
 ## Getting to one of them
@@ -35,14 +36,14 @@ built:
 | | |
 |---|---|
 | **Go to** | the keyboard list, the tmux configuration, prompts and placeholders, the QR code for another device, the live API, installing it on this device (until it is installed), and the language. Not settings — doors. They are first because three of them are why people open this screen. |
-| **Look** | the theme, and whether a phone gets a bar along the bottom. |
-| **Files** | hidden files, the sidebar, split panes, tree view, whether a file opened from a desk stays in the desk. |
-| **Documents** | line wrapping, line numbers, which viewer each extension gets, which PDF viewer, diagram colours, and how a PDF you have not read before opens. |
-| **Interruptions** | the sound, and the one button that wires your agents to ring. |
-| **Placeholders** | how one is written, whether typing one in a session expands it, whether a prompt may take a value from another set, the pause before the Enter that follows a prompt, a switch for pressing it twice, and asking before sending a prompt with a gap in it. |
-| **Sessions** | the key bar under a session, and letting your agents say which folder they are in. |
-| **Devices** | a token per device, when it was last used, and revoking one on its own. Only visible to the token from the config. |
-| **This copy** | the version and whether a newer one exists. *About Argus* (the repository, the documentation, the site) follows it. |
+| **Look** | the theme, and *Bar along the bottom* — whether a phone gets one. |
+| **Files** | hidden files, the sidebar, split panes, tree view, whether a file opened from a desk stays in the desk, and *Keep dropped files for* (only with `--allow-write` and a `drop_dir`). |
+| **Documents** | *Wrap long lines*, *Line numbers*, which viewer each extension gets, *PDF viewer* (built in or the browser's), *Diagram colours* (auto, colourful, forest, flat), and *How a PDF opens* (whole page, page width, as it comes). |
+| **Interruptions** | the sound, *Desktop notifications* (over HTTPS only), *Let your agents ring* (wires their hooks), and *The Argus plugin in Claude Code / Codex* — installed or not, which version, **Install** / **Update**, the sessions still on an older plugin and *Reload in N waiting*. |
+| **Placeholders** | *How a placeholder is written* (`{{ }}`, `{ }` or `@{ }`), whether typing one in a session expands it, whether a prompt may take a value from another set, *Pause before the Enter* (500 ms by default, 0–3000), *Press Enter twice*, and *Ask before sending one with a hole in it*. |
+| **Sessions** | *Key bar under a session* (when there is no keyboard — the default —, always, never), and *Let your agents say where they are* (which folder). |
+| **Devices** | a token per device: **Add a device**, **Rename**, when each was last used, and revoking one on its own. Managed only with the token from the config — a device's own token sees the list's heading and a line saying so. |
+| **This copy** | the version and whether a newer one exists (Alt+V says the same, with the commit and the plugin in each agent). *About Argus* (the repository, the documentation, the site) follows it. At the bottom of the page: the roots, the resize policy, the preview limit, whether files may be changed, and **Forget token on this device** (sign out). |
 
 ### The pause before the Enter
 
@@ -70,7 +71,7 @@ The same bargain as the bell, for a different fact: it writes a status line hook
 Code's own configuration, and from then on every turn tells Argus which folder that agent
 considers current. Only Claude Code can — Codex has no equivalent and is listed as unable
 rather than offered a switch that does nothing. See
-[What each agent can do](Agents).
+[Claude, Codex, Gemini compared](Agents).
 
 ### How often System reads
 
@@ -82,10 +83,10 @@ numbers you are looking at.
 
 ### Emptying the journal
 
-On the **Journal** screen: **Clear the journal**, with a choice of how much: everything, or only what is
+On the **Journal** screen: **Clear…**, with a choice of how much: everything, or only what is
 older than a day, two days, or a week. It says how many entries went. The journal is what
-tells you whether anybody has been in, so it is deliberately not something that empties
-itself on a schedule you forgot you set — see [Security](Security#the-journal).
+tells you whether anybody has been in, so it is not emptied on a schedule; it only trims
+itself to the last 5,000 entries once it passes 7,000 — see [Security](Security#the-journal).
 
 ### Which PDF viewer
 
@@ -101,7 +102,8 @@ much as it will take.
 
 ## Adding a language
 
-A catalogue is a flat JSON object whose keys are the English strings:
+A catalogue is a JSON object with its `code` (`de`, `pt-br`), its `name`, and `strings` — a flat
+map whose keys are the English strings:
 
 ```json
 {
@@ -113,7 +115,9 @@ A catalogue is a flat JSON object whose keys are the English strings:
 
 Translating it needs no tooling and no knowledge of the code, a missing entry falls back to
 English rather than showing a blank, and the source keeps saying what it means. Import it
-from Settings → Language, or drop the file into the `lang/` folder beside the config (`~/.config/argus/lang/` by
-default). A file you add
+from Settings → Language (which also takes a bare `{english: translation}` map, and offers
+*Download this catalogue to translate*), or drop the file into the `lang/` folder beside the config
+(`~/.config/argus/lang/` by default) **named after its code** — `de.json` — or it is listed but cannot
+load. A file you add
 wins over a built-in with the same code, which is how you fix a translation you disagree
 with.

@@ -1,8 +1,13 @@
 # The API
 
+The browser is one client of this API, not a privileged one: anything it does, a script or an
+agent can do with a key. **Every route** — its method, path, parameters, what it is for, and
+whether an agent's key opens it — is in [API reference](API-reference), generated from the code.
+This page is about the ideas behind the parts people build on.
+
 ## The workspace
 
-`GET /api/prefs` is the sixty keys the browser used to keep to itself: the desks, where every
+`GET /api/prefs` is everything the browser used to keep to itself: the desks, where every
 window sits, the prompt library, the placeholder sets, the shortcuts, which viewer each
 extension gets. It moved because of two things people ask for — a desk made at the desk should
 exist on the phone, and something that is not a browser should be able to read the workspace:
@@ -27,19 +32,24 @@ rearrange what you have.
 
 ## The Argus plugin
 
-`GET /api/plugin` → `{version, agents: [{agent, name, present, installed, outdated}], reload: [sessions]}`:
-the version this checkout offers, what each agent has, and the Claude sessions at their prompt.
+`GET /api/plugin` → `{version, agents: [{agent, name, present, installed, outdated}], reload: [sessions],
+behind: [{session, agent, version, at_prompt}]}`: the version this checkout offers, what each agent
+has, the Claude sessions at their prompt, and every session still running an older plugin.
 `GET /api/plugin/version` → `{version}`, what the plugin's `SessionStart` hook asks. `POST /api/plugin
 {agent: claude|codex, action: install|update}` runs the agent's own plugin commands (this checkout as
 the marketplace when it has none). `POST /api/plugin/reload` types `/reload-plugins` into the Claude
-sessions whose last word was *done* → `{reloaded, failed, not_now}`. Not open to an agent's key.
+sessions whose last word was *done* — or only `{sessions: [...]}` of them — → `{reloaded, failed,
+not_now}`. `POST /api/plugin/seen {session, version}` is how a session says which plugin it runs.
+Not open to an agent's key.
 
 ## Desks
 
-`POST /api/desks` with `{name, folder?, show?}` finds the desk of that name (any case) or makes an
-empty one. `folder` is where its browsers and new sessions start. `show` (true by default) asks
-the open pages to switch to it. `{rename: "Desk 11", name: "Pippo"}` renames one instead: 404 if
-there is no such desk, 409 if the new name is taken. The answer is `{id, name, made, folder}`.
+`POST /api/desks` with `{name, folder?, show?, session?}` finds the desk of that name (any case) or
+makes an empty one. `folder` is where its browsers and new sessions start. `show` (true by default)
+asks the open pages to switch to it. `session` also puts a window on that existing session in the
+desk (404 if there is none). `{rename: "Desk 11", name: "Pippo"}` renames one instead (`show`
+false by default): 404 if there is no such desk, 409 if the new name is taken. The answer is
+`{id, name, made, folder, session?}`.
 Nothing here removes a desk or what is in it, which is why an agent key may call it.
 
 ## Labels on processes
@@ -59,16 +69,20 @@ all of them.
 
 ## Working or waiting
 
-`GET /api/tmux/states` → `{states: {session: {agent, state, since}}}`, for every session with an
-agent in it: `state` is `working` or `waiting`, `since` when it last changed. The same fields
+`GET /api/tmux/states` → `{states: {session: {agent, state, since, plugin?, plugin_old?}},
+plugin_offered}`, for every session with an agent in it: `state` is `working` or `waiting`, `since`
+when it last changed; `plugin` the Argus plugin version the session said it runs. The same fields
 (`agent`, `state`, `state_since`) ride on `/api/tmux/sessions`, and `state`/`state_since` on
-`/api/who`. Worked out from the pane, so it needs no hook; a session appears a few seconds after
-the first look, once there are readings enough to tell. `seen` is true for a wait set aside.
+`/api/who`. Worked out from the pane when the agent has no hooks; an agent whose hooks tell Argus
+(`start`, `done`, `asking`) is believed over its pane. A session appears a few seconds after the
+first look, once there are readings enough to tell. `seen` is true for a wait set aside.
 
 `POST /api/tmux/seen {sessions: [...]}` sets waits aside ("Got it"): each agent that is waiting
 stops asking until it has worked and stopped again. Answers the new states.
 
-`POST /api/bell` takes an optional `conversation` (a UUID): the conversation the agent is in,
+`POST /api/bell {why, text?, session?}` — `why` is `done`, `asking`, `failed`, `note` or `start` (a
+turn began; rings nothing) — takes an optional `plugin` (the version the hook belongs to) and an
+optional `conversation` (a UUID): the conversation the agent is in,
 which is how a Claude Code hook tells Argus what to resume after a reboot. A second `done` or
 `asking` about a turn that has already rung is answered with that bell and `repeat: true`, and
 rings nothing.
@@ -92,8 +106,9 @@ a goal reads like and the checks a folder offers; `POST /api/teams` with `{name,
 graph?, path, agents: {step: {launcher, options, worktree}}, check, checks: {step: command}, gate,
 max_rounds, ws}` starts the agents and the team. `graph` is `{nodes: [{id, kind: agent|check|join|end,
 role, judge, duty, of, command}], edges: [{from, to, when}], start: [ids]}`; left out, the
-template's is used; `POST /api/teams/{id}/go|pause|stop`; `DELETE /api/teams/{id}` forgets a
-finished one. Full token and `--allow-write` only.
+template's is used; `POST /api/teams/{id}/go|pause|stop` (stop with `{kill: true}` also ends the
+team's sessions → `{team, ended}`); `DELETE /api/teams/{id}` forgets a finished one. The config's
+or a device's token, and `--allow-write`; never an agent's key by itself (it may request it).
 
 A team as text, both ways: `POST /api/teams/yaml` and `POST /api/teams/mermaid` take `{text}` and
 answer `{graph, …}` (or 400 naming the line; with `preview: true`, 200 `{error}` — for checking while
@@ -114,7 +129,8 @@ state: asked|doing|done|refused|failed|unanswered, text, question?, result?, err
 reason when it cannot be done as asked (nothing is asked then); otherwise an ask with Do it / No
 (`question` is its id), and on Do it the action through the app's own routes with the full key.
 `GET /api/agent/request/{id}?wait=` comes back for it. `agents_without_asking` in the config lists
-actions done at once (starting agents with no questions is asked regardless). `POST /api/desks`
+actions done at once (a `start_agent` request is always asked, and so is a team started with
+*everything*). `POST /api/desks`
 also takes `session`: a window on that existing session in the desk.
 
 **For an agent designing a team** (agent key too): `POST /api/teams/check` `{text}` (Mermaid or
@@ -137,7 +153,7 @@ stops offering them.
 ## Swagger, on your own machine
 
 `Settings → Go to → **The API, live**`, or `/api/docs` with your token. Every route with its
-shape, a box to find one among about eighty, and **Try it out** that really calls it — carrying the
+shape, a box to find one among them all, and **Try it out** that really calls it — carrying the
 token the page was opened with, so it answers rather than 401s.
 
 Two decisions in it. It is **behind the token**, under `/api/` like everything else, because

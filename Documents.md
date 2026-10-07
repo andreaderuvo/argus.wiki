@@ -22,9 +22,9 @@ Everything opens where it is, rather than being downloaded first.
   What plays is what the browser can decode: mp4 and webm everywhere, mkv and mov usually
   not. A container it cannot decode says so and offers the download, rather than showing a
   black rectangle and leaving you to guess.
-- **Word, ODT, RTF** through pandoc when the machine has it — headings, lists, tables,
-  links, and figures inlined — with the plain-text extraction as the fallback when it does
-  not.
+- **Word, ODT, ODP, RTF, EPUB** through pandoc when the machine has it — headings, lists, tables,
+  links, and figures inlined. Without pandoc, `.docx`, `.odt` and `.odp` fall back to their
+  plain text; RTF and EPUB say they could not be rendered.
 - **Excel — `.xlsx` and `.xlsm`** — as a real HTML table, one per sheet, read directly
   rather than through pandoc — see below.
 - **Images** inline. **Logs** and any text file too large to send whole arrive as their
@@ -67,7 +67,8 @@ than shown as a wall of arrows, which is the one case where a reader is worse of
 `cat`. It is the same engine that draws fenced diagrams inside a document, so it costs nothing
 until the first one is opened.
 
-**The colours are a choice**, in Settings. `auto` follows the app — which is what any other
+**The colours are a choice**, in Settings → Documents → *Diagram colours* (auto, colourful,
+forest, flat). `auto` follows the app — which is what any other
 mermaid tool does, and which on a dark page means mermaid's *dark* theme, greys. The colourful
 one everybody recognises from mermaid.live is `default`, offered here as **colourful**, and it
 can be chosen against a dark app because wanting a colourful diagram on a dark page is not a
@@ -98,8 +99,8 @@ file is a real thing that happens, and a computed one cannot be wrong in the sam
 colour and the space around it are the accent and the background, and both follow a theme
 switch rather than staying whatever they were drawn in.
 
-Loaded only when a document of this kind is actually opened — three.js is by far the largest
-thing vendored for a viewer here, and the overwhelming majority of documents are not meshes.
+Loaded only when a document of this kind is actually opened — three.js is 0.8 MB, and the
+overwhelming majority of documents are not meshes.
 
 ## A STEP file
 
@@ -204,8 +205,8 @@ Three things about how:
   own](#diagrams-on-their-own): `auto` by default, which is mermaid's own light or dark theme
   to match the app. And it *follows a theme switch*: changing theme, or the choice, redraws
   every diagram on screen rather than leaving a black box on a white page.
-- **Loaded only when a document actually has one.** It is by far the largest thing vendored
-  here, and the overwhelming majority of documents are not diagrams. Nothing reaches a CDN,
+- **Loaded only when a document actually has one.** Mermaid is 3.7 MB — second only to the STEP
+  kernel — and the overwhelming majority of documents are not diagrams. Nothing reaches a CDN,
   as with everything else in [`static/vendor/`](https://github.com/andreaderuvo/argus/blob/master/static/vendor/).
 - **A diagram that will not parse stays as its source**, with one line under it saying what
   the parser objected to. Hiding it would lose the very text you are trying to fix, and
@@ -227,9 +228,10 @@ per extension you disagree about:
 | | |
 |---|---|
 | `auto` | let Argus decide, which is the behaviour above |
-| `code` | colour it, whatever it is called |
+| `code` | colour it — in the language its extension or name says; one Argus has no colours for stays plain |
 | `plain` | text, and nothing else |
 | `markdown` | render it |
+| `diagram` | draw it as a Mermaid diagram |
 
 An empty row waits at the bottom: adding one is typing, not finding a button. The ✕ forgets
 a row and puts that extension back to `auto`.
@@ -282,9 +284,12 @@ which already means the real file, no interpretation, cap or otherwise.
 
 ## PDFs, and keeping your place
 
-Argus **draws PDFs itself**, with pdf.js, rather than handing them to the browser's viewer.
-That is not a preference; it is the only way to answer the questions people actually ask of
-a document they are reading.
+Argus **draws PDFs itself**, with pdf.js, rather than handing them to the browser's viewer —
+by default; Settings → Documents → *PDF viewer* switches to the browser's (see [Which PDF
+viewer](Settings-and-languages#which-pdf-viewer) for what that costs). Drawing them itself is the
+only way to answer the questions people actually ask of a document they are reading. A PDF over
+`max_preview_bytes` (2 MiB by default; `viewers.max_bytes.pdf` raises it) does not open — see the
+size caps below.
 
 The browser's viewer will not talk to the page around it. Measured: it answers
 `documentLoaded` and `getSelectedText`, and says **nothing at all while you scroll** — so
@@ -313,7 +318,7 @@ So, now:
   width would be some 200 MB of canvas if every page were kept, which a phone has not got.
 
 The finder sits in the bar, and its panel hangs under it: Argus extracts the text on the
-server (`pdftotext`), lists every hit with its page and context, and *scrolls* to the page
+server (`pdftotext`), lists the hits with their page and context (at most 60, and 4 per page), and *scrolls* to the page
 you pick rather than reloading the document to get there.
 
 Leaving the desk and coming back keeps your place too. A desk that is not on screen is

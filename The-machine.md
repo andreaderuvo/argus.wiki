@@ -1,19 +1,26 @@
 # The machine
 
-One screen that answers "is anything about to go wrong":
+**System** (`#/system`, Ctrl+Alt+Y) answers "is anything about to go wrong":
 
 - **CPU** and load, against the number of cores.
 - **Memory**, with what is cached rather than lost, and **swap** — the number that actually
   matters, because a machine swapping under pressure is a machine about to crawl.
-- **GPUs**, memory and temperature, when there are any.
-- **Every disk**, with a plain reading of how close each is to full.
-- **Uptime**, and the busiest thing on the box at the top.
+- **GPUs** (NVIDIA, through `nvidia-smi`), memory and temperature, when there are any.
+- **Every disk holding a configured root** (each device once), with a plain reading of how close
+  each is to full.
+- **Uptime**, and at the top the reading in the most trouble ("busiest: memory").
+
+Amber and red are fixed thresholds: memory 75 % / 90 %, swap 25 % / 60 %, disk 80 % / 92 %, CPU
+70 % / 90 %, GPU 80 % / 95 %. Swap shows only when there is some. It refreshes every 4 s by default
+(4 s, 15 s, 1 min, 5 min or manual, with *Read it again now*). The routes: `/api/system`,
+`/api/ports`, `/api/labels`, `/api/network` — see [API reference](API-reference).
 - **The largest processes**, each with its whole command line — and a label of your own, for
   the ones you would otherwise have to work out again every time.
 
 ## The same reading, in the header
 
-The worst of those numbers again, as a small icon on every screen — not only this one.
+The worst of those numbers again, as a small icon in the header — not only on this screen (below
+560 px wide, only while something is amber or red).
 The point of it is that noticing a disk filling up should not depend on remembering to
 come back and look: it is read on its own clock, every 30 seconds, whether or not this
 screen is open, and paused while the tab is in the background.
@@ -35,7 +42,7 @@ At the top, because "which address do I type" is the question people arrive with
   `127.0.1.1` and means nothing
 - **a tunnel to it**, always shown, because a firewall is invisible from here. Argus can sit
   behind the same firewall as anything it watches, on a box with nothing routed to it at all —
-  the same ssh line the ports screen builds for a proxied port, but for Argus's own address this
+  the same ssh line the ports section builds for a proxied port, but for Argus's own address this
   time: `ssh -N -L 8080:127.0.0.1:8080 you@this-machine` (with your port: 8080 by default, 8090
   in Docker), run on the machine you're actually
   sitting at. Under it, the URL to open once that tunnel is up, already carrying the token —
@@ -94,14 +101,16 @@ because the way to *see* the address should not be to open the port.
 
 | | |
 |---|---|
-| **the link** | `https://this-machine:8080/proxy/11000/?token=…`, ready to paste into a new tab on the laptop you are actually working on. It carries the key, exactly like the address Argus itself is opened with, because otherwise it works in this browser and nowhere else. Clicking it opens the port on the way — the same intent as pressing *Reach it*, and still a decision a person makes rather than something the server does when asked |
-| **the ssh line** | `ssh -N -L 11000:127.0.0.1:11000 you@this-machine`, for the two things a proxy in front of HTTP cannot do: a socket that is not HTTP at all, and a page that talks over a WebSocket. One line and not one per platform — the flags differ by client, not by operating system, and Linux, macOS and every Windows since 10 all ship OpenSSH |
+| **the link** | `http://this-machine:8080/proxy/11000/?token=…` (https with a certificate), ready to paste into a new tab on the laptop you are actually working on. It carries the key, exactly like the address Argus itself is opened with, because otherwise it works in this browser and nowhere else. Clicking it opens the port on the way — the same intent as pressing *Reach it*, and still a decision a person makes rather than something the server does when asked |
+| **the ssh line** | `ssh -N -L 11000:127.0.0.1:11000 you@this-machine`, for the two things a proxy in front of HTTP cannot do: a socket that is not HTTP at all, and a page that talks over a WebSocket. One line and not one per platform — the flags differ by client, not by operating system, and Linux, macOS and every Windows since 10 all ship OpenSSH (the API also offers the PuTTY `plink` form) |
 | **the command** | what is actually holding the port |
 
 ### What the service sees, and does not
 
 Your credentials stop at Argus. The token is taken out of the query before the request is
-passed on, the cookie and the `Authorization` header are dropped, and the `Referer` is rewritten
+passed on, the cookie and the `Authorization` header are dropped (all cookies — so a proxied
+service that keeps you signed in with its own cookie will not stay signed in through Argus; use the
+ssh line for that one), and the `Referer` is rewritten
 to the service's own address without its query — that last one because a page opened at
 `/proxy/11000/?token=…` puts the whole address, token and all, into the referer of every
 request it makes, and a referer is not hop-by-hop. It would have gone into the service's access

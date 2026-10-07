@@ -1,8 +1,9 @@
 # Keyboard shortcuts
 
-Press **`?`** for the list, or the key icon in the top bar — which appears only on
-screens wide enough to have a keyboard attached, since it is no use on a phone. Settings
-has a way in too. Everything on the list can be changed.
+Press **`?`** for the list, or the key icon in the top bar — hidden below 560 px of width, where
+a keyboard is unlikely. Settings has a way in too. Everything on the list can be changed; a few
+fixed extras are not on it (below). Shortcuts do nothing while a dialog is open (except Escape),
+and a held key does not repeat them.
 
 ## The rule that shapes all of them
 
@@ -56,7 +57,7 @@ So the modifier says which question you are asking:
 | `Ctrl+Shift+E` | a new file browser in this desk |
 | `Ctrl+Shift+L` | the link tray |
 | `Ctrl+Shift+Y` | the prompts window |
-| `Ctrl+Shift+]` `Ctrl+Shift+[` | next and previous desk — the arrows `→` `←` do the same |
+| `Ctrl+Shift+]` `Ctrl+Shift+[` | next and previous desk — `Ctrl+Shift+→` `Ctrl+Shift+←` do the same |
 | `Ctrl+Shift+1…9` | that desk, by its number. `Alt+1…9` as well |
 | `Ctrl+Alt+Shift+G` | arrange as a grid |
 | `Ctrl+Alt+Shift+K` | as columns |
@@ -65,7 +66,9 @@ So the modifier says which question you are asking:
 
 The desk's shortcuts press the desk's own buttons by their label as shown, in your language: until
 2026-10-06 they looked for the English words, and in an Italian, Spanish or French Argus they did
-nothing at all. Every one of them can be changed: press `?`, press the row, hold the new keys.
+nothing at all. Every one on the list can be changed: press `?`, press the row, hold the new keys.
+Fixed, and not on the list: `Ctrl+Shift+1…9` and `Alt+1…9` (a desk by number), `Ctrl+Shift+→/←`
+(next/previous desk), `Ctrl+Alt+→/←` (next/previous screen).
 
 C for columns and R for rows are the obvious letters and both are spoken for — Ctrl+Shift+C
 is the element picker, Ctrl+Shift+R is a hard reload — so J and K, where a vim hand already
@@ -83,7 +86,7 @@ Ctrl+Shift+1…9 does not, while Alt+1…9 is free nearly everywhere — between
 two works wherever you are. **Installed as an app** the browser has no tabs to switch and no
 address bar to focus, and very nearly all of them arrive.
 
-If yours still swallows one, change it: nothing here is fixed.
+If yours still swallows one, change it — every shortcut on the list can be.
 
 ## Four groups, two columns, and a box to search them
 

@@ -6,7 +6,8 @@ could watch an agent and answer it, but you could not begin one, because beginni
 shell and a phone has not got one.
 
 The same one button as before — **New session** on the desk toolbar, the line at the top of
-the Sessions sheet, and the first row of the **Sessions screen** — now asks three more things:
+the Sessions sheet, and the first row of the **Sessions screen** — opens **Start something here**
+(button: **Start**), which asks three more things:
 
 | | |
 |---|---|
@@ -129,17 +130,21 @@ ask for another wait with `wait_seconds`, from 1 to 60 seconds.
 - **Twelve starts a minute.** More than that answers 429 and starts nothing. A machine fills up
   quietly. If you meant a fan-out, raise `launches_a_minute` in the config. New worktrees have
   their own count with the same limit, raised by the same key.
-- **A name already taken** answers 409. A session is never started on top of another.
+- **A name already taken** answers 409. A session is never started on top of another. A name
+  with `:` or `.` is refused (400) — tmux uses both as separators — and so is a launcher not in
+  the list. A tmux that fails to start it answers 502.
 - **The folder must be inside the configured roots**, like everything else.
 
 ## Into a desk by name
 
-A launch can say which desk it is for: `"desk": "pippo"`. That desk is found by name (any case),
+A launch can say which desk it is for: `"desk": "pippo"` (or `"desk": true`, the desk on
+screen). That desk is found by name (any case),
 or made if it is not there yet, and every open page is told to put the session in it. This is
 how an agent does "open a desk called pippo with a Codex and a Claude in it", through the MCP
 tools `open_desk` and `start_agent` (see [An agent driving Argus](An-agent-driving-Argus)).
 
-`POST /api/desks` with `{name, folder?, show?}` finds or makes a desk without starting anything.
+`POST /api/desks` with `{name, folder?, show?, session?}` finds or makes a desk without starting
+anything — `session` puts a window on an existing session in it.
 `folder` is where its browsers and new sessions start, and `show` (on by default) switches the
 open pages to it. `{rename: "Desk 11", name: "Pippo"}` renames one. It only adds and renames:
 it never removes or rearranges a desk you have.
@@ -158,9 +163,10 @@ the agent in it.
   counted twice by everything that looks for files.
 - It has to land **inside the configured roots**, or Argus would make a checkout it cannot then
   browse, edit, or open a session in.
-- Removing one needs `--allow-write`, and **git refuses while there is uncommitted work in it**.
-  That refusal is the only thing standing between an afternoon and a button, so it is not
-  overridden quietly: forcing is a separate, deliberate answer.
+- Making and removing one need `--allow-write`, and on removal **git refuses while there is
+  uncommitted work in it**. That refusal is the only thing standing between an afternoon and a
+  button, so it is not overridden quietly: forcing is a separate, deliberate answer
+  (`DELETE /api/git/worktree?path=…&force=true`). The repository itself is never removed (400).
 
 Argus is not becoming a git client. It lists worktrees, makes one and removes one — the three
 things needed to start work where it cannot collide. Committing, merging and resolving are what
@@ -170,9 +176,9 @@ the agent in the terminal is for.
 
 | | |
 |---|---|
-| `GET /api/launchers` | the list, with `available` per row — `null` when the command is a shell line and the answer is not knowable. `?versions=1` adds each one's version |
+| `GET /api/launchers` | the list, with `available` per row — `null` when the command is a shell line and the answer is not knowable. `?versions=1` adds each one's `version`, which `agent` it is, and the `options` it takes |
 | `POST /api/tmux/launch` | `{launcher, name, path, options, prompt, run, wait, wait_seconds, desk}` → `{name, path, launcher, command, seeded, ready, sent}`. `options` are the box's choices by name; `command` is the line that was actually run |
-| `POST /api/desks` | find or make a desk by name, or rename one |
+| `POST /api/desks` | find or make a desk by name, rename one, or put a session on it |
 | `GET /api/git/worktrees`, `POST/DELETE /api/git/worktree` | list for a path, add on a branch, remove one. The last two want `--allow-write` |
 
-See [The API](The-API) for the whole surface.
+See [API reference](API-reference) for every route.

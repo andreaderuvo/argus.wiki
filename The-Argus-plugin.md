@@ -59,9 +59,9 @@ or stop one, end or rename a session, start an agent with no questions, remove a
 to-do) it *asks* for; you get **Do it / No**, and on Do it Argus does it. "Start the team Kraken
 paper in the desk Trading" works this way.
 
-What it cannot do, on purpose: answer a question meant for you, start an agent that asks nobody
-anything (`--dangerously-skip-permissions`), start, pause or stop a team, remove a desk or anything
-in it, delete files. Those stay with you.
+What it cannot do, on purpose: answer a question meant for you, remove a desk or anything in it,
+delete files through Argus. And by itself — without your tap on a `request` — start an agent that
+asks nobody anything, or start, pause or stop a team.
 
 Argus must be running on the same machine; the plugin finds it through
 `~/.config/argus/config.yaml`, as `argus-say` does.
@@ -92,7 +92,7 @@ Codex then asks you once, at its next start, to review the plugin's hooks; until
 do not run. Its MCP calls ask for approval the first time, as any tool does.
 
 **Gemini CLI** gets the tools as an extension (`plugin/gemini-extension.json`); its hooks come
-from *Settings → Let your agents ring* in Argus.
+from *Settings → Interruptions → Let your agents ring* in Argus.
 
 ## Updating it
 
@@ -138,15 +138,21 @@ harm: the two rings of one turn are folded into one.
 
 ## What it is made of
 
-`plugin/` in the repository: `.claude-plugin/plugin.json`, `hooks/hooks.json` (hooks calling
-`argus-bell` with `start`, `done` or `asking`, and on Stop `argus-stop` — the team guard, which
-otherwise rings as `argus-bell done` does), `.mcp.json` (the `argus-mcp` server),
-`skills/argus-team/SKILL.md` and `skills/argus-team-author/SKILL.md` (its examples are checked by
-the tests), `gemini-extension.json`, and `bin/` — copies of `tools/argus-bell`,
-`argus_client.py` and `argus_mcp.py`, kept identical by the tests.
+`plugin/` in the repository:
+
+- `.claude-plugin/plugin.json` — the name and the version;
+- `hooks/hooks.json` — UserPromptSubmit → `argus-bell start`, Notification and PermissionRequest →
+  `argus-bell asking`, Stop → `argus-stop` (the team guard; otherwise it rings as `argus-bell done`),
+  SessionStart → `argus-check` (says which plugin version the session runs, and whether a newer is out);
+- `.mcp.json` — the `argus-mcp` server;
+- `skills/argus/` (what the agent can do in Argus, and what it requests), `skills/argus-team/`
+  (working in a team), `skills/argus-team-author/` (writing one — its examples are checked by the tests);
+- `gemini-extension.json` — the MCP tools for Gemini CLI (no hooks, no skills there);
+- `bin/` — `argus-bell`, `argus-stop`, `argus-check`, `argus-mcp`, and copies of `argus_client.py`
+  and `argus_mcp.py`, kept identical to `tools/` by the tests.
 
 **Where it finds Argus**: `~/.config/argus/config.yaml` — its `listen` port and, when `tls_cert` is
-set, https (on loopback, without checking the certificate, which names the public host). Before
+set, https; the hooks sign with the config's `token:`, the MCP server prefers an `agents:` key (on loopback, without checking the certificate, which names the public host). Before
 0.1.7 the hooks assumed `http://127.0.0.1:8090`, and an Argus on another port or on https never heard
 a single ring: update the plugin. The repository root is the marketplace
 (`.claude-plugin/marketplace.json`).
