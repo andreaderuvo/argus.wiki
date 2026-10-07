@@ -6,6 +6,15 @@ Argus is a PWA with a service worker. When a new version is deployed a bar offer
 **Reload**; if you never see it, force it — Ctrl+Shift+R on a desktop, or close and reopen
 the tab on a phone. Almost every "that feature isn't there" turns out to be this.
 
+## The phone asks for the token every time, or I scan the QR code every time
+
+The token is kept by the browser that opened the link (localStorage, and a cookie the server sets
+so even a cleared page gets it back). Asked again means a *different* browser: the scanner's
+embedded one — open the link in Chrome or Safari once; Argus offers the button when it sees it is
+in one — or a different address (the IP one day, the hostname the next), which a browser treats as
+another site. Safari also clears a site's storage after seven days without a visit; the server's
+cookie covers that.
+
 ## Words repeat themselves when I type on a phone
 
 Android's predictive keyboard delivers the commit of a word as an input event of its own,

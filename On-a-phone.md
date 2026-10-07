@@ -130,3 +130,10 @@ Getting the address and the token onto the phone in the first place is a QR code
 *Settings → Go to → Open on another device*, or start the server with `--qr` and photograph
 what it prints. Each device can have [its own token](Security#a-token-per-device), so
 losing a phone costs you one revoke rather than a new token everywhere.
+
+**Scan once, then open it in your browser.** The phone remembers the token in the browser that
+opened the link. A QR code, though, is usually opened by whatever read it — Google Lens, the
+camera of a Samsung or a Xiaomi, a chat app — in a browser of *its own*, which keeps nothing for
+Chrome or Safari. Argus notices that and says so, once per visit, with **Open in Chrome** (Android)
+and **Copy the link** (anywhere): open it there once and it stays remembered. Use the same address
+each time too — an IP and a hostname are two different sites to a browser.
