@@ -138,8 +138,12 @@ toolbar on a 390px phone against 802px before any of it.
   pick: **typed in, not sent**, so the Enter is yours. With only one other session the button
   names it and does it in one click. It works however the text was selected: with tmux holding
   the mouse (`mouse on`, the usual setup) the browser never sees a selection, so the text is
-  taken from tmux's own copy (`set-clipboard on`), which arrives a moment after you let go. A
-  desk with one terminal shows nothing, since there is nobody to hand it to.
+  taken from tmux's own copy (`set-clipboard on`), which arrives a moment after you let go.
+  Beside it, always — in a desk with one terminal too — **Search** looks the selection up on the
+  web, in a new tab: an error message, a package, a flag. Its first line when it is long, at most
+  400 characters. The engine is chosen in Settings → Sessions → *Search the web with* (Google,
+  DuckDuckGo, Bing, Startpage, Ecosia, Perplexity): a page cannot ask the browser which engine
+  is its default, so Argus asks you once.
   **Over Claude Code or Codex, hold Shift while you drag.** Both keep the mouse for themselves,
   so a plain drag goes to them and selects nothing; Shift makes the terminal select anyway. A
   plain drag that selected nothing over such a program says so, once.

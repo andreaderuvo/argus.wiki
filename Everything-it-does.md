@@ -495,6 +495,8 @@ for pairs started with it.
 - **Select text in one agent, type it into another**: a button where the mouse let go lists the
   desk's other sessions; the one you pick gets the text typed in, not sent. Works with tmux
   holding the mouse too; over an agent that keeps the mouse (Claude Code, Codex), Shift-drag.
+- **Search the web for it**: the same button has *Search* beside it — the selection looked up in
+  a new tab, on the engine chosen in Settings.
 
 ### Agents driving Argus
 
