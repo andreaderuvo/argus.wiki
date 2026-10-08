@@ -284,6 +284,16 @@ team drawn, and **Open in Team**, which opens Team on that folder with this team
 opens the editor with the team drawn beside it. **Save** with errors left asks once more — **Save
 anyway** keeps a half-written file; Argus will not start it until it reads.
 
+**Either way round.** A `team.yaml` can be edited as a diagram: the **YAML | Diagram (Mermaid)**
+switch over the editor rewrites it as a flowchart, you draw, and **Save** writes YAML again —
+keeping what a flowchart cannot say (duties, worktrees, `reads`) and the keys around the graph
+(`gate`, `rounds`, `permissions`, `reset`), from the file as it was. The other way, a diagram you
+keep as a file (`.mmd`, `.mermaid`) is recognised as a team when it is meant as one — it names
+itself (`%% name:`) or has a check, a `done`, a judge or a result on an arrow; any other flowchart
+is left alone. Its preview gets a card, *A team, drawn*, and **Save as team.yaml** makes it the
+folder's team: if a `team.yaml` is already there, the button asks once more (**Replace team.yaml**)
+and the old file's duties and settings are kept. Then **Open in Team**.
+
 An agent gets the same answers: `team_check` lists every problem with its line and its fix.
 
 ### YAML

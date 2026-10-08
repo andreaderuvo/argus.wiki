@@ -124,7 +124,11 @@ name?, goal?, gate?, rounds?, permissions?, summary?}`. A problem is `{line, col
 level: error|warning, message, fix?}` — lines from 1, columns from 0 — and a fix `{label, line, col,
 end_line, end_col, text}`: put `text` over that range. `where` is each step's line. `GET
 /api/teams/vocab` → the keys, values, roles and conditions a team file may use, from the schema,
-for completion.
+for completion. `POST /api/teams/convert` `{text, to: yaml|mermaid, base?}` → `{text}`: one written form
+to the other, `base` (the YAML being edited) supplying what a flowchart cannot say. `POST
+/api/teams/save` `{text, folder, replace?}` writes the team as `<folder>/team.yaml` (`--allow-write`),
+keeping the duties and settings of the one it replaces; with one there and no `replace`, 200
+`{exists: true, file}`.
 
 **For the agents in a team** (the agent key opens these): `GET /api/teams/task?session=` → `{team,
 goal, you, role, judge, duty, your_turn, round, max_rounds, folder, log, before_you, reads,
