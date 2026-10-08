@@ -118,6 +118,14 @@ answer `{graph, …}` (or 400 naming the line; with `preview: true`, 200 `{error
 typing), and take `{graph}` to answer `{text}`. The Mermaid one also takes `base`, the team being
 edited, whose duties and worktrees a flowchart cannot say and are kept.
 
+**Every problem, on its line** (what the [team editor](Teams#the-editor) asks while you type):
+`POST /api/teams/lint` `{text, format?, base?}` → always 200, `{format, ok, problems, where, graph?,
+name?, goal?, gate?, rounds?, permissions?, summary?}`. A problem is `{line, col, end_line, end_col,
+level: error|warning, message, fix?}` — lines from 1, columns from 0 — and a fix `{label, line, col,
+end_line, end_col, text}`: put `text` over that range. `where` is each step's line. `GET
+/api/teams/vocab` → the keys, values, roles and conditions a team file may use, from the schema,
+for completion.
+
 **For the agents in a team** (the agent key opens these): `GET /api/teams/task?session=` → `{team,
 goal, you, role, judge, duty, your_turn, round, max_rounds, folder, log, before_you, reads,
 last_check, statuses}`, or `{none, why}` outside a team; `POST /api/teams/done` `{session, summary,
@@ -137,7 +145,7 @@ with *everything* needs `start_agent` listed too). `POST /api/desks`
 also takes `session`: a window on that existing session in the desk.
 
 **For an agent designing a team** (agent key too): `POST /api/teams/check` `{text}` (Mermaid or
-YAML) → always 200, `{ok: true, format, name, goal?, summary, graph}` or `{ok: false, error}`;
+YAML) → always 200, `{ok: true, format, name, goal?, summary, graph, problems}` or `{ok: false, error, problems}` (the lint's problems);
 `POST /api/teams/propose` `{text, folder, session?}` writes `<folder>/team.yaml` (first line
 `# proposed by <session> through Argus`) and rings with `team_proposal: {folder, name, file}` on
 the bell — 400 not a team, 403 outside the roots or a read-only server, 409 when the folder's

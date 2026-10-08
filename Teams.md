@@ -206,7 +206,8 @@ it. A Write team ends when **both** critics say DONE.
 
 ## Drawing your own
 
-Three ways to the same graph; use whichever is quicker.
+Three ways to the same graph — clicks, Mermaid, YAML — and one editor for the two written ones;
+use whichever is quicker.
 
 ### Clicks
 
@@ -219,8 +220,8 @@ arrows are wired around it).
 ### Mermaid
 
 **Edit as text** opens on the team as a Mermaid flowchart, with the graph **drawn beside it as you
-type**; a wrong line is named (*line 4: 'maybe' is not a condition*) and **Apply** puts it in the
-picture. GitHub, GitLab and most editors draw the same text, so a team can live in a README.
+type**; every problem is underlined on its line ([the editor](#the-editor), below) and **Apply**
+puts it in the picture once no error is left. GitHub, GitLab and most editors draw the same text, so a team can live in a README.
 
 | You write | It means |
 |---|---|
@@ -246,6 +247,44 @@ it in YAML with `of:`. What a
 diagram cannot say — a step's own duty, its worktree, what it reads — is **kept** from the team
 being edited, step by step, so drawing never throws them away. The tab remembers which of Mermaid
 and YAML you used last.
+
+### The editor
+
+**Edit as text** in Team, and any `team.yaml` opened from Files (the pencil), use the same editor.
+Argus checks the text **while you type** and shows every problem where it is:
+
+- the word is **underlined** — red for an error, amber for a warning — and its **line number** is
+  marked in the gutter (hover it for the message);
+- under the text, the **list**: line, what is wrong, and a **Fix** button when the answer is
+  obvious — `fixr` → *change to fixer*, `judges:` → *rename to judge*, `gate: autp` → *change to
+  auto*, an `if REDO` from a step that does not judge → *make it a judge*, the same arrow twice →
+  *remove this line*. A click on a row goes to its line;
+- a line over the list: **no problems** and what the team is (*2 agents, judged by review, starts
+  at executor*), or how many errors and warnings are left.
+
+| Kind | What it means | Examples |
+|---|---|---|
+| **Error** | Argus will not run it as written | a `{` never closed, a tab, `rounds: ten`, `fixr -> tests` when there is no `fixr`, `a -> a` with no condition, a key written twice |
+| **Warning** | legal, and almost certainly not what you meant | `worktre:` (not read), `if OK` from a step that does not judge, `if PASS` from an agent, a step named in Mermaid but never drawn with a shape |
+
+**Completion** comes from the same schema: keys at the top, in a step and in `reset:`; the values
+each takes (`role:` → planner, executor, reviewer…, `gate:` → ask, auto, goal, `judge:` → true);
+step names after `- `, after `->` (with `done`), in `of:`, `reads:` and `start:`; after `if`, only
+the conditions that step can give (a check: PASS, FAIL; a judge: OK, REDO, DONE, BLOCKED). Values
+and names are offered at once, keys once you type a letter; **Ctrl+Space** asks anywhere. ↑ ↓
+choose, Enter or Tab take, Escape closes.
+
+**The picture and the text point at each other**: a click on a step puts the cursor on its line;
+the cursor in a step lights it in the picture. Enter keeps the indentation (one level more after
+`key:`, a new `- ` in a list), Tab and Shift+Tab indent, **Ctrl+/** comments lines out, **Ctrl+S**
+saves (in Team: applies).
+
+**A team.yaml in Files.** Read, it shows a card over its text: *Team file*, whether it reads, the
+team drawn, and **Open in Team**, which opens Team on that folder with this team chosen. The pencil
+opens the editor with the team drawn beside it. **Save** with errors left asks once more — **Save
+anyway** keeps a half-written file; Argus will not start it until it reads.
+
+An agent gets the same answers: `team_check` lists every problem with its line and its fix.
 
 ### YAML
 
@@ -283,8 +322,9 @@ line by hand to a file you wrote yourself.
 
 The schema checks the **shape**. What only the whole team can tell — an arrow to a step that is not
 there, a step that would restart itself for ever, an arrow on a result its step never gives — is
-checked by Argus when it reads the file: **Edit as text** and an agent's `team_check` say both,
-the schema's points included (they carry the word *schema*).
+checked by Argus when it reads the file: [the editor](#the-editor) and an agent's `team_check`
+say both, each on its line. Argus checks the schema itself, so a machine without the `jsonschema`
+package gets the same.
 
 **Keys.** Top level: `name`, `goal`, `gate` (ask, auto, goal), `rounds` (1–30), `permissions`
 (ask, edit, everything), `start`, `steps`, `flow`, `reset` ([what "from clean" means](#pause-stop-reset-restart)). A step: `role`, `judge`, `duty`, `worktree`,
@@ -294,8 +334,8 @@ the schema's points included (they carry the word *schema*).
 
 Argus refuses a graph it cannot run — an arrow to a step that is not there, a step that would
 start itself for ever, a join nothing leads into, no start, more than 12 steps or 8 agents, a role
-name over 30 characters or a duty over 4,000 — and says what is wrong. And it **warns** (in Edit
-as text, and to an agent in `team_check`) of what it would run but you almost certainly did not
+name over 30 characters or a duty over 4,000 — and says what is wrong. And it **warns** (in [the
+editor](#the-editor), and to an agent in `team_check`) of what it would run but you almost certainly did not
 mean: an arrow on a result its step never gives (`if DONE` from a step that does not judge,
 `if OK` from a check, `if PASS` from an agent), a key it does not read (`judges:` for `judge:`),
 a team that nothing ends.
