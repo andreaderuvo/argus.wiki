@@ -13,7 +13,7 @@ flowchart LR
   rev -->|DONE| done((done))
 ```
 
-That diagram *is* a team: paste it into **Edit as text** and Argus draws it; give it a goal and a
+That diagram *is* a team: paste it into **Draw or write** and Argus draws it; give it a goal and a
 folder and press Start. This page explains every
 part of it.
 
@@ -57,7 +57,7 @@ front, three things:
    *paper* picks Write — and a card changes it. Four cards are shown (Build and review, Optimise,
    Fix a bug, Write) plus yours and any **proposed** by an agent; **N more…** shows the rest, and
    **find a team** above them filters every card by name, description, pack or role.
-2. **The team** — the graph, drawn. Click a step to change it (below), or **Edit as text**.
+2. **The team** — the graph, drawn. Click a step to change it (below), or **Draw or write**.
 3. **In** — the folder. **Required**, never defaulted to your home: the team writes its log and
    its files there. **Choose…** walks the folders Argus serves, or makes a new one; a folder that
    does not exist is made when the team starts. Under the box it says *there*, *to be made*, or
@@ -206,8 +206,8 @@ it. A Write team ends when **both** critics say DONE.
 
 ## Drawing your own
 
-Three ways to the same graph — clicks, Mermaid, YAML — and one editor for the two written ones;
-use whichever is quicker.
+Four ways to the same graph — clicks on the picture, drawing with blocks and arrows, Mermaid,
+YAML — and the drawing and the text follow each other; use whichever is quicker.
 
 ### Clicks
 
@@ -217,9 +217,38 @@ use whichever is quicker.
 parallel**, **+ check after**, **+ join after**, *the team starts here*, **Remove this step** (its
 arrows are wired around it).
 
+### Drawing it
+
+**Draw or write** opens the team twice, side by side: the text on the left, the **canvas** on the
+right — and each writes the other as you go. Draw, and the Mermaid (or YAML) is rewritten; type,
+and the drawing follows.
+
+- **The palette** over the canvas: **Agent**, **Judge**, **Check**, **Join**, **Done**. Drag one
+  - onto a **step**: it comes after it (and takes over where that step led);
+  - onto an **arrow**: it goes in between — a *check* dropped between two agents also sends a
+    FAIL back to the first, a *judge* sends REDO back to whoever did the work;
+  - into the **empty space**: a new step on its own, to connect.
+  A tap on a block (or Enter) puts it after the step that is picked.
+- **Arrows**: pull one from the ● on a step's right edge onto another step. It gets the condition
+  that step can give next — a check PASS, then FAIL; a judge OK forward, REDO back, DONE to the end;
+  anyone else *always*. Let go in the empty space and a new agent is made there, already connected.
+- **Click** a step for what can be changed: its name, role, whether it judges, its own worktree,
+  its duty; a check's command and whose work it checks; *the team starts here*. Click an arrow
+  for when it goes — the conditions that step can give, as buttons.
+- **Delete** removes what is picked (a step's arrows are joined up around it), **Ctrl+Z** undoes
+  and **Ctrl+Shift+Z** redoes, every change.
+
+The layout is drawn for you, left to right in the order things happen — the order of a flow is
+its meaning, and Mermaid keeps no positions, so there is nothing to arrange or tidy. A team wider
+than the canvas is shown smaller rather than scrolled. While the text does not read (you are in
+the middle of typing a line), the canvas waits, greyed, rather than draw over it.
+
+The same canvas sits beside the text when a `team.yaml` (or a team `.mmd`) is opened from Files:
+drawing there keeps what a drawing cannot say — the goal, gate, rounds, permissions, reset.
+
 ### Mermaid
 
-**Edit as text** opens on the team as a Mermaid flowchart, with the graph **drawn beside it as you
+**Draw or write** opens on the team as a Mermaid flowchart, with the graph **drawn beside it as you
 type**; every problem is underlined on its line ([the editor](#the-editor), below) and **Apply**
 puts it in the picture once no error is left. GitHub, GitLab and most editors draw the same text, so a team can live in a README.
 
@@ -250,7 +279,7 @@ and YAML you used last.
 
 ### The editor
 
-**Edit as text** in Team, and any `team.yaml` opened from Files (the pencil), use the same editor.
+**Draw or write** in Team, and any `team.yaml` opened from Files (the pencil), use the same editor.
 Argus checks the text **while you type** and shows every problem where it is:
 
 - the word is **underlined** — red for an error, amber for a warning — and its **line number** is
@@ -298,7 +327,7 @@ An agent gets the same answers: `team_check` lists every problem with its line a
 
 ### YAML
 
-The other tab of **Edit as text**, and **Save as YAML** under More. The whole team, duties
+The other tab of **Draw or write**, and **Save as YAML** under More. The whole team, duties
 included; a `team.yaml` in the folder (or at the top of its repository) is offered as a card of its
 own whenever that folder is chosen:
 
