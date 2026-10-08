@@ -163,8 +163,9 @@ What it cannot do:
 - **Start an agent that asks nobody, by itself.** A choice marked as dangerous, such as
   `--dangerously-skip-permissions`, is refused with 403. It may *request* it; you tap Do it or No.
 - **Kill a session, start, pause or stop a team, remove a worktree, delete a to-do — by itself.**
-  The same: only as a request you approve. `agents_without_asking` in the config lets listed
-  ones through without the tap (never letting agents loose).
+  The same: only as a request you approve. Settings → Agents (or `agents_without_asking` in the
+  config) lets the ones you tick through without the tap — any of them, the risky ones marked;
+  the boxes are in the preferences, which an agent's key cannot write.
 - **Expose or administer anything.** No file writes through Argus, no proxied port, no device
   tokens, no labels, no journal, no tmux config, no stopping the server.
 - **Be remembered.** `/api/remember` never keeps an agent's key.

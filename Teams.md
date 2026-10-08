@@ -416,8 +416,10 @@ reset:
   came from one (a `team.yaml`, a proposal), so it is how an edited `team.yaml` takes effect. A step
   the new file adds gets the launcher of the first agent. A team started from a template or a card
   of yours restarts with the same graph.
-- **From an agent**: `request` `team_reset` or `team_restart` — always put to you as Do it / No, with
-  the list of files, whatever `agents_without_asking` says.
+- **Restart leaves a clean desk**: the windows of sessions that have ended — an earlier run's, a
+  shell you closed — leave the team's desk; the team's own stay, and fill again on their turn.
+- **From an agent**: `request` `team_reset` or `team_restart` — put to you as Do it / No, with
+  the list of files, unless you ticked it in Settings → Agents (then it runs at once).
 
 ## When something is stuck
 

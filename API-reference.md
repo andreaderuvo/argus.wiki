@@ -84,7 +84,7 @@ The Argus plugin in each agent on this machine — installed, which version, ins
 
 | | Route | What it does | Agent |
 |---|---|---|---|
-| GET | `/api/agent/actions` | What an agent may ask the person to have done — The actions an agent's key cannot take but may *request* (`POST /api/agent/request`): each put to the person as Do it / No, unless `agents_without_asking` lists it. | ✅ |
+| GET | `/api/agent/actions` | What an agent may ask the person to have done — The actions an agent's key cannot take but may *request* (`POST /api/agent/request`): each put to the person as Do it / No, unless they let it through (Settings → Agents, or `agents_without_asking`). `danger`: deletes files, ends work or lets agents loose. | ✅ |
 | POST | `/api/agent/request` | Ask the person to have something done, and do it on their OK — `{action, args, why?, session?, wait?}` → `{id, state: asked\|doing\|done\|refused\|failed\| unanswered, text, result?, error?}`. The action is checked and put into words first (400 if it cannot be done as asked); the person gets Do it / No; on Do it Argus does it through its own routes with the full key. `wait` holds up to 300 s for the outcome; come back with GET. | ✅ |
 | GET | `/api/agent/request/{ident}` `?wait?` | The outcome of a request | ✅ |
 | GET | `/api/plugin` | The Argus plugin in each agent: installed, which version — `{version, agents: [{agent, name, present, installed, outdated}], reload: [sessions], behind: [{session, agent, version, at_prompt}]}` — `reload` is the Claude sessions sitting at their prompt that would take a newer plugin with `/reload-plugins` (see POST /api/plugin/reload); `behind`, every session known to run an older plugin than the one offered. |  |

@@ -28,7 +28,7 @@ before your tap: a team asked for in a desk is started — and its desk made —
 | "who else is working here?" | ✅ | `who` | every session, its agent, folder, working or waiting |
 | "start Claude with sonnet, high effort, on this, with this prompt" | ✅ | `start_agent` | options by name, from the agent's own `--help`: model, effort, *edit files freely* |
 | "…in its own git worktree" | ✅ | `start_agent` with `worktree_branch` | a checkout on its own branch, so two agents never edit one tree |
-| "…with no questions at all" (`--dangerously-skip-permissions`, `--yolo`) | 👆 | `request` `start_agent` | always asked, whatever `agents_without_asking` says |
+| "…with no questions at all" (`--dangerously-skip-permissions`, `--yolo`) | 👆 | `request` `start_agent` | asked, unless you ticked *Start an agent with no questions at all* in Settings → Agents |
 | "tell the reviewer the diff is ready" | ✅ | `relay` | typed into that session, with or without Enter |
 | "end the session kraken-check" | 👆 | `request` `kill_session` | and everything running in it |
 | "rename the session x to y" | 👆 | `request` `rename_session` | |
@@ -44,7 +44,7 @@ before your tap: a team asked for in a desk is started — and its desk made —
 | "make me a team that …" | ✅ | `team_check`, `team_propose` | written, checked, left in the folder as `team.yaml`; waits over your desk and in Team. See [Asking an agent to design one](Teams#asking-an-agent-to-design-one) |
 | "start the team Kraken paper in the desk Trading" | 👆 | `request` `start_team` | a proposal, one of your models, a template or the folder's team.yaml, by name; the question says the folder, the goal, which agent runs each step and what they may do |
 | "continue / pause the team" | 👆 | `request` `team_go` / `team_pause` | |
-| "reset the team" / "restart it from scratch" | 👆 | `request` `team_reset` / `team_restart` | deletes what its `reset:` declares — the question lists the files; restart also reads its team file again and starts from round 1. Always asked. See [Pause, Stop, Reset, Restart](Teams#pause-stop-reset-restart) |
+| "reset the team" / "restart it from scratch" | 👆 | `request` `team_reset` / `team_restart` | deletes what its `reset:` declares — the question lists the files; restart also reads its team file again, starts from round 1 and closes the desk's windows of ended sessions. Asked unless ticked in Settings → Agents. See [Pause, Stop, Reset, Restart](Teams#pause-stop-reset-restart) |
 | "stop the team (and close its sessions)" | 👆 | `request` `team_stop` (`kill`) | the log, the files and the worktrees stay |
 | in a team: "what is my task?" / "I'm done" | ✅ | `team_task`, `team_done` | the agent's own turn — see [How an agent reports its turn](Teams#how-an-agent-reports-its-turn) |
 | "change the running team's graph" | ❌ | — | for nobody: stop it and start the changed one |
@@ -87,15 +87,21 @@ before your tap: a team asked for in a desk is started — and its desk made —
 
 ## Letting some through without asking
 
-In `~/.config/argus/config.yaml`:
+**Settings → Agents** has a box for every action an agent can request. Ticked, it is done on
+request straight away — you still get the bell saying it was done; unticked, you get Do it / No
+first. Any of them can be ticked, the risky ones too (marked *risky*: they delete files, end work
+or let agents loose) — so a team can be started or restarted by an agent with nobody at the
+screen. A team whose agents ask nobody (*everything*) also needs *Start an agent with no questions
+at all* ticked. The boxes are kept on the machine, in the preferences, which an agent's key can
+read but never write: no agent can tick one for itself.
+
+The same, in `~/.config/argus/config.yaml` (added to what is ticked):
 
 ```yaml
 agents_without_asking: [team_pause, team_go, todo_delete]
 ```
 
-Those are then done on request straight away (you still get the bell saying it was done). Starting
-agents with no questions (a `start_agent` request, or a team with *everything*) is asked whatever
-this says. The list of what can be requested is `GET /api/agent/actions`, and the `request` tool's
+The list of what can be requested is `GET /api/agent/actions`, and the `request` tool's
 own list of actions; from a shell, `argus-say request <action> key=value…`.
 
 ## How a request goes

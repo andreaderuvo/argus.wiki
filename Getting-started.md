@@ -173,7 +173,7 @@ made with a fresh token the first time Argus runs. A few also have a flag for on
 | `include_mounts` | `false` | add every mount point to the roots |
 | `launchers` | Claude Code, Codex, Gemini, a shell | what *Start something here* may start: a name and a shell line each. Yours replaces the shipped list — see [Starting an agent](Starting-an-agent) |
 | `agents` | none | keys for the agents running here: a name and a token each, reaching only [a fixed list of routes](An-agent-driving-Argus) |
-| `agents_without_asking` | none | actions an agent may have done on request without your tap — see [What an agent can do](What-an-agent-can-do#letting-some-through-without-asking) |
+| `agents_without_asking` | none | actions an agent may have done on request without your tap, added to what is ticked in Settings → Agents — see [What an agent can do](What-an-agent-can-do#letting-some-through-without-asking) |
 | `launches_a_minute` | 12 | the brake on starting things — a fan-out is a dozen in seconds, a runaway loop is hundreds |
 | `relay_a_minute` | 30 | the same, for sentences pushed into other sessions |
 | `ask_outside` | true | whether the System screen may *offer* to ask a stranger what this machine's public address is. Nothing happens without a press; `false` removes the button |

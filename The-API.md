@@ -110,7 +110,7 @@ template's is used; `POST /api/teams/{id}/go|pause|stop` (stop with `{kill: true
 team's sessions → `{team, ended}`); `GET /api/teams/{id}/reset` → `{folder, files, run, log,
 declared, file}`, what a reset would do, resolved; `POST /api/teams/{id}/reset` (a stopped team;
 409 otherwise) → `{team, deleted, log, ran}`; `POST /api/teams/{id}/restart` → the new start, with
-`reset` and `ended` — same id, the team file read again; `DELETE /api/teams/{id}` forgets a finished one. The config's
+`reset`, `ended` and `tidied` (`{desk: [windows closed]}` — its desk's windows of ended sessions) — same id, the team file read again; `DELETE /api/teams/{id}` forgets a finished one. The config's
 or a device's token, and `--allow-write`; never an agent's key by itself (it may request it).
 
 A team as text, both ways: `POST /api/teams/yaml` and `POST /api/teams/mermaid` take `{text}` and
@@ -127,13 +127,13 @@ the reason (not its turn, already reported, a judge without a verdict); `GET
 turn it has not reported, at most twice per turn: the plugin's Stop guard.
 
 **What an agent requests, and you approve** (agent key): `GET /api/agent/actions` → `{actions:
-[{action, what, asks}]}`; `POST /api/agent/request` `{action, args, why?, session?, wait?}` → `{id,
+[{action, what, asks, danger}]}`; `POST /api/agent/request` `{action, args, why?, session?, wait?}` → `{id,
 state: asked|doing|done|refused|failed|unanswered, text, question?, result?, error?}` — 400 with the
 reason when it cannot be done as asked (nothing is asked then); otherwise an ask with Do it / No
 (`question` is its id), and on Do it the action through the app's own routes with the full key.
-`GET /api/agent/request/{id}?wait=` comes back for it. `agents_without_asking` in the config lists
-actions done at once (a `start_agent` request is always asked, and so is a team started with
-*everything*). `POST /api/desks`
+`GET /api/agent/request/{id}?wait=` comes back for it. Settings → Agents (`agentsWithoutAsking` in the
+preferences) and `agents_without_asking` in the config list actions done at once (a team started
+with *everything* needs `start_agent` listed too). `POST /api/desks`
 also takes `session`: a window on that existing session in the desk.
 
 **For an agent designing a team** (agent key too): `POST /api/teams/check` `{text}` (Mermaid or

@@ -28,7 +28,7 @@ scroll and read headings. Two things fix that, and neither is a redesign:
 - **A box that hides what does not match.** Type `pdf`, or `token`, or `enter`, and what
   is left is the rows that say it — with any heading left holding nothing hidden too.
 
-## Nine groups, not one list
+## Ten groups, not one list
 
 Settings is grouped by the question you arrived with rather than by the order things were
 built:
@@ -40,6 +40,7 @@ built:
 | **Files** | hidden files, the sidebar, split panes, tree view, whether a file opened from a desk stays in the desk, and *Keep dropped files for* (only with `--allow-write` and a `drop_dir`). |
 | **Documents** | *Wrap long lines*, *Line numbers*, which viewer each extension gets, *PDF viewer* (built in or the browser's), *Diagram colours* (auto, colourful, forest, flat), and *How a PDF opens* (whole page, page width, as it comes). |
 | **Interruptions** | the sound, *Notifications on screen* (on; off keeps only failures), *How long they stay* (3 s by default, 5, 10, 20, by their length, until I close them), *Desktop notifications* (over HTTPS only), *Let your agents ring* (wires their hooks), and *The Argus plugin in Claude Code / Codex* — installed or not, which version, **Install** / **Update**, the sessions still on an older plugin and *Reload in N waiting*. |
+| **Agents** | a box per action an agent may request — start, continue, pause, stop, reset or restart a team, end or rename a session, start an agent with no questions, remove a worktree, delete a to-do. Ticked, an agent's request is done at once; unticked, you get Do it / No. The risky ones are marked. See [What an agent can do](What-an-agent-can-do#letting-some-through-without-asking). |
 | **Placeholders** | *How a placeholder is written* (`{{ }}`, `{ }` or `@{ }`), whether typing one in a session expands it, whether a prompt may take a value from another set, *Pause before the Enter* (500 ms by default, 0–3000), *Press Enter twice*, and *Ask before sending one with a hole in it*. |
 | **Sessions** | *Key bar under a session* (when there is no keyboard — the default —, always, never), and *Let your agents say where they are* (which folder). |
 | **Devices** | a token per device: **Add a device**, **Rename**, when each was last used, and revoking one on its own. Managed only with the token from the config — a device's own token sees the list's heading and a line saying so. |
