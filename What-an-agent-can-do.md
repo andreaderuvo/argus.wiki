@@ -42,7 +42,7 @@ before your tap: a team asked for in a desk is started — and its desk made —
 |---|---|---|---|
 | "how is the team doing?" | ✅ | `teams` | round, whose turn, the last check |
 | "make me a team that …" | ✅ | `team_check`, `team_propose` | written, checked, left in the folder as `team.yaml`; waits over your desk and in Team. See [Asking an agent to design one](Teams#asking-an-agent-to-design-one) |
-| "start the team Kraken paper in the desk Trading" | 👆 | `request` `start_team` | a proposal, one of your models, a template or the folder's team.yaml, by name; the question says the folder, the goal, which agent runs each step and what they may do |
+| "start the team Kraken paper in the desk Trading" | 👆 | `request` `start_team` | a proposal, one of your models, a template or the folder's team.yaml, by name; the question says the folder, the goal, which agent runs each step and what they may do; `layout` arranges the desk as its agents arrive (grid — the default, as in the Team sheet — cols, rows, or none) |
 | "continue / pause the team" | 👆 | `request` `team_go` / `team_pause` | |
 | "reset the team" / "restart it from scratch" | 👆 | `request` `team_reset` / `team_restart` | deletes what its `reset:` declares — the question lists the files; restart also reads its team file again, starts from round 1 and closes the desk's windows of ended sessions. Asked unless ticked in Settings → Agents. See [Pause, Stop, Reset, Restart](Teams#pause-stop-reset-restart) |
 | "stop the team (and close its sessions)" | 👆 | `request` `team_stop` (`kill`) | the log, the files and the worktrees stay |
