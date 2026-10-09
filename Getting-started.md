@@ -27,6 +27,15 @@ standard input is the script) and asks anyway is theatre.
 
 - **Run the same line again to update.** The code is replaced, the virtual environment
   refreshed, and `~/.config/argus` — your token, your devices, your journal — is not touched.
+- **Copies of the commands go stale; links do not.** The installer's `argus-say` and `argus-mcp`
+  are launchers that run the installed code, and sessions Argus starts get its `tools/` first on
+  their PATH — none of that needs updating. A command you *copied* by hand (`cp tools/argus-say
+  ~/bin/`) does: a pull moves the repository on and leaves the copy where it was. Argus looks for
+  them — on the PATH, in `~/.local/bin`, `~/bin` and beside its own Python — and says so at start
+  (`OLD …` in the banner), once in a notice, and in **Alt+V**, each with the `ln -sf` line that
+  replaces it by a link, and **Link them to this Argus** to do it for all of them (the old file is
+  kept beside it as `<name>.argus-old-<time>`). Prefer a link from the start:
+  `ln -s ~/argus/tools/argus-say ~/.local/bin/argus-say`.
 - `… | bash -s -- --service` also writes a **systemd user service** (running Argus with
   `--allow-write`, restarted on failure) and starts it. It stops when you log out unless lingering
   is on: `sudo loginctl enable-linger $USER`. Without systemd (macOS) it says so and installs the

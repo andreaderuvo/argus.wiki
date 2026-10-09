@@ -309,3 +309,8 @@ an action with a consequence rather than a reading. It asks one of two public se
 this machine's address looks like from outside, and asking that *is* telling them. Nothing does
 it on a timer or on anybody's behalf, the answer is not written down, and `ask_outside: false`
 refuses it outright.
+
+**Old copies of the commands.** `GET /api/version` carries `old_tools`: `[{name, path, why, fix}]`, each
+copy of `argus-say` & co. found on the PATH that is not today's (a link into the checkout, the
+installer's launcher and an identical copy are fine). `POST /api/tools/link` replaces exactly those
+with links (`--allow-write`), keeping the old files beside them → `{linked}`.
