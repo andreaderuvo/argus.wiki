@@ -13,6 +13,34 @@ all. So these fire only when the focus is somewhere else: not in a terminal, not
 box, not in anything you are writing in. The help says so at the top rather than leaving
 you to wonder why nothing happened.
 
+**Except the chords with Ctrl *and* Shift** — the desk's, `Ctrl+Shift+G` (Got it, all) among
+them. On a desk the focus is nearly always in a terminal, so they never arrived where they are
+wanted. A terminal cannot tell Ctrl+Shift+G from Ctrl+G (the old encoding has no room for Shift
+with Ctrl; xterm sends the same byte), so taking those costs a program nothing it could have
+seen — only the ones bound to a shortcut are taken. **Ctrl+Alt** (the sidebar) stays the
+terminal's: Emacs and readline use it.
+
+## On a Mac
+
+`Ctrl` is the **Control key ⌃**, not Command ⌘; `Alt` is **Option ⌥**. So `Ctrl+Shift+G` is
+**⌃⇧G**, and on a Mac Argus writes every key that way — in the list, on the buttons, in its
+notices. Command is left alone on purpose: a browser on a Mac owns nearly every ⌘ combination
+(⌃⌘G, for one, is Chrome's find).
+
+## Learning them without learning a list
+
+- **On the button.** Hover a button that has a key and its tooltip ends with it:
+  *Sessions · Ctrl+Alt+S*.
+- **Hold Ctrl (⌃) a moment, alone.** Every button on screen that has a key shows it, as a badge
+  on its corner: only the letter, in the colour of its chord — blue Ctrl+Alt (the side rail),
+  green Ctrl+Shift (this desk), violet Ctrl+Alt+Shift (arrangements) — and the legend at the
+  bottom says the chords once. Let go and they are gone; another key or a click puts them away
+  too. Ctrl alone types nothing, so it works over a terminal as well.
+- **After a click.** Click something that has a key and a notice says *Sessions — next time:
+  Ctrl+Alt+S*, the first three times, then never again for it; using the key once counts as
+  learnt. Not on a phone, which has no Ctrl.
+- Both are in **Settings → Look** (*Hold Ctrl to see the shortcuts*, *Teach me the shortcuts*).
+
 ## Two modifiers, and which one says where you are going
 
 They were bare letters once — `f` for Files, `w` for Windows — and the rule above was meant
