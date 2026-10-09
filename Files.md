@@ -24,7 +24,10 @@ started with `--allow-write`.
   separate lists — `main` (the Files screen), `sidebar`, and `windows` — because a pane in
   a desk wants different pins from the sidebar. The strip says which list you are looking
   at. The star pins *the folder you are in*, the ⋮ on any row pins or unpins that one, and the ✕ on
-  a favourite removes it.
+  a favourite removes it. Below a list's own, each browser also shows the **others' favourites**,
+  under *pinned in Files* / *pinned in Windows*: what you pinned in Files is in the sidebar too,
+  one click away, and its ✕ unpins it from the list it belongs to. Pinning still pins in the
+  list of the place you are in.
 - **Two panes** side by side, and the second pane is the default destination for a move or
   a copy.
 - **Drag a row where you want it** (with `--allow-write`). Onto the other pane, or onto any folder you can see —
