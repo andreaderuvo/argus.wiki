@@ -24,7 +24,7 @@ Reading the filesystem, previewing and searching it. Confined to the configured 
 | GET | `/api/fs/usage` `?path` | What a folder weighs, walked on request — What a folder actually weighs, added up by hand. |  |
 | GET | `/api/pdf/search` `?path&q` | Find text in a PDF, page by page — Find a string in a PDF and say which pages it is on. |  |
 | GET | `/api/search` `?path&q` | Find files by name under a folder |  |
-| GET | `/api/stat` `?path` | Size and modification time, for watching a file — Just enough to notice a file has changed: a window watching a report being regenerated polls this rather than re-downloading the whole thing. |  |
+| GET | `/api/stat` `?path&missing_ok?` | Size and modification time, for watching a file — Just enough to notice a file has changed: a window watching a report being regenerated polls this rather than re-downloading the whole thing. `missing_ok=1`: a file that is not there answers `{missing: true}` rather than 404 — a window watching a file that was deleted (a team's log after a Reset) asked every few seconds and got an error each time. |  |
 
 ## Writing
 
