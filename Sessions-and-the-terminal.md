@@ -311,7 +311,7 @@ Settings has a switch, *Placeholders as you type*, on by default.
 only meant to throw away what you had half-typed. **`Ctrl+U`** empties the line and leaves
 the job alone — it is on the key bar as `^U`, since a phone has no Ctrl to reach it with.
 
-## When a phone keyboard duplicates words
+## When a phone keyboard duplicates words (or accents go wrong)
 
 Typing into a terminal on Chrome for Android can make a word arrive twice. It is not
 something Argus is doing: a terminal takes input through a hidden textarea, and Chrome —
@@ -322,6 +322,17 @@ when interrupted deliver the word again. It is
 Argus drops the clean cases: a word repeated within a moment of the keyboard committing
 it, and a whole word repeated within 120ms of itself. Single characters are never dropped
 — two of the same letter are two keystrokes, and losing one would be worse than the bug.
+
+**Accents, autocorrections and the keyboard's own deletions** were the worse half of the same
+bug, and they are fixed (2026-10-10). Android keyboards send every key as an unidentified one
+(keyCode 229) and change the hidden textarea themselves; xterm.js then works out what was typed
+by assuming text was *added* at the end. A keyboard that *replaces* broke that: turning `e` into
+`è` resent every word written since the textarea was last emptied, an autocorrection on the space
+resent the whole line, a deletion made by the keyboard (no Backspace key) never reached the
+terminal, and a word the keyboard composed again was sent on top of the old one. Argus now sends
+each of those as the edit it is — a backspace for every character removed (an emoji counts as
+one), then the new text, once — the same fix other projects made (e.g.
+[Codeman #541](https://github.com/Ark0N/Codeman/pull/541)) while xterm.js has not.
 
 For the rest there is **a box to write in** — already open on a phone (a touch screen with no
 mouse), and the pencil in the key bar shows or hides it. It is an
