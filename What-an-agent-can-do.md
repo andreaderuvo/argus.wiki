@@ -19,7 +19,7 @@ before your tap: a team asked for in a desk is started — and its desk made —
 | "put the session kraken-risk on the desk Trading" | ✅ | `open_desk` with `session` | a window on an existing session; nothing started |
 | "close the gone windows" | ✅ | `close_gone_windows` (`desk` for one) | windows of ended sessions, on the machine and every open page; `argus-say close-gone` |
 | "open a Claude and a Codex in Trading, in ~/work/x" | ✅ | `start_agent` with `desk` | the windows land in that desk |
-| "close the desk" / "remove the windows" / "tile them" | ❌ | — | the desk is yours: ✕ on its tab, the window list, the layout menu |
+| "remove these windows" / "tile them" | ❌ | — | the windows of a desk are yours: the window list, the layout menu (a whole desk: `close_desk`, below; windows of ended sessions: `close_gone_windows`) |
 
 ## Sessions and agents
 
@@ -30,6 +30,7 @@ before your tap: a team asked for in a desk is started — and its desk made —
 | "…in its own git worktree" | ✅ | `start_agent` with `worktree_branch` | a checkout on its own branch, so two agents never edit one tree |
 | "…with no questions at all" (`--dangerously-skip-permissions`, `--yolo`) | 👆 | `request` `start_agent` | asked, unless you ticked *Start an agent with no questions at all* in Settings → Agents |
 | "tell the reviewer the diff is ready" | ✅ | `relay` | typed into that session, with or without Enter |
+| "close the desk Trading" | 👆 | `request` `close_desk` | its windows go from every open page; the sessions in them keep running. Not the last desk |
 | "end the session kraken-check" | 👆 | `request` `kill_session` | and everything running in it |
 | "rename the session x to y" | 👆 | `request` `rename_session` | |
 | "read what the other agent wrote on its screen" | ❌ | — | Argus never reads a pane (it can crash tmux on some builds); ask the other agent to write it to a file, or `relay` |
