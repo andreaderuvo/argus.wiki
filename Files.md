@@ -28,6 +28,11 @@ started with `--allow-write`.
   under *pinned in Files* / *pinned in Windows*: what you pinned in Files is in the sidebar too,
   one click away, and its ✕ unpins it from the list it belongs to. Pinning still pins in the
   list of the place you are in.
+- **The starred folders are also a section of the side rail**, *Folders*, under the screens:
+  every list's stars, once each, from any screen — a click opens the folder in Files. Narrow, each
+  is a little folder with the name's first letters; on a phone they are in the menu. A rail longer
+  than the screen scrolls without a scrollbar: a fade at the end that has more, and at the bottom a
+  pill — *↓ 5 more* — that scrolls a page.
 - **Two panes** side by side, and the second pane is the default destination for a move or
   a copy.
 - **Drag a row where you want it** (with `--allow-write`). Onto the other pane, or onto any folder you can see —

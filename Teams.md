@@ -500,6 +500,16 @@ reset:
 - **From an agent**: `request` `team_reset` or `team_restart` — put to you as Do it / No, with
   the list of files, unless you ticked it in Settings → Agents (then it runs at once).
 
+## Bells from a team
+
+A team's agents end their turns all the time, and that is the director's business, not yours: the
+next turn is given without you. So by default **a team's agents ring nothing when they end a
+turn**, and their waits do not count as *waiting for you* — no amber, no *Got it, all* for them.
+You hear from a team when **it** needs you (a round to approve with *ask*, a check failed twice,
+BLOCKED, a turn not reported) and when an agent is **stuck on a permission**, which rings as
+always. *More → Ring me when each agent ends its turn* brings the old way back for that team; for
+a team an agent starts, `ring_turns: true` in the request.
+
 ## When something is stuck
 
 | You see | Why, and what to do |
