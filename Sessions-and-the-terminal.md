@@ -345,7 +345,19 @@ filled in on the way.
 It is also simply better for writing a paragraph to an agent, which is most of what a
 phone gets used for here.
 
-## Scrolling with a finger
+## Scrolling with the wheel, the trackpad or a finger
+
+tmux with `mouse on` scrolls its history a fixed number of lines (five, by default) for each
+wheel turn it receives. The terminal in the page used to send **one turn per wheel event**,
+whatever the distance: a fast flick moved as far as a nudge, and the very first turn up was
+spent entering tmux's history without moving it. Since 2026-10-10 the distance decides: the
+movement is carried and turned into as many turns as it is worth — one per five lines of
+movement, so the text follows the fingers — and going up from the live end adds the turn that
+only enters the history (not over a full-screen program like an agent or vim, where the wheel
+is theirs). **Settings → Sessions → Scrolling in a session** makes it twice or three times as
+fast. Shift and the wheel still scroll the page's own terminal, not tmux.
+
+### With a finger
 
 A phone has no wheel and tmux with `mouse on` scrolls only when it gets one, so a drag is
 turned into wheel turns. Two things make it follow the thumb rather than lurch:
@@ -359,7 +371,9 @@ turned into wheel turns. Two things make it follow the thumb rather than lurch:
 
 It will never feel like scrolling a page: every turn is a round trip to tmux, which
 repaints the pane. What it can do is move with your finger and ask for as few turns as
-possible, and it now does both.
+possible. Until 2026-10-10 it asked for the right number and got one: the page's terminal sent
+a single turn per drag event whatever was asked, so a quick drag crawled. Every turn asked for
+is now sent.
 
 ## Typing into more than one session
 
