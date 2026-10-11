@@ -98,8 +98,9 @@ from *Settings → Interruptions → Let your agents ring* in Argus.
 
 You are told when it is time:
 
-- **in Argus**, once per version, a note that the plugin is out of date in Claude Code or Codex,
-  which takes you to the Update button in Settings;
+- **in Argus**, once per version, a dialog: which agent has an older plugin, **Update** (or
+  **Update all**), and then, in the same dialog, **Reload in N waiting** for the sessions already
+  open. **Later** keeps quiet until the next version; Alt+V shows the same at any time;
 - **in the agent**, at the start of each session: the plugin's `SessionStart` hook asks Argus for
   the version it offers and, when it is newer, Claude shows *"Argus plugin 0.1.5 is available…"*
   at the top of the session. It says nothing when Argus is not there or is up to date.
@@ -116,6 +117,10 @@ After an update, sessions already open still run the old plugin until they reloa
 prompt — the ones whose last word was *done*. Never into one that is working, and never into one
 that is asking you something, where an Enter would answer the question. The others take the new
 plugin when you reload them by hand or open a new session.
+
+An agent can do it too, through `request`: `update_plugin` (`agent`: claude or codex) is asked
+first, like any change to an agent's configuration; `reload_plugins` is never asked, since it only
+makes the sessions at their prompt run the plugin already installed.
 
 By hand:
 

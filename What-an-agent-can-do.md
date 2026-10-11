@@ -33,6 +33,8 @@ before your tap: a team asked for in a desk is started — and its desk made —
 | "close the desk Trading" | 👆 | `request` `close_desk` | its windows go from every open page; the sessions in them keep running. Not the last desk |
 | "end the session kraken-check" | 👆 | `request` `kill_session` | and everything running in it |
 | "rename the session x to y" | 👆 | `request` `rename_session` | |
+| "update the Argus plugin in Codex" | 👆 | `request` `update_plugin` | `agent`: claude or codex; the question says from which version to which. Refused when it is already the latest |
+| "reload the plugin in the sessions" | ✅ | `request` `reload_plugins` | never asked: the Claude sessions waiting at their prompt get `/reload-plugins`; the busy ones are left alone |
 | "read what the other agent wrote on its screen" | ❌ | — | Argus never reads a pane (it can crash tmux on some builds); ask the other agent to write it to a file, or `relay` |
 | "open a terminal into …" | ❌ | — | a terminal can type anywhere; that stays with the browser |
 | "bring back the agents lost in the reboot" | ❌ | — | the Sessions screen offers them, one press |
