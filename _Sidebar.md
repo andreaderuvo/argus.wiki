@@ -10,6 +10,7 @@
 - [Sessions and the terminal](Sessions-and-the-terminal)
 - [Files](Files)
 - [Documents](Documents)
+- [Viewers of your own](Viewers-of-your-own)
 - [Desks and windows](Desks-and-windows)
 - [Teams](Teams)
 - [Two agents (older)](Two-agents)

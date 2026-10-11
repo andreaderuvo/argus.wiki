@@ -232,9 +232,17 @@ per extension you disagree about:
 | `plain` | text, and nothing else |
 | `markdown` | render it |
 | `diagram` | draw it as a Mermaid diagram |
+| a viewer pack | one somebody mounted — `Diff` ships with Argus; see [Viewers of your own](Viewers-of-your-own) |
 
 An empty row waits at the bottom: adding one is typing, not finding a button. The ✕ forgets
 a row and puts that extension back to `auto`.
+
+## A patch
+
+A `.diff` or `.patch` is drawn as changes, side by side or line by line, with the code coloured
+and a list of the files when there are several (the `Diff` viewer pack, on diff2html). The
+source button gives the text back. The same drawing is what the [Changes](Files#what-changed-git)
+window shows.
 
 ## Size caps and telling the server what a file really is
 

@@ -136,6 +136,22 @@ walking the tree. It stops at 400k entries or twenty seconds and then says "at l
 rather than presenting a partial sum as a total. Symlinks are counted as the small things
 they are and never followed.
 
+## What changed (git)
+
+*What changed (git)* in a folder's menu, or the branch icon on a terminal whose folder is in a
+repository, opens **Changes**: the patch of that folder, drawn like any [patch](Documents#a-patch).
+
+| | |
+|---|---|
+| **Not committed** | everything not in a commit yet, new files included |
+| **Last commit** | what the last commit changed, with its subject |
+| **Against** | the work tree against another branch — a worktree against its main checkout, one executor of a Tournament against the other |
+
+It follows the folder by itself: a file an agent writes shows up a few seconds later. It only
+reads — nothing is added, staged or committed — and only what is under the folder it was opened
+on, so a root inside a bigger repository shows its own part. On a phone it is a screen
+(`#/changes?path=…`).
+
 ## Editing
 
 Text files open in an editor with a save button. The save is refused if the file changed on
