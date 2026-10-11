@@ -17,6 +17,7 @@ before your tap: a team asked for in a desk is started — and its desk made —
 | "open a desk called Trading" | ✅ | `open_desk` | made empty if there is none; every open page switches to it, and a page that was not open or not told (Argus restarting) still gets it — it is kept on the machine, not lost when that page saves its own desks |
 | "rename the desk Desk 11 to Pippo" | ✅ | `rename_desk` | refused if the name is taken |
 | "put the session kraken-risk on the desk Trading" | ✅ | `open_desk` with `session` | a window on an existing session; nothing started |
+| "make ~/kraken the folder of the desk Trading" | ✅ | `open_desk` with `folder` (`show: false`) | where its browsers land and its new sessions start; every open page takes it. A team started in a desk with no folder gives it the team's (`desk_folder` in `start_team`: true always, false never) |
 | "close the gone windows" | ✅ | `close_gone_windows` (`desk` for one) | windows of ended sessions, on the machine and every open page; `argus-say close-gone` |
 | "open a Claude and a Codex in Trading, in ~/work/x" | ✅ | `start_agent` with `desk` | the windows land in that desk |
 | "remove these windows" / "tile them" | ❌ | — | the windows of a desk are yours: the window list, the layout menu (a whole desk: `close_desk`, below; windows of ended sessions: `close_gone_windows`) |

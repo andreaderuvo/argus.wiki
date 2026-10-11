@@ -67,6 +67,11 @@ or changes its name, on the machine and on every open page.
   does. The pencil beside a shortcut loads it into the field to carry on from. A folder
   that is not there says so (*not there yet*) and offers **Create it?**, making the missing
   folders — a desk starting nowhere would send every browser home with no explanation.
+
+  An agent can set it too (`open_desk` with `folder`, for a desk that exists as well), and a
+  **team** started in a desk with no folder gives it the team's: its browsers land where the
+  team works. A start can say `desk_folder: true` to replace a folder the desk already has, or
+  `false` to leave the desk alone.
 - Windows can be **moved or duplicated** to another desk: *Move or duplicate to another workspace*
   in the title bar, or by dragging the window onto another tab (hold Ctrl or Alt to duplicate).
   A title bar also has **Full screen** (the window alone) and, for a session, **Change colour**.
