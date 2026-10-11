@@ -341,6 +341,14 @@ services.</sub>
 
 ### Documents
 
+- **Changes**: what a repository has not committed, its last commit, or the work against another
+  branch, as a window beside the session (the branch icon on a terminal in a repository) or from
+  a folder's menu; it follows the folder by itself and only reads. See
+  [What changed](Files#what-changed-git).
+- **Viewers of your own**: a folder with a `viewer.json` mounts a viewer or an editor for the
+  files you say, in a sandboxed frame that is handed the file and nothing else. `Diff` ships with
+  Argus. See [Viewers of your own](Viewers-of-your-own).
+
 - **Code is coloured** — 27 languages, chosen from the file's name, with the highlighter
   vendored and loaded the first time you open one rather than on every visit. Above 260KB it
   stays plain, because highlighting a file that size takes longer than reading it.
