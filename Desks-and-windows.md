@@ -72,6 +72,10 @@ or changes its name, on the machine and on every open page.
   **team** started in a desk with no folder gives it the team's: its browsers land where the
   team works. A start can say `desk_folder: true` to replace a folder the desk already has, or
   `false` to leave the desk alone.
+- **The ✕ on a session's window** asks which you mean: *Close the window* (first, and Enter —
+  the session keeps running, as detaching always did) or *End the session too*, which asks once
+  more, as ending a session always does, and says when the session is also shown on another
+  desk. A session that has already ended, and every other kind of window, closes at once.
 - Windows can be **moved or duplicated** to another desk: *Move or duplicate to another workspace*
   in the title bar, or by dragging the window onto another tab (hold Ctrl or Alt to duplicate).
   A title bar also has **Full screen** (the window alone) and, for a session, **Change colour**.
