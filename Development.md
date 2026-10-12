@@ -103,6 +103,14 @@ Vendored under [`static/vendor/`](https://github.com/andreaderuvo/argus/blob/mas
   its chunks and without its source maps: 3.7MB on disk and none of it fetched until a
   document with a ```mermaid fence in it is opened, at which point the entry and the chunks
   for that one kind of diagram are what load
+- [diff2html](https://github.com/rtfpessoa/diff2html) 3.4.56 — MIT, the UI bundle without its
+  highlighter (Argus's highlight.js is handed to it) and its stylesheet: the built-in `diff`
+  viewer pack, which draws `.diff`/`.patch` files and the Changes window
+- [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme) 5.39.0
+  — MIT, the file icons only (633 SVGs, 512 KB) and their extension and file-name map, cut from
+  the package by `scripts/fileicons_vendor.py`; each loaded when a file of its kind is listed.
+  The genomics ones (sequences, alignments, variants, trees, annotations, pipelines) are Argus's
+  own, in `static/img/fileicons/`
 
 Optional at runtime: [pandoc](https://pandoc.org) for Word documents, and `pdftotext`
 (poppler) to search inside PDFs. Without either, those files still open — they are just

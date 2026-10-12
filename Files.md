@@ -45,6 +45,17 @@ started with `--allow-write`.
   something actually changed. Trees are left to the ↻ button — re-running one would close
   every branch you had opened.
 
+## File icons
+
+Every file wears the icon of its kind — a PDF, Python, a table, a Dockerfile — from
+[Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme), the set
+VS Code users know, with the light variants in the light theme. What it has nothing for, Argus draws
+in the same style: **sequences** (FASTA, FASTQ), **alignments** (SAM, BAM, CRAM), **variants** (VCF,
+BCF), **trees** (Newick, Nexus, PHYLIP), **annotations** (GFF, GTF, BED, GenBank) and **pipelines**
+(Nextflow, Snakemake, WDL, CWL). A compressed file is its contents first: `reads_R1.fastq.gz` is a
+FASTQ. The same icons in Files, the tree, the tiles and [Links](Desks-and-windows#the-link-tray).
+*Settings → Files → Coloured file icons* off brings back the line icons with their extension.
+
 ## Choosing several, like a file manager
 
 - **Ctrl+click** (⌘ on a Mac) adds a file to the selection or takes it away; **Shift+click** takes
