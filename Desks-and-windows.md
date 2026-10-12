@@ -251,6 +251,11 @@ the raw file or the raw URL, in a new tab, none of Argus's own chrome around it.
   tray.
 - **Kept with the desk**, across reloads, up to 200 lines. Drop one with the ✕ on its
   row, or empty the whole tray from the button in the title bar.
+- **The name first.** Each link is two lines: the file's name, bold, with its type's icon —
+  and under it, small, where it is, clipped from the left so the folder next to the name is the
+  part that stays. A URL is split the same way: the file it points at (decoded, so
+  `My%20Report.pdf` reads *My Report.pdf*; taken from `?file=…` when the path does not end in
+  one; the host when there is no path), and the host and the rest under it.
 - **A filter at the top**, because a tray with thirty things in it is a list you read
   rather than a thing you click. It says *3 of 5* while it is narrowing, and clearing the
   box brings everything back. Plain text is plain (`a.b` finds a dot); **`.*`** beside it makes
