@@ -33,8 +33,9 @@ session instead*: one tap writes the block below into the file, saves it and app
 session (`POST /api/tmux/source`, after the check on a throwaway server). Dressing one session is
 `POST /api/tmux/style`.
 
-Above the file itself there is the same row: **Argus**, **Paper**, **Amber**, **Slate**, and
-**Plain**, which puts tmux back the way it came — by writing a block of `set -gu` that unsets
+Above the file itself there is the same row: **Argus**, **Paper**, **Amber**, **Slate**, the
+known palettes (**Dracula**, **Nord**, **Solarized**, **Gruvbox**, **Catppuccin**, **Tokyo Night**,
+**One Dark**, **Monokai**, **Rosé Pine**, **GitHub Light**, **Matrix**), and **Plain**, which puts tmux back the way it came — by writing a block of `set -gu` that unsets
 what the looks set (the marked block stays in the file, holding those).
 
 Picking one writes a single marked block into the file:
