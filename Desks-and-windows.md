@@ -251,6 +251,11 @@ the raw file or the raw URL, in a new tab, none of Argus's own chrome around it.
   tray.
 - **Kept with the desk**, across reloads, up to 200 lines. Drop one with the ✕ on its
   row, or empty the whole tray from the button in the title bar.
+- **A star keeps it.** The ☆ on a file or folder link puts it among your favourites: in the
+  sidebar's starred section (called *Starred* once a file is among them) and in every file
+  browser's strip, long after the tray has emptied. A relative path is resolved first, against the
+  session that printed it. Pressed again, it is unstarred everywhere. URLs have no star: a
+  favourite is a place on this machine.
 - **The name first.** Each link is two lines: the file's name, bold, with its type's icon —
   and under it, small, where it is, clipped from the left so the folder next to the name is the
   part that stays. A URL is split the same way: the file it points at (decoded, so
