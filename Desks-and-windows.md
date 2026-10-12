@@ -176,12 +176,13 @@ toolbar on a 390px phone against 802px before any of it.
 - **Custom** puts back the arrangement you saved: see [The arrangement that is
   yours](#the-arrangement-that-is-yours). The desk's **⋮** menu can save it too (*Remember
   this arrangement*, *Save this arrangement again*) and has *Forget the saved arrangement*.
-- **A narrow window folds its title bar.** Below 520px wide, the buttons move into a **⋯**
-  and the name, the `i`, that and Close are left — which is what a phone always needs and
-  what a small window on a big screen needs just as much. It was 340px once, which on a
-  phone never triggered at all: a window there is about 380 wide, so nine buttons stayed on
-  the bar and ate the session's name. The menu is read off the bar itself, so a window
-  carrying buttons of its own needs no special case. See [On a phone](On-a-phone).
+- **A window's buttons are in its ⋮.** The title bar keeps the colour, the name, the `i`, **⋮**
+  and **✕** at every width — what a phone always had — and everything else (copy, rename, kill,
+  bell, colours, chain, size, pin, move, behind, full screen, a document's own buttons) is in
+  the menu ⋮ opens: beside it with a mouse, a sheet with a finger, each with its icon, a switch
+  that is on ticked, Kill in red. So a window made narrow is not a row of icons eating its
+  name. *Settings → Sessions → Window buttons in the ⋮ menu* off puts them back on the bar while
+  the window is wide enough (under 520px they fold into ⋮ anyway). See [On a phone](On-a-phone).
 - **A desk can be put away.** The `_` (*Put it away*) on the tab of the desk you are on — beside the cross, because those are the
   two ways a desk leaves the strip and only one of them is final — or *Put it away* in its
   menu. It leaves the strip for the

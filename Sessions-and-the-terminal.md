@@ -8,7 +8,15 @@ several times a day.
 Under it is a real pseudo-terminal (`pty.openpty` → `login_tty` → `tmux attach`), not a
 poll of `capture-pane`, so full-screen programs, colour and mouse mode all work.
 
-- **Every session says how long it has been up** rather than the day it started. "Aug 03" answers a question nobody asks; what you want to know is whether something has been going for ten minutes or for two months. The exact moment is still there, on hover.
+- **Every session says how long it has been up, and since when**: *up 3d · since Fri 9 Oct
+  14:20* — the time alone for today, the year only for an older one. How long, and was it before
+  or after the thing you are trying to place, are two questions.
+- **And how long it has been quiet**: *quiet 5d* once nothing has happened in it for an hour —
+  no output in any of its windows, no key. Two days quiet is **asleep**, a grey badge on the row:
+  the likeliest to have been forgotten. **Select the N asleep** ticks them all for *End N
+  selected*, which still asks.
+- **In the order you ask**: by name (as tmux lists them), newest first, oldest first, or the
+  quietest first. Kept across visits.
 
 - **Every session says how much RAM it is using**, and not just the shell sitting in the
   pane — a shell alone never grows past a few megabytes, whatever is actually eating
