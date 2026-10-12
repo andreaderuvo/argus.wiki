@@ -258,7 +258,9 @@ the raw file or the raw URL, in a new tab, none of Argus's own chrome around it.
   one; the host when there is no path), and the host and the rest under it.
 - **A filter at the top**, because a tray with thirty things in it is a list you read
   rather than a thing you click. It says *3 of 5* while it is narrowing, and clearing the
-  box brings everything back. Plain text is plain (`a.b` finds a dot); **`.*`** beside it makes
+  box brings everything back. Plain text is plain (`a.b` finds a dot); `*` and `?` make it a file
+  pattern — `*.pdf`, `report*`, `run?/*`, against the name or any tail of the path, a URL by its
+  file — with the switch on too, where `*.pdf` is not a regular expression; **`.*`** beside it makes
   it a regular expression, kept for the desk, and `/…/` is one even with that off —
   `/\.(pdf|png)$/`, `/^https?:\/\/localhost/`. Any case unless the flags say otherwise. One that
   does not compile turns the box red and says why, and leaves the list whole.
