@@ -124,13 +124,26 @@ what it is for, and [Writing an orchestrator](Writing-an-orchestrator) for every
 
 ## Without handling a token at all
 
-[`tools/argus-say`](https://github.com/andreaderuvo/argus/blob/master/tools/argus-say) reads the configuration itself: `$ARGUS_TOKEN` and `$ARGUS_URL` win, then the
+[`tools/argus-say`](https://github.com/andreaderuvo/argus/blob/master/tools/argus-say) reads the configuration itself: `$ARGUS_TOKEN` and `$ARGUS_URL` win (both set, no config file is
+needed at all — a cron job, another machine), then the
 `agents:` key, then the master token only when there is none (`$ARGUS_CONFIG` points it at another
 config; `$ARGUS_SESSION` names its session when tmux cannot). The verbs: `who [--json]`,
 `relay <session> "<text>" [--file F] [--run]`, `ring "<text>" [--why asking|done|failed]`,
 `start <launcher> --name N [--in DIR] [--prompt P] [--run] [--worktree BRANCH] [--option K=V] [--desk]`,
 `teams`, `task`, `turn [--status S] [--file F] "<summary>"`, `team-check [FILE]`,
-`team-propose [FILE] [--in DIR]`, `request <action> [key=value…] [--why W] [--wait S]`.
+`team-propose [FILE] [--in DIR]`, `request <action> [key=value…] [--why W] [--wait S]`,
+`status <id>`, `close-gone [--desk NAME]`, `ask "<question>" [--option O…] [--minutes M]`,
+`desk <name> [--folder DIR] [--session S] [--to NEW] [--quiet]`, `launchers [--json]`,
+`todos [--all]`, `todo add "<note>"`, `todo set <n> [--status open|doing|done] [--note N]`,
+`worktree <repo> <branch>`, `prompts`.
+
+**The same powers as the MCP tools.** Every `argus-mcp` tool has its verb here — the ones that are
+not about the shell (`ask`, `desk`, `launchers`, `status`, `todos`, `todo`, `worktree`, `prompts`)
+run the tool's own function and print what it would have answered, so the two cannot drift; a
+test holds the two lists together. Both are the agent key over the HTTP API: neither can do
+anything the key cannot, and both `request` what needs your OK. The terminal websocket
+(`/ws/tmux/…`) is not on that key at all — a terminal can type anywhere, so it stays with the
+browser.
 
 **Which session am I?** `$ARGUS_SESSION` (every session Argus starts sets it, and puts `argus-say`
 on its PATH), else tmux (`$TMUX_PANE`), else Argus is asked with the process's pid
