@@ -147,6 +147,10 @@ repository, opens **Changes**: the patch of that folder, drawn like any [patch](
 | **Last commit** | what the last commit changed, with its subject |
 | **Against** | the work tree against another branch — a worktree against its main checkout, one executor of a Tournament against the other |
 
+**Filter the files** in the box under it: `py` (part of the path), `*.py` or `tests/*` (a
+pattern), several at once separated by spaces or commas (any of them), `!*.lock` to leave some
+out. It works on the patch already there, so it answers as you type, and the window keeps it.
+
 It follows the folder by itself: a file an agent writes shows up a few seconds later. It only
 reads — nothing is added, staged or committed — and only what is under the folder it was opened
 on, so a root inside a bigger repository shows its own part. On a phone it is a screen
