@@ -615,7 +615,9 @@ for pairs started with it.
   Amber, Slate, the palettes people know (Dracula, Nord, Solarized Dark and Light, Gruvbox,
   Catppuccin Mocha and Latte, Tokyo Night, One Dark, Monokai, Rosé Pine, GitHub Light, Matrix),
   or Plain to undo them. A palette dresses the terminal with its sixteen colours too, so `ls`,
-  git and an agent print in it, and each is shown with its colours before you pick. **One session or all of them**: style options are
+  git and an agent print in it, and each is shown with its colours before you pick. The sheet
+  is a preview: it stands aside without shading the page, each press puts that look on at once,
+  and the last one chosen is the one kept when you close it. **One session or all of them**: style options are
   session options, so a look can dress the window you are looking at and leave everybody
   else's alone, without writing anything to disk. Choosing "every session" writes it into
   the config instead, where it outlives a restart.
