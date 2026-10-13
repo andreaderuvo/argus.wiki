@@ -15,6 +15,11 @@ poll of `capture-pane`, so full-screen programs, colour and mouse mode all work.
   no output in any of its windows, no key. Two days quiet is **asleep**, a grey badge on the row:
   the likeliest to have been forgotten. **Select the N asleep** ticks them all for *End N
   selected*, which still asks.
+- **A note of your own** on a session — what it is for — under its name: the note button on its
+  row (*Add a note* in the phone's menu). Kept in tmux itself, as the session option `@argus_note`,
+  so it goes when the session goes, follows a rename, and a new session with the same name starts
+  without it; every device sees it, and a script can write it too
+  (`tmux set-option -t <session> @argus_note "…"`). The filter finds sessions by their note as well.
 - **In the order you ask**: by name (as tmux lists them), newest first, oldest first, or the
   quietest first. Kept across visits.
 
