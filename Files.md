@@ -5,8 +5,12 @@ started with `--allow-write`.
 
 ## Getting around
 
-- **Type a path where the path is shown.** Click the path bar at the top of the pane and it
-  becomes a box: write `/mnt/data/…`, press Enter, and you are there — no walking three folders a
+- **Breadcrumbs.** The path at the top of the pane is every folder on the way — `~ › projects ›
+  salmonella-2026 › runs` — each one a click away, from the root it is in (`~` for home). When the
+  pane is narrow the middle folds into **…**, which lists the folders it hides; the root and where
+  you are stay.
+- **Type a path where the path is shown.** Click the folder you are in (the last breadcrumb), or the
+  empty part of the strip, and it becomes a box: write `/mnt/data/…`, press Enter, and you are there — no walking three folders a
   click at a time. `~` means Argus's home — the one you set (hold the home button to move it),
   else the first configured root; not necessarily your `$HOME`. Folders are offered as you type, from the folder
   you are writing into. A path that is not there says so in the box, in red, and the
