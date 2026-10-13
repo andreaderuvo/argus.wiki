@@ -74,7 +74,11 @@ it **everywhere**, tick *Apply to everything: every window and tmux too* before 
 chosen for single sessions (and for all of them) are set aside so every terminal wears the theme's
 colours, tmux's status line is dressed to match — written into the tmux config like *How it looks*
 for every session, so it outlives a restart — and the style a session wore of its own is taken off,
-so it follows. The box is remembered.
+so it follows. The button counts the sessions as it goes. The box is an action, not a setting: it is
+empty each time the gallery opens.
+
+Another page open on Argus — another tab, the phone — takes the theme and the looks the next time it
+comes back into view.
 
 ## Themes and a window's look
 
