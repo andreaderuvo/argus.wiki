@@ -67,6 +67,15 @@ A colour is `#rgb`, `#rrggbb`, `#rrggbbaa`, `rgb(…)` or `rgba(…)` — and no
 values become CSS in a page that holds your token, so `url(…)`, a `;` or anything that is not a
 colour is refused, the file listed with the reason.
 
+## Applying it to everything
+
+A theme dresses the interface and every terminal that has not been given a look of its own. To have
+it **everywhere**, tick *Apply to everything: every window and tmux too* before **Done**: the looks
+chosen for single sessions (and for all of them) are set aside so every terminal wears the theme's
+colours, tmux's status line is dressed to match — written into the tmux config like *How it looks*
+for every session, so it outlives a restart — and the style a session wore of its own is taken off,
+so it follows. The box is remembered.
+
 ## Themes and a window's look
 
 A window's look (the palette button on a terminal, *How it looks*) still wins for that window — and
