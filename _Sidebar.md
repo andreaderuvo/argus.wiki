@@ -29,6 +29,7 @@
 **Setting it up**
 - [tmux configuration](tmux-configuration)
 - [Settings and languages](Settings-and-languages)
+- [Themes](Themes)
 - [Security](Security)
 
 **When something is wrong**

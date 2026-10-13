@@ -611,6 +611,11 @@ for pairs started with it.
   the top, built from the finished page rather than a list kept beside it, so a group added
   next month appears there without anybody remembering; and a box hides every row that does
   not match what you type, along with any heading left holding nothing.
+- **Themes** for the whole of Argus — interface and terminals — from a gallery that puts one on as
+  you press it: Argus's own two and the VS Code themes people know (Dark+, One Dark Pro, Dracula,
+  GitHub, Night Owl, Tokyo Night, Nord, Solarized, Gruvbox, Catppuccin, Rosé Pine…). Edit a copy with
+  the page as the preview and the contrast measured, import from iTerm2, Windows Terminal or VS Code,
+  export to share. See [Themes](Themes).
 - **Ready-made looks for tmux**, from a button on the terminal itself — Argus, Paper,
   Amber, Slate, the palettes people know (Dracula, Nord, Solarized Dark and Light, Gruvbox,
   Catppuccin Mocha and Latte, Tokyo Night, One Dark, Monokai, Rosé Pine, GitHub Light, Matrix),
