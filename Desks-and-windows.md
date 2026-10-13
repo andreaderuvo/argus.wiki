@@ -52,8 +52,9 @@ or changes its name, on the machine and on every open page.
 - **The tab menu is on the tab**: the **⋮** beside the name. Holding the tab and
   right-clicking it still open the same menu, but neither is a gesture anybody finds.
 - **Starred folders in the sidebar** show their name and, under it, where they are — the whole
-  path, in a smaller type, wrapped over up to three lines. Hovering a row brings its actions over the end of it: **copy the full path**, **new desk
-  here**, **remove the star**; right-click has them too. The wide sidebar can be **dragged wider**
+  path, in a smaller type, wrapped over up to three lines. Hovering a row brings its actions over the end of it: for a file, **open the folder it is
+  in** (Files on that folder, the file flashed); **copy the full path**, **new desk here** for a
+  folder, **remove the star**; right-click has them too. The wide sidebar can be **dragged wider**
   from its right edge (double-click the edge for the default), and the paths show more of
   themselves.
 - **A new desk from a folder**: *New desk here* in a folder's menu in Files, or on a starred
