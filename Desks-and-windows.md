@@ -265,6 +265,9 @@ the raw file or the raw URL, in a new tab, none of Argus's own chrome around it.
   browser's strip, long after the tray has emptied. A relative path is resolved first, against the
   session that printed it. Pressed again, it is unstarred everywhere. URLs have no star: a
   favourite is a place on this machine.
+- **How often, and from where.** A link printed more than once wears its count — *3×*, most
+  printed first — and the session it came from, with that session's colour; hovering says each in
+  words.
 - **The actions on hover.** A link's star, copy and ✕ come over the end of its row when the pointer
   is on it, so at rest the name and its place have the whole width; a lit star stays in view. On a
   touch screen they are always there.
