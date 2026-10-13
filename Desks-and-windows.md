@@ -51,6 +51,10 @@ or changes its name, on the machine and on every open page.
   whatever was open last, on any device.
 - **The tab menu is on the tab**: the **⋮** beside the name. Holding the tab and
   right-clicking it still open the same menu, but neither is a gesture anybody finds.
+- **A new desk from a folder**: *New desk here* in a folder's menu in Files, or on a starred
+  folder in the sidebar (the grid button on hover, or right-click → *New desk here*). The desk is
+  named after the folder — numbered when that name is taken — starts in it, and the page moves
+  onto it.
 - **Its own folder**: the tab menu's *Choose the folder it opens in…* decides where a file
   browser lands in that desk, and where a session started from it begins. Without one, the
   home directory.
