@@ -51,9 +51,8 @@ or changes its name, on the machine and on every open page.
   whatever was open last, on any device.
 - **The tab menu is on the tab**: the **⋮** beside the name. Holding the tab and
   right-clicking it still open the same menu, but neither is a gesture anybody finds.
-- **Starred folders in the sidebar** show their name and, under it, where they are — cut in the
-  middle by whole folders when it does not fit (`~/…/projects/salmonella-2026`), the whole path on
-  hover. Hovering a row brings its actions over the end of it: **copy the full path**, **new desk
+- **Starred folders in the sidebar** show their name and, under it, where they are — the whole
+  path, in a smaller type, wrapped over up to three lines. Hovering a row brings its actions over the end of it: **copy the full path**, **new desk
   here**, **remove the star**; right-click has them too. The wide sidebar can be **dragged wider**
   from its right edge (double-click the edge for the default), and the paths show more of
   themselves.
@@ -266,6 +265,9 @@ the raw file or the raw URL, in a new tab, none of Argus's own chrome around it.
   browser's strip, long after the tray has emptied. A relative path is resolved first, against the
   session that printed it. Pressed again, it is unstarred everywhere. URLs have no star: a
   favourite is a place on this machine.
+- **The actions on hover.** A link's star, copy and ✕ come over the end of its row when the pointer
+  is on it, so at rest the name and its place have the whole width; a lit star stays in view. On a
+  touch screen they are always there.
 - **The name first.** Each link is two lines: the file's name, bold, with its type's icon —
   and under it, small, where it is, clipped from the left so the folder next to the name is the
   part that stays. A URL is split the same way: the file it points at (decoded, so
