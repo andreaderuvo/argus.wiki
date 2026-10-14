@@ -348,6 +348,9 @@ services.</sub>
 - **Viewers of your own**: a folder with a `viewer.json` mounts a viewer or an editor for the
   files you say, in a sandboxed frame that is handed the file and nothing else. `Diff` ships with
   Argus. See [Viewers of your own](Viewers-of-your-own).
+- **A folder on your own computer**: *Mount on your computer…* writes the commands for macOS, Linux
+  and Windows — one line that makes a key, has Argus let it in (no password, ever), installs sshfs
+  and mounts, or the steps one by one. See [Mounting a folder on your computer](Mounting-a-folder).
 
 - **Code is coloured** — 27 languages, chosen from the file's name, with the highlighter
   vendored and loaded the first time you open one rather than on every visit. Above 260KB it

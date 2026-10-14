@@ -171,6 +171,13 @@ reads — nothing is added, staged or committed — and only what is under the f
 on, so a root inside a bigger repository shows its own part. On a phone it is a screen
 (`#/changes?path=…`).
 
+## On your own computer
+
+*Mount on your computer…*, in a folder's ⋮ menu or a starred folder's menu, writes the commands that
+open the folder in your Finder, Explorer or file manager over SSH — one line to paste that makes the
+key, lets it in and mounts, or the same steps one by one. See
+[Mounting a folder on your computer](Mounting-a-folder).
+
 ## Editing
 
 Text files open in an editor with a save button. The save is refused if the file changed on
