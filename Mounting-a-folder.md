@@ -31,6 +31,18 @@ The link is made for that folder, that user and that machine; it works **once**,
 can let in one public key, no more. *New link* makes another. Changing a field (the machine's name, the
 port, where to mount it) makes a new one by itself.
 
+### What a bare computer lacks
+
+The script installs what is missing and says so: the SSH client on Linux (apt, dnf, zypper or
+pacman) and Windows (the OpenSSH client feature, as administrator); **Homebrew** on a Mac; on Windows
+without winget, the WinFsp and SSHFS-Win installers from their releases. A script that stopped
+half-way (no network, a refused password) is simply run again: the same link takes the same key again.
+
+**A Mac account that is not an administrator** (`Sorry, user … may not run sudo`) cannot mount at
+all: Homebrew and FUSE-T install system parts. The script says so, shows how big the folder is and
+offers the other way instead — a copy in `~/<folder>` kept in sync both ways by
+[Mutagen](https://mutagen.io), fetched into `~/.local/mutagen`, no administrator needed. It asks first.
+
 ## Step by step
 
 Under *Step by step, to see what it does* are the same four steps as separate commands, each with a
