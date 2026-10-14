@@ -23,6 +23,7 @@ Say it in your own words to Claude or Codex; it picks the tool from what you ask
 |---|---|---|
 | "open a new desk called pippo" | the tab appears in your browser and switches to it | `open_desk` |
 | "rename the desk Desk 11 to Pippo" | renamed on the machine and on every open page | `rename_desk` |
+| "rename the desk appropriately" | the desk the agent is in, with a name it chose | `rename_desk` without `desk` |
 | "open a Claude and a Codex in pippo, in ~/work/parser" | two sessions start, their windows land in that desk | `start_agent` (`desk`) |
 | "start a Codex reviewer on branch fix-42 with this brief…" | a new session in its own git worktree, prompt sent | `start_agent` (`worktree_branch`, `prompt`) |
 | "start Claude with sonnet, allowed to edit files" | the flags come from the agent's own `--help` | `launchers`, `start_agent` (`options`) |
