@@ -43,6 +43,19 @@ all: Homebrew and FUSE-T install system parts. The script says so, shows how big
 offers the other way instead — a copy in `~/<folder>` kept in sync both ways by
 [Mutagen](https://mutagen.io), fetched into `~/.local/mutagen`, no administrator needed. It asks first.
 
+When **another account on the Mac is an administrator**, it can install the tools for you, and your
+own account then uses them:
+
+```sh
+su - youradmin                  # that account's password
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv)"      # /usr/local/bin/brew on an Intel Mac
+brew install macos-fuse-t/homebrew-cask/fuse-t macos-fuse-t/homebrew-cask/fuse-t-sshfs
+exit
+```
+
+Back in your account, run the wizard's line again: it finds `sshfs` under `/opt/homebrew` and mounts.
+
 ## Step by step
 
 Under *Step by step, to see what it does* are the same four steps as separate commands, each with a
