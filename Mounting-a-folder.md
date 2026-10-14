@@ -44,17 +44,26 @@ offers the other way instead — a copy in `~/<folder>` kept in sync both ways b
 [Mutagen](https://mutagen.io), fetched into `~/.local/mutagen`, no administrator needed. It asks first.
 
 When **another account on the Mac is an administrator**, it can install the tools for you, and your
-own account then uses them:
+own account then uses them. Homebrew lives in `/opt/homebrew` on a Mac with an **Apple chip** (M1,
+M2…) and in `/usr/local` on an **Intel** one — `uname -m` answers `arm64` or `x86_64`. The wizard
+writes the commands for the one you pick.
 
 ```sh
-su - youradmin                  # that account's password
+su - youradmin                  # asks that account's password; then, as that account:
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-eval "$(/opt/homebrew/bin/brew shellenv)"      # /usr/local/bin/brew on an Intel Mac
+eval "$(/opt/homebrew/bin/brew shellenv)"      # Apple chip
+eval "$(/usr/local/bin/brew shellenv)"         # Intel
 brew install macos-fuse-t/homebrew-cask/fuse-t macos-fuse-t/homebrew-cask/fuse-t-sshfs
 exit
 ```
 
-Back in your account, run the wizard's line again: it finds `sshfs` under `/opt/homebrew` and mounts.
+Back in your own account, the same `eval` line (and once into your profile, so a new terminal finds
+`brew` and `sshfs` too), then the wizard's line again: it finds `sshfs` and mounts.
+
+```sh
+eval "$(/opt/homebrew/bin/brew shellenv)"      # or /usr/local/bin/brew on Intel
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' | tee -a ~/.zprofile ~/.bash_profile >/dev/null
+```
 
 ## Step by step
 
