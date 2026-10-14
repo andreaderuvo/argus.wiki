@@ -26,12 +26,14 @@ started with `--allow-write`.
   levels deep, 200 hits, 300,000 entries visited.
 - **Favourites**, kept on the server so every device sees the same ones. There are three
   separate lists — `main` (the Files screen), `sidebar`, and `windows` — because a pane in
-  a desk wants different pins from the sidebar. The strip says which list you are looking
-  at. The star pins *the folder you are in*, the ⋮ on any row pins or unpins that one, and the ✕ on
-  a favourite removes it. Below a list's own, each browser also shows the **others' favourites**,
-  under *pinned in Files* / *pinned in Windows*: what you pinned in Files is in the sidebar too,
-  one click away, and its ✕ unpins it from the list it belongs to. Pinning still pins in the
-  list of the place you are in.
+  a desk wants different pins from the sidebar. They sit above the listing as a strip of small
+  chips — like a browser's bookmarks bar, so they never read as the folder's own contents; the
+  full path is on hover, and the chip of the folder you are in is outlined. The star pins *the
+  folder you are in*, the ⋮ on any row pins or unpins that one, and the ✕ on a chip (on hover;
+  always shown on a phone) removes it. After a list's own, each browser also shows the **others'
+  favourites**, after *pinned in Files* / *pinned in Windows*: what you pinned in Files is in the
+  sidebar too, one click away, and its ✕ unpins it from the list it belongs to. Pinning still pins
+  in the list of the place you are in.
 - **The starred folders are also a section of the side rail**, *Folders*, under the screens:
   every list's stars, once each, from any screen — a click opens the folder in Files. Narrow, each
   is a little folder with the name's first letters; on a phone they are in the menu. A rail longer
