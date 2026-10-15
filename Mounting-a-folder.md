@@ -8,6 +8,9 @@ Where: the **⋮ menu of a folder** in the file browser, or the menu of a **star
 sidebar (right-click, or a long press) → **Mount on your computer…**. The wizard opens on the system
 you are looking at it from; the other two are a tab away.
 
+
+To keep a copy that works offline instead, see [Syncing a folder](Syncing-a-folder).
+
 ## The fastest way: one command
 
 At the top of the wizard is one line to paste in a terminal (PowerShell on Windows):

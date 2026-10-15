@@ -12,6 +12,7 @@
 - [Documents](Documents)
 - [Viewers of your own](Viewers-of-your-own)
 - [Mounting a folder on your computer](Mounting-a-folder)
+- [Syncing a folder with your computer](Syncing-a-folder)
 - [Desks and windows](Desks-and-windows)
 - [Teams](Teams)
 - [Two agents (older)](Two-agents)
