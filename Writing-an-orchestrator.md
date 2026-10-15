@@ -24,7 +24,7 @@ When the shape fits a team, a team is less to maintain.
 | | |
 |---|---|
 | **The API** | HTTP, documented in [The API](The-API) and live at `Settings → Go to → The API, live`. Everything else here is a client of it. Use it directly from a language that is not Python, or from `curl`. |
-| **[`tools/argus_client.py`](https://github.com/andreaderuvo/argus/blob/master/tools/argus_client.py)** | the *transport*: `who`, `sessions`, `launchers`, `launch` (with an agent's options, into a named desk), `relay`, `ring`, `ask`, `desk`, `worktree`, `worktrees`, `prefs`, `prompts`, `bells`, `wait_for`, `todos`/`todo`, `teams`, `team_task`/`team_done`/`team_check`/`team_propose`, `actions`/`request`/`request_status` — every one in the table below. It reads the config, prefers the [agent key](An-agent-driving-Argus), and knows the four awkward things about the bell stream. One call in, one answer out. `argus-mcp` serves the same verbs to an agent as MCP tools. |
+| **[`tools/argus_client.py`](https://github.com/andreaderuvo/argus/blob/master/tools/argus_client.py)** | the *transport*: `who`, `sessions`, `launchers`, `launch` (with an agent's options, into a named desk), `relay`, `ring`, `ask`, `desk`, `close_gone`, `me`, `worktree`, `worktrees`, `prefs`, `prompts`, `bells`, `wait_for`, `todos`/`todo`, `teams`, `team_task`/`team_done`/`team_check`/`team_propose`, `actions`/`request`/`request_status` — every one in the table below. It reads the config, prefers the [agent key](An-agent-driving-Argus), and knows the four awkward things about the bell stream. One call in, one answer out. `argus-mcp` serves the same verbs to an agent as MCP tools. |
 | **[`tools/argus_orchestra.py`](https://github.com/andreaderuvo/argus/blob/master/tools/argus_orchestra.py)** | the *framework*: several agents, in an order, each waiting for something. It owns the contract in each prompt, the waiting, the names, the worktrees and the report. |
 
 Reach for the client when what you are writing is one call — a hook that rings, a cron job that
@@ -56,7 +56,7 @@ a = Argus(base="http://…", token="…")   # or say so yourself
 | `a.launchers(versions=False)` | what this machine can start, and whether each is really installed. `versions=True` also asks each one what version it is, which costs about two seconds |
 | `a.prefs()` | what the browser remembers, as the machine has it: the desks, the windows, and — the reason a script wants it — the prompt library and the placeholder sets |
 | `a.prompts()` | the prompt library alone, or `[]` if no browser has synced yet |
-| `a.desk(name, folder=None, show=True, rename=None)` | the desk called `name`, made empty if there is none, and switched to in every open page; `launch(..., desk="name")` then puts windows in it. `rename="Desk 11"` gives that desk the name `name` instead |
+| `a.desk(name, folder=None, show=True, rename=None, session=None, asker=None, rename_mine=False)` | the desk called `name`, made empty if there is none, and switched to in every open page; `launch(..., desk="name")` then puts windows in it. `folder` is where its browsers and new sessions start (and changes it on a desk that exists). `session` also puts a window on that running session in the desk. `rename="Desk 11"` gives that desk the name `name` instead; `rename_mine=True` with `asker` (the asking session) renames **the desk that session is in**, without having to know what it is called — and a rename of a desk that is not there answers with the desks there are and the one `asker` is in |
 | `a.team_task(session="")` | this agent's task in its team — goal, role, duty, round, whether it is its turn, what the steps before it said last, the last check. `session` defaults to the tmux session it runs in |
 | `a.me(session="")` | the tmux session this program runs in: `session` if given, else `$ARGUS_SESSION` or tmux, else asked of Argus by pid (`GET /api/tmux/whoami`) — for a program with a bare environment, as Codex's MCP servers have |
 | `a.close_gone(desk="")` | close the windows whose session has ended, on every desk or the one named: `{closed: {desk: [names]}}` |
@@ -152,7 +152,7 @@ halves of one line. Blocking: it returns when they have all finished or the cloc
 **`step`** — one agent, and wait for it. The ordinary case: a judge, an editor, a summariser.
 
 **`start`** — one agent, left to it. Use this when the agent should be alive for the whole run
-and told things later, which is what `fullstack.py` does with its three roles.
+and told things later, which is what [`scripts/fullstack.py`](https://github.com/andreaderuvo/argus/blob/master/scripts/fullstack.py) does with its three roles.
 
 The placeholders, in `say`, `until` and `worktree`: `{each}`, `{value}`, `{i}`, `{n}`.
 
