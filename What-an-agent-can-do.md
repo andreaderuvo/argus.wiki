@@ -72,6 +72,18 @@ before your tap: a team asked for in a desk is started — and its desk made —
 | "work on #3 and mark it done" | ✅ | `todo_set` | *doing* when it starts, *done* when it finishes; the list shows who |
 | "take #3 off the list" | 👆 | `request` `todo_delete` | |
 
+## Notes
+
+| You say | | How | Notes |
+|---|---|---|---|
+| "what's in my notes?" | ✅ | `notes` | name and first line of each, the latest first, and the folder they are in |
+| "read the note on the Listeria cluster" | ✅ | `note_read` | |
+| "make a note with the results" | ✅ | `note_new` | shown at once in Notes; Markdown, and ```mermaid fences drawn as diagrams |
+| "add this to my plan note" | ✅ | `note_add` | at the end, after a blank line; the note is made if it is not there |
+| "rewrite the note" | ✅ | `note_write` | the whole text replaced |
+| "rename the note to listeria" | ✅ | `note_rename` | refused if the name is taken |
+| "delete the note" | ✅ | `note_delete` | into the notes' trash beside them (`.trash`), where it can be taken back |
+
 ## Files, git, prompts
 
 | You say | | How | Notes |

@@ -24,7 +24,7 @@ When the shape fits a team, a team is less to maintain.
 | | |
 |---|---|
 | **The API** | HTTP, documented in [The API](The-API) and live at `Settings → Go to → The API, live`. Everything else here is a client of it. Use it directly from a language that is not Python, or from `curl`. |
-| **[`tools/argus_client.py`](https://github.com/andreaderuvo/argus/blob/master/tools/argus_client.py)** | the *transport*: `who`, `sessions`, `launchers`, `launch` (with an agent's options, into a named desk), `relay`, `ring`, `ask`, `desk`, `close_gone`, `me`, `worktree`, `worktrees`, `prefs`, `prompts`, `bells`, `wait_for`, `todos`/`todo`, `teams`, `team_task`/`team_done`/`team_check`/`team_propose`, `actions`/`request`/`request_status` — every one in the table below. It reads the config, prefers the [agent key](An-agent-driving-Argus), and knows the four awkward things about the bell stream. One call in, one answer out. `argus-mcp` serves the same verbs to an agent as MCP tools. |
+| **[`tools/argus_client.py`](https://github.com/andreaderuvo/argus/blob/master/tools/argus_client.py)** | the *transport*: `who`, `sessions`, `launchers`, `launch` (with an agent's options, into a named desk), `relay`, `ring`, `ask`, `desk`, `close_gone`, `me`, `worktree`, `worktrees`, `prefs`, `prompts`, `bells`, `wait_for`, `todos`/`todo`, `notes`/`note`/`note_new`/`note_add`/`note_write`/`note_rename`/`note_delete`, `teams`, `team_task`/`team_done`/`team_check`/`team_propose`, `actions`/`request`/`request_status` — every one in the table below. It reads the config, prefers the [agent key](An-agent-driving-Argus), and knows the four awkward things about the bell stream. One call in, one answer out. `argus-mcp` serves the same verbs to an agent as MCP tools. |
 | **[`tools/argus_orchestra.py`](https://github.com/andreaderuvo/argus/blob/master/tools/argus_orchestra.py)** | the *framework*: several agents, in an order, each waiting for something. It owns the contract in each prompt, the waiting, the names, the worktrees and the report. |
 
 Reach for the client when what you are writing is one call — a hook that rings, a cron job that
@@ -68,6 +68,8 @@ a = Argus(base="http://…", token="…")   # or say so yourself
 | `a.team_done(summary, status="", details="", session="")` | report this agent's turn; a judge adds OK, REDO, DONE or BLOCKED. Argus checks it and writes the turn into the team's log; refused when it is not its turn or it already reported |
 | `own_session()` | the tmux session this program runs in: `$ARGUS_SESSION`, else asked of tmux for this pane; `""` outside tmux |
 | `a.todos()` | the to-do list kept in Argus, each with its number `n` (the "#3" shown beside it, never reused), `status` and `by` |
+| `a.notes()` | the notes kept in Argus (the Notes screen): `{dir, notes: [{name, path, title, size, mtime}]}`, the latest first |
+| `a.note(name)` | one note: `{name, path, title, mtime, text}` |
 | `a.teams()` | the [teams](Teams) Argus is directing: goal, round, status, and each step's state and outcome — read only |
 | `a.worktrees(path)` | the repository that path is in, and every checkout of it |
 
@@ -80,6 +82,11 @@ a = Argus(base="http://…", token="…")   # or say so yourself
 | `a.ring(text="", why="asking", session="")` | call the person. `asking` waits for one; `done` and `failed` only report. `session` defaults to `$ARGUS_SESSION` |
 | `a.ask(text, options=None, wait=300, session="", patience=6*3600)` | a question to the person, and **wait for the answer** — with `options` it is one tap on the phone. Returns what they said, or `None` when nobody answered within `patience`: decide for yourself or stop and say why |
 | `a.todo(note=None, ident=None, status=None, by="")` | add a to-do (`note` alone), or move one along: `ident` is its number (`3`, `"#3"`) or id, `status` open · doing · done, signed with `by` (default `$ARGUS_SESSION`). Nothing here removes one |
+| `a.note_new(text="", name="")` | a new note, shown at once in Notes: `name` (`.md` added when it has no suffix; refused when taken), else the first free `note-N.md` |
+| `a.note_add(name, text)` | `text` at the end of a note, after a blank line — made if there is none of that name. What an agent wants most often |
+| `a.note_write(name, text)` | the whole text of a note replaced |
+| `a.note_rename(name, to)` | another name; refused when `to` is taken |
+| `a.note_delete(name)` | into the notes' trash (`.trash` beside them): `{deleted, kept}` |
 | `a.worktree(repo, branch, to=None)` | a second checkout on its own branch. Refuses a path that already exists, and never removes one |
 
 **Waiting**
