@@ -91,6 +91,10 @@ before your tap: a team asked for in a desk is started — and its desk made —
 |---|---|---|---|
 | read, write, edit files | ✅ | the agent's own tools | it works on the disk directly, as always; Argus's file routes are for the browser |
 | "make a worktree on branch x" | ✅ | `worktree` | inside the folders Argus serves |
+| "which checkouts of this repo are there?" | ✅ | `worktrees` | every worktree, the ones an earlier run left too |
+| "what rang while I was away?" | ✅ | `bells` | the latest bells: who finished, failed or waits, with their words |
+| "wait for the other agent's result" | ✅ | `wait_for_files` | woken by bells, checks the disk; says what arrived and what did not |
+| "what can you ask me to let you do?" | ✅ | `actions` | then `request` one; the ones you let through without asking are marked |
 | "remove that worktree" | 👆 | `request` `remove_worktree` | deleting a checkout deletes work |
 | "use my Referee prompt" | ✅ | `prompts` | read only |
 | "save this as a prompt" / "change my settings" | ❌ | — | your preferences are read only to it |
