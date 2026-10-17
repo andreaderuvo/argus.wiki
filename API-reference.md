@@ -215,7 +215,7 @@ What this server allows, which languages it has, and the tmux configuration it r
 | GET | `/api/todo` | The list of things to do — Kept on the server rather than in the browser, so the note you wrote at the desk is on the phone as well. That is the whole reason it is here and not in the preferences. | ✅ |
 | POST | `/api/todo` | Add something to do | ✅ |
 | DELETE | `/api/todo/{ident}` | Take one off the list |  |
-| PATCH | `/api/todo/{ident}` | Change one: its words or its state (by id or #number) | ✅ |
+| PATCH | `/api/todo/{ident}` | Change one: its words, its state, its deadline or reminder (by id or #number) | ✅ |
 | POST | `/api/tools/link` | Replace old copies of Argus's commands with links — The copies `/api/version` calls old (`old_tools`), each replaced by a link into this checkout — so the next pull updates them too. The old file is kept beside it (`<name>.argus-old-<time>`). Only those exact paths; `--allow-write`. |  |
 | GET | `/api/version` | What is running here, and whether anything newer exists — Answers immediately from a day-old cache; the question is only asked of GitHub when that cache is stale. Switched off, it answers about this machine and stops there, which is also what it does when there is no way out to the network. |  |
 

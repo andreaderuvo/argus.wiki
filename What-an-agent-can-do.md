@@ -69,6 +69,7 @@ before your tap: a team asked for in a desk is started — and its desk made —
 |---|---|---|---|
 | "what's on my list?" | ✅ | `todos` | |
 | "add: check the CI later" | ✅ | `todo_add` | |
+| "remind me tomorrow at 3 to call the lab" | ✅ | `todo_add` with `due` and `remind` | Argus rings at the reminder (and ntfy on the phone); the page offers the deadline to Google Calendar or as an .ics |
 | "work on #3 and mark it done" | ✅ | `todo_set` | *doing* when it starts, *done* when it finishes; the list shows who |
 | "take #3 off the list" | 👆 | `request` `todo_delete` | |
 
