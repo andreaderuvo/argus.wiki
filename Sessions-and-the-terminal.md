@@ -456,7 +456,7 @@ is exactly right: `cd` really does `chdir()`, and the mark follows within ten se
 For an agent it is right and useless. Claude Code and Codex run your commands in children
 and keep their own idea of where they are; the agent's own process never calls `chdir()`, so
 it stays where it was started whatever it is working on. Measured: a `claude` started in
-`/tmp/agente-qui` reports that path from both `pane_current_path` and `/proc/<pid>/cwd`, and
+`/tmp/agent-here` reports that path from both `pane_current_path` and `/proc/<pid>/cwd`, and
 nothing at the tmux level can see otherwise, because nothing has changed.
 
 So whatever *does* know can write it down, and Argus will believe it:
