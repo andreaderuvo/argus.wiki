@@ -149,12 +149,15 @@ harm: the two rings of one turn are folded into one.
 - `.claude-plugin/plugin.json` — the name and the version;
 - `hooks/hooks.json` — UserPromptSubmit → `argus-bell start`, Notification and PermissionRequest →
   `argus-bell asking`, Stop → `argus-stop` (the team guard; otherwise it rings as `argus-bell done`),
-  SessionStart → `argus-check` (says which plugin version the session runs, and whether a newer is out);
+  SessionStart → `argus-check` (says which plugin version the session runs, whether a newer is out, and tells
+  the agent its session and that Argus's tools — named, with how to load them — change sessions, not tmux),
+  PreToolUse on the shell → `argus-guard` (a tmux command that would change Argus's sessions — new, rename,
+  kill, send-keys — is stopped and answered with the tool to use; reading tmux, and a socket of its own, pass);
 - `.mcp.json` — the `argus-mcp` server;
 - `skills/argus/` (what the agent can do in Argus, and what it requests), `skills/argus-team/`
   (working in a team), `skills/argus-team-author/` (writing one — its examples are checked by the tests);
 - `gemini-extension.json` — the MCP tools for Gemini CLI (no hooks, no skills there);
-- `bin/` — `argus-bell`, `argus-stop`, `argus-check`, `argus-mcp`, and copies of `argus_client.py`
+- `bin/` — `argus-bell`, `argus-stop`, `argus-check`, `argus-guard`, `argus-mcp`, and copies of `argus_client.py`
   and `argus_mcp.py`, kept identical to `tools/` by the tests.
 
 **Where it finds Argus**: `~/.config/argus/config.yaml` — its `listen` port and, when `tls_cert` is
