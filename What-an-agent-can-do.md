@@ -34,6 +34,7 @@ before your tap: a team asked for in a desk is started — and its desk made —
 | "tell the reviewer the diff is ready" | ✅ | `relay` | typed into that session, with or without Enter |
 | "close the desk Trading" | 👆 | `request` `close_desk` | its windows go from every open page; the sessions in them keep running. Not the last desk |
 | "end the session kraken-check" | 👆 | `request` `kill_session` | and everything running in it |
+| "restart yourself on the new version" | 👆 | `request` `restart_agent` | the same session, folder and conversation (`claude --resume`, `codex resume`); what it is doing stops |
 | "rename the session x to y" | 👆 | `request` `rename_session` | |
 | "update the Argus plugin in Codex" | 👆 | `request` `update_plugin` | `agent`: claude or codex; the question says from which version to which. Refused when it is already the latest |
 | "reload the plugin in the sessions" | ✅ | `request` `reload_plugins` | never asked: the Claude sessions waiting at their prompt get `/reload-plugins`; the busy ones are left alone |
