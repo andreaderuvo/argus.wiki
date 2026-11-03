@@ -138,6 +138,12 @@ toolbar on a 390px phone against 802px before any of it.
   **Grid**, **Columns** and **Rows**, which lay the others out in the room it leaves — put a log
   along the bottom, pin it, press Columns, and the terminals share the space above it. Its title
   bar is underlined while pinned; press the pin again to let it go. Kept with the desk.
+- **Put a window in the dock.** The `_` in its title bar (*Put it in the dock*) takes the window
+  off the desk and into a strip along the bottom, as on a Mac: a chip with its colour and name,
+  amber while its agent waits for you. Nothing stops — a docked terminal stays attached and tmux
+  is never told it shrank — and **Grid**, **Columns** and **Rows** lay out only what is still on
+  the desk, above the dock. Press the chip, or pick the window in **Windows** (it says *in the
+  dock*), and it comes back where it was. Kept with the desk, across reloads and devices.
 - **Close the windows of ended sessions at once.** A window whose session has ended says *gone*;
   while there are any, the toolbar shows **Close N gone**, which closes them all (only windows —
   the sessions are already gone). An agent can do the same: `close_gone_windows`, or
@@ -188,7 +194,8 @@ toolbar on a 390px phone against 802px before any of it.
   this arrangement*, *Save this arrangement again*) and has *Forget the saved arrangement*.
 - **A window's buttons are in its ⋮.** The title bar keeps the colour, the name, the `i`, **⋮**
   and **✕** at every width — what a phone always had — and everything else (copy, rename, kill,
-  bell, colours, chain, size, pin, move, behind, full screen, a document's own buttons) is in
+  bell, colours, chain, size, pin, move, behind, full screen, a document's own buttons, a
+  browser's favourite, new folder, upload, fetch, text and sync, restart the agent) is in
   the menu ⋮ opens: beside it with a mouse, a sheet with a finger, each with its icon, a switch
   that is on ticked, Kill in red. So a window made narrow is not a row of icons eating its
   name. *Settings → Sessions → Window buttons in the ⋮ menu* off puts them back on the bar while

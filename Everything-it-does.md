@@ -259,6 +259,9 @@ services.</sub>
   in Settings. With the default, `{"a": 1}` and `mv x{,.bak}` can never be touched even by
   accident. A saved prompt always accepts `{x}` and `{{x}}`, since there the whole text is a
   template, and `@{x}` too when that is the form chosen in Settings.
+- **Restart an agent on the version installed now**, same session, same conversation (`--resume`),
+  from its window's ⋮; asked first when the conversation is not known.
+- **A path or URL broken over two rows is one link**, underlined and opened whole.
 - **Clickable paths.** Hovering a line asks the server which of its words are real files;
   those get underlined, and opening one shows it in the viewer *and* points the file
   browser at it. Relative paths resolve against the pane's own working directory. On a
@@ -333,6 +336,12 @@ services.</sub>
 - **A short list of things to do**, on the machine rather than in the browser: a date, a line of
   text, one of three states, and a filter. The state is a button that cycles and the words are a
   button that edits; the cap drops the oldest *finished* one and never an open one.
+- **A deadline and a reminder on a to-do**, rung by the server when it is time (a bell, so a push
+  on the phone), and the same deadline sent to Google Calendar or as an `.ics` for Apple Calendar
+  and Outlook — no account, no mail server. See [Notes and to-dos](Notes-and-to-dos).
+- **Notes**: a screen of plain files in a folder of Argus's own, written in place and saved as you
+  type, Markdown and Mermaid previewed beside them, line numbers that follow wrapping, several
+  chosen at once; agents read and write them with the same tools.
 - **The workspace lives on the machine too.** The desks, where every window sits, the prompt
   library, the placeholder sets, the shortcuts — sixty keys that used to be in one browser's
   storage. A desk made at the desk is on the phone, and a script or an agent can read the
@@ -412,6 +421,8 @@ services.</sub>
 - **Closing a desk can end its sessions too.** The dialog lists the sessions no other desk
   shows and offers to end them with everything running in them — a box you tick, off by
   default, since the work was usually started on purpose.
+- **A dock along the bottom of the desk**, as on a Mac: a window put there keeps running, the
+  layouts use only what is left on the desk, and a press on its chip brings it back.
 - **Magnetic layout**: windows snap to each other and to the wall's edges, with a preview
   of where the drop will land — including into the gap between two windows, which it
   fills exactly.

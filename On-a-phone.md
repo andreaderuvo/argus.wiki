@@ -42,9 +42,9 @@ without opening anything is a real argument, just not the default one.
 
 ## A window's title bar
 
-A window narrower than **520px** keeps its name, the `i`, a **⋯** and Close. Everything
+A window narrower than **520px** keeps its name, the `i`, a **⋮** and Close. Everything
 else — the bell, the chain, full screen, moving it to another desk — is in the sheet
-behind the ⋯.
+behind the ⋮.
 
 Two things about how that is decided:
 
@@ -93,6 +93,13 @@ and a tablet with a keyboard attached.
 Scrolling the terminal with a finger pans the buffer rather than the page. Copying, pasting
 a screenshot, and the rest of it work as they do anywhere; see
 [Sessions and the terminal](Sessions-and-the-terminal).
+
+**The keyboard never covers what you are typing.** It shrinks only what can be seen, and the
+page used to run on underneath it — an agent's prompt at the bottom of a terminal, a note, a box
+in a dialog, all behind the keys. Now Chrome on Android is told to shrink the page itself, and
+elsewhere (Safari above all) the page follows the visible area: as tall as what can be seen, the
+focused field brought into view, a dialog held to the top while the keyboard is up. A terminal
+re-fits to the room that is left.
 
 If your keyboard duplicates letters as you type, that is a known one and the
 [FAQ](FAQ#why-does-typing-in-the-terminal-duplicate-letters-on-my-phone) says what to do.

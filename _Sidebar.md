@@ -14,6 +14,7 @@
 - [Mounting a folder on your computer](Mounting-a-folder)
 - [Syncing a folder with your computer](Syncing-a-folder)
 - [Desks and windows](Desks-and-windows)
+- [Notes and to-dos](Notes-and-to-dos)
 - [Teams](Teams)
 - [Two agents (older)](Two-agents)
 - [The machine](The-machine)

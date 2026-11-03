@@ -274,6 +274,22 @@ everybody already has for "this exact thing, in a new tab, don't interpret it," 
 here too. The desk's **Links** tray, which is a running record of the same paths and URLs,
 answers to the same click.
 
+**A path or a URL broken over two rows is still one link.** A long path wraps, or the program
+breaks it itself (Codex does, right after a slash), and the second half sits on the next row with
+nothing to say it belongs to the first. Argus joins the two when the first row is full, or ends
+where a path or URL would go on (`/`, `-`, `_`, `.`, `?`, `&`, `=`), and the next row carries
+on with no space: the whole thing is underlined, on both rows, and opens as one.
+
+## Restarting an agent on a new version
+
+An agent keeps the version it was started with until it is started again. **Restart the agent**
+(in the window's ⋮, shown only where an agent runs) ends it and starts it again in the same
+session and folder, with the version installed now, and **the same conversation**: `claude
+--resume <id>` or `codex resume <id>`, from what its hooks reported. When the conversation is not
+known, it asks first — *Start a new one* — rather than quietly losing it; while the agent is in
+the middle of a turn it asks too. An agent can ask for the same thing: `request` with action
+`restart_agent`.
+
 ## Getting back to the live end
 
 Scroll back and a round **↓** appears over the pane; it returns you to where the work is
