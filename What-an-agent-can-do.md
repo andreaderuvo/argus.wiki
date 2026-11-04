@@ -68,6 +68,7 @@ before your tap: a team asked for in a desk is started — and its desk made —
 
 | You say | | How | Notes |
 |---|---|---|---|
+| "what is waiting on me?" | ✅ | `needs` | questions, requests, teams stopped, agents waiting, proposals, to-dos due |
 | "what's on my list?" | ✅ | `todos` | |
 | "add: check the CI later" | ✅ | `todo_add` | |
 | "remind me tomorrow at 3 to call the lab" | ✅ | `todo_add` with `due` and `remind` | Argus rings at the reminder (and ntfy on the phone); the page offers the deadline to Google Calendar or as an .ics |

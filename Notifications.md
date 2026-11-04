@@ -362,6 +362,33 @@ anything running as your account, just like the Argus token beside it.
 
 Gotify and Pushover are not built in. A hook can still post to either in addition to Argus.
 
+## Needs you
+
+**Needs you**, first in the rail (in the drawer on a phone), is everything waiting on you **now**,
+in one list, with its answer beside it:
+
+| What | Its answer |
+|---|---|
+| an agent's question (`ask`) | its options as buttons, or a box |
+| an agent's request for your OK (`request`) | **Do it** (red when it is one of the dangerous ones) / **No** |
+| a team stopped for you (a round to continue, BLOCKED, a check that never started) | **Continue**, **Open its desk** |
+| an agent that stopped and waits, with what its bell said | **Open** (its window, on its desk), **Got it** |
+| a team an agent proposed | **Open in Team**, **Dismiss** |
+| a to-do whose reminder rang or whose deadline passed | **Mark done**, **Open the list** |
+
+**Beside the page, too.** The same list as a panel next to the file sidebar, on the left or on
+the right of what is on screen, so it stays in sight on every screen: chosen with *Off / Left /
+Right* at the top of Needs you, in Settings → Files (*Needs you beside the page*), or with
+Ctrl+Alt+I (on, on the side it was last on, or off). Its own bar moves it to the other side, opens
+the full screen and closes it. Wide screens only; Ctrl+Alt+N opens the screen.
+
+Answered here or anywhere else (the corner, another device, the desk), an item goes. Its count in
+the rail is amber whenever it is not zero. **While you were away**, below, is the other question:
+what happened, rather than what is open.
+
+An agent can read the same list (`needs` in MCP, `argus-say needs`, `GET /api/needs`) before asking
+you something else. It cannot answer any of it.
+
 ## While you were away
 
 Every other screen here answers *what is happening*. **Since** answers the one you open a

@@ -67,6 +67,8 @@ So the modifier says which question you are asking:
 | `F11` | full screen |
 | `Alt+V` | which Argus is running: version, commit and date, a pull waiting for a restart, a newer release, the plugin in each agent |
 | `Ctrl+Shift+G` | Got it, all — set every waiting agent aside |
+| `Ctrl+Alt+N` | Needs you |
+| `Ctrl+Alt+I` | Needs you beside the page, or not |
 | `Ctrl+Alt+F` | Files |
 | `Ctrl+Alt+S` | Sessions |
 | `Ctrl+Alt+W` | Windows |

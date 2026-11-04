@@ -336,6 +336,8 @@ services.</sub>
 - **A short list of things to do**, on the machine rather than in the browser: a date, a line of
   text, one of three states, and a filter. The state is a button that cycles and the words are a
   button that edits; the cap drops the oldest *finished* one and never an open one.
+- **Needs you**: first in the rail, every question, request, team stopped for you, agent waiting,
+  team proposed and to-do due, in one list, each answered in place.
 - **A deadline and a reminder on a to-do**, rung by the server when it is time (a bell, so a push
   on the phone), and the same deadline sent to Google Calendar or as an `.ics` for Apple Calendar
   and Outlook — no account, no mail server. See [Notes and to-dos](Notes-and-to-dos).
@@ -421,6 +423,9 @@ services.</sub>
 - **Closing a desk can end its sessions too.** The dialog lists the sessions no other desk
   shows and offers to end them with everything running in them — a box you tick, off by
   default, since the work was usually started on purpose.
+- **A team's Chat**: its turns as a conversation, verdicts as badges, checks as PASS/FAIL cards,
+  and each agent's turn with the files it changed and their diff, from pictures of the folder taken
+  at the start and the end of the turn.
 - **A dock along the bottom of the desk**, as on a Mac: a window put there keeps running, the
   layouts use only what is left on the desk, and a press on its chip brings it back.
 - **Magnetic layout**: windows snap to each other and to the wall's edges, with a preview

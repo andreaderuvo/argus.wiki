@@ -456,6 +456,26 @@ them. The log, the files and any worktree stay. **Restart** and **Reset** are th
 
 From an agent, or a script: `team_task` / `teams` (MCP), `argus-say teams`, `GET /api/teams`.
 
+### The Chat
+
+The team's window opens on its **Chat**: every turn in the log as a message, oldest first. Who
+wrote it, their role (*judges* for a reviewer), the round and the time; the words as Markdown; a
+verdict as a badge (**OK**, **REDO**, **DONE**, **BLOCKED**). A check is a card, green for PASS and
+red for FAIL, with the command, its exit code and the output folded underneath. Argus's own lines
+(start, stop) are one quiet row. At the bottom, who is at work now.
+
+**An agent's turn carries what it changed in its folder**: *Changed 3 files +13 −7*, then each file
+with its lines added and removed, *Created* for a new one, and its diff one press away, with line
+numbers on both sides. Argus takes a picture of the folder when the turn starts and another when the
+agent reports, so the diff is that turn's work alone, committed or not, even with other turns
+before it. The picture goes through a temporary index: the repository's index, branches and stash
+are never touched while an agent works in it. Untracked files count unless they are ignored or
+bigger than 1 MB (data, not the change). A folder that is not a git repository has turns without
+diffs.
+
+**Chat** in the window's bar switches back to the large graph and the **Story**. From a script:
+`GET /api/teams/{id}/chat` and `GET /api/teams/{id}/diff?turn=N&path=…`.
+
 ## Pause, Stop, Reset, Restart
 
 Four things you can do to a team, each with one meaning:
