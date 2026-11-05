@@ -19,8 +19,9 @@ On the computer, argus-sync has three switches, **all off until you turn them on
 off is refused there, whatever the server asks — so a stolen Argus token reaches no more than you
 have switched on. Turn one off and it is off at once.
 
-- **Browser** starts a Chrome of its own, with a profile of its own: none of your usual sessions,
-  cookies or passwords. (Chrome refuses remote control of your normal profile anyway.)
+- **Browser** lends a Chrome of its own, with a profile of its own: none of your usual sessions,
+  cookies or passwords. It is **not opened** when the computer connects: it starts the first time an
+  agent uses it, and if you close it, it starts again the next time one does.
 - **Terminal** is your shell, as you, in your home folder.
 - **Actions** are one command at a time, each asked of you in Argus.
 
