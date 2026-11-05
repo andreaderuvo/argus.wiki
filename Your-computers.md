@@ -53,6 +53,17 @@ it lends. Its buttons:
 | **Disconnect** | closes what it lent — its Chrome, its shells — and the app there goes off until you switch it on again |
 | **Forget** | takes its key back: to connect it again, make a new link |
 
+## Argus as an app, and its notifications
+
+argus-sync's **Open Argus** (its window, and its menu-bar icon) opens Argus in a window of its own —
+a Dock icon, no browser tabs; you sign in once there. And while the computer is connected, every
+bell of an agent — finished, failed, waiting for you — arrives as a **notification of the system**,
+with no tab open and no HTTPS needed.
+
+argus-sync keeps itself up to date: at start and every hour it looks for a newer version, installs it
+and starts again on its own, and says so in a notification. Only releases signed by the project's key
+are accepted.
+
 ## A port of the server, on your computer
 
 Where Argus shows the `ssh -N -L …` line (System → *Where it is*, and each port on the Ports list),
