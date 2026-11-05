@@ -53,6 +53,14 @@ it lends. Its buttons:
 | **Disconnect** | closes what it lent — its Chrome, its shells — and the app there goes off until you switch it on again |
 | **Forget** | takes its key back: to connect it again, make a new link |
 
+## A port of the server, on your computer
+
+Where Argus shows the `ssh -N -L …` line (System → *Where it is*, and each port on the Ports list),
+a connected computer also gets **Open on Mac**: that port of the server appears on `localhost` of your
+Mac, through argus-sync — the same as the SSH tunnel, with nothing typed and no SSH. Argus's own
+port works the same way (the link carries your token). The ports shown are listed under the
+computer in Settings → Computers, each with ✕ to stop.
+
 ## For agents
 
 **The browser is a set of tools every agent has**, in the Argus plugin — no setup, nothing to install:
