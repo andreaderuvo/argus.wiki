@@ -426,6 +426,10 @@ services.</sub>
 - **A team's Chat**: its turns as a conversation, verdicts as badges, checks as PASS/FAIL cards,
   and each agent's turn with the files it changed and their diff, from pictures of the folder taken
   at the start and the end of the turn.
+- **Your computers, connected through argus-sync**: a terminal on your Mac or PC in a window of the
+  desk, its browser for the agents (a real Chrome on your desk, driven from the server), and a
+  command an agent asks to run there, allowed with a tap — each switched on on the computer. No SSH.
+  See [Your computers](Your-computers).
 - **A dock along the bottom of the desk**, as on a Mac: a window put there keeps running, the
   layouts use only what is left on the desk, and a press on its chip brings it back.
 - **Magnetic layout**: windows snap to each other and to the wall's edges, with a preview

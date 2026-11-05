@@ -34,6 +34,8 @@ before your tap: a team asked for in a desk is started — and its desk made —
 | "tell the reviewer the diff is ready" | ✅ | `relay` | typed into that session, with or without Enter |
 | "close the desk Trading" | 👆 | `request` `close_desk` | its windows go from every open page; the sessions in them keep running. Not the last desk |
 | "end the session kraken-check" | 👆 | `request` `kill_session` | and everything running in it |
+| "run `brew update` on my Mac" | 👆 | `request` `computer_run` | on a computer connected through argus-sync with its actions on; the output comes back |
+| "test the page in my browser" | ✅ | `computers` | the `endpoint` of the browser a connected computer lends, for Playwright, Puppeteer or chrome-devtools-mcp |
 | "restart yourself on the new version" | 👆 | `request` `restart_agent` | the same session, folder and conversation (`claude --resume`, `codex resume`); what it is doing stops |
 | "rename the session x to y" | 👆 | `request` `rename_session` | |
 | "update the Argus plugin in Codex" | 👆 | `request` `update_plugin` | `agent`: claude or codex; the question says from which version to which. Refused when it is already the latest |

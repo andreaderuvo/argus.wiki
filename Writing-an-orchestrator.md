@@ -67,6 +67,7 @@ a = Argus(base="http://…", token="…")   # or say so yourself
 | `a.team_propose(text, folder, session="")` | propose a team to the person: checked, written as `<folder>/team.yaml`, and a bell whose tap opens Team on it. Starting it is theirs |
 | `a.team_done(summary, status="", details="", session="")` | report this agent's turn; a judge adds OK, REDO, DONE or BLOCKED. Argus checks it and writes the turn into the team's log; refused when it is not its turn or it already reported |
 | `own_session()` | the tmux session this program runs in: `$ARGUS_SESSION`, else asked of tmux for this pane; `""` outside tmux |
+| `a.computers()` | the person's computers connected through argus-sync, with what each lends; `endpoint` is the browser one lends, for `playwright.chromium.connect_over_cdp(endpoint)` |
 | `a.needs()` | what waits on the person now, in one list: questions and requests (`ask`), teams stopped for them, agents waiting, teams proposed, to-dos due — look before asking more |
 | `a.todos()` | the to-do list kept in Argus, each with its number `n` (the "#3" shown beside it, never reused), `status` and `by` |
 | `a.notes()` | the notes kept in Argus (the Notes screen): `{dir, notes: [{name, path, title, size, mtime}]}`, the latest first |
