@@ -55,6 +55,22 @@ it lends. Its buttons:
 
 ## For agents
 
+**The browser is a set of tools every agent has**, in the Argus plugin — no setup, nothing to install:
+
+| Tool | What it does |
+|---|---|
+| `browser_open` | opens a page in the agent's tab of your browser (and waits for it) |
+| `browser_look` | a screenshot, the title and address, the page's text, and every link, button and field **numbered** |
+| `browser_click` | a real mouse click on a number from `browser_look`, or on the words it shows |
+| `browser_type` | types into a field (by number or label); `enter` presses Return. Passwords and MFA stay yours |
+| `browser_eval` | runs JavaScript in the tab and gives the value back |
+| `browser_tabs` | the tabs open, the agent's marked |
+
+So *"open the EFSA portal in my browser and tell me what it shows"* is one sentence to any agent. Each
+call asks Argus where the browser is at that moment: Chrome restarted on the Mac, or the Mac
+reconnected, changes nothing for the agent. From a shell: `argus-say browser open|look|click|type|eval|tabs`.
+
+
 - `computers` (MCP), `argus-say computers`, `GET /api/computers` — each computer, what it lends,
   and `endpoint`: the browser's address, `ws://127.0.0.1:<port>/devtools/browser/<id>`. Use it with
   Playwright (`chromium.connect_over_cdp(endpoint)`), Puppeteer (`browserWSEndpoint`) or
