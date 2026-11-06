@@ -2,7 +2,7 @@
 
 A folder on the machine kept the same as a folder on your own computer, both ways, like Dropbox:
 the files are real files on your disk, they open with a double-click and work offline, and what you
-change goes back. It is done by **[argus-sync](https://github.com/andreaderuvo/argus-sync)**, a small
+change goes back. It is done by **[argus-bridge](https://github.com/andreaderuvo/argus-bridge)**, a small
 app for **macOS, Windows and Linux** that needs no administrator, no SSH key and no FUSE.
 
 [Mounting](Mounting-a-folder) shows the folder live, as long as the connection holds; syncing keeps a
@@ -10,12 +10,12 @@ copy that works without one. Mount to look around a large tree; sync the folder 
 
 ## Connecting a folder
 
-1. Install argus-sync from its [latest release](https://github.com/andreaderuvo/argus-sync/releases/latest)
+1. Install argus-bridge from its [latest release](https://github.com/andreaderuvo/argus-bridge/releases/latest)
    (`.dmg`, `.exe`/`.msi`, AppImage, `.deb`, `.rpm`). The app is not signed yet: on a Mac, right-click →
    **Open** the first time; on Windows, **More info → Run anyway**.
 2. In Argus, the **⋮ menu of a folder** → **Sync to your computer…**. Choose *Both ways* or *Read only*
    and press **Make the link**.
-3. Press **Open in argus-sync** (or paste the link into it). The app asks where the folder goes on your
+3. Press **Open in argus-bridge** (or paste the link into it). The app asks where the folder goes on your
    computer, suggests a place, and starts.
 
 The link is shown once. It carries a **sync key** that opens that folder alone.

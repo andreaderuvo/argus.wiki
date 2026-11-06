@@ -228,12 +228,12 @@ What this server allows, which languages it has, and the tmux configuration it r
 | | Route | What it does | Agent |
 |---|---|---|---|
 | GET | `/api/computers` | The computers connected to Argus, and what each lends — `{computers: [{id, name, connected, os, client, since, offers: {browser, terminal, actions}, browser, endpoint}]}`. `endpoint` is the `ws://127.0.0.1:…/devtools/browser/…` of the browser that computer lends — for Playwright (`chromium.connectOverCDP`), Puppeteer (`browserWSEndpoint`) or chrome-devtools-mcp (`--wsEndpoint`); null when it lends none. | ✅ |
-| POST | `/api/computers/keys` | Connect a computer: a key, and the argus-sync link that carries it |  |
+| POST | `/api/computers/keys` | Connect a computer: a key, and the argus-bridge link that carries it |  |
 | DELETE | `/api/computers/{ident}` | Forget a computer: its key no longer opens anything |  |
 | POST | `/api/computers/{ident}/disconnect` | Disconnect a computer: what it lent closes |  |
-| POST | `/api/computers/{ident}/forward` | Show a port of this server on the computer's localhost — `{port, local?}` → `{port, local, url}`: localhost:<local> on that computer now reaches 127.0.0.1:<port> here, through argus-sync — what `ssh -N -L` does, without SSH. `local` defaults to the same number, or the next free one there. |  |
+| POST | `/api/computers/{ident}/forward` | Show a port of this server on the computer's localhost — `{port, local?}` → `{port, local, url}`: localhost:<local> on that computer now reaches 127.0.0.1:<port> here, through argus-bridge — what `ssh -N -L` does, without SSH. `local` defaults to the same number, or the next free one there. |  |
 | DELETE | `/api/computers/{ident}/forward/{port}` | Stop showing a port on the computer |  |
-| POST | `/api/computers/{ident}/run` | Run a command on a computer and wait for it — `{command, cwd?, timeout?}` → `{code, output, cut, seconds}`. Only if that computer has its actions on (a switch in argus-sync, there). Agents ask for it as the request `computer_run`. |  |
+| POST | `/api/computers/{ident}/run` | Run a command on a computer and wait for it — `{command, cwd?, timeout?}` → `{code, output, cut, seconds}`. Only if that computer has its actions on (a switch in argus-bridge, there). Agents ask for it as the request `computer_run`. |  |
 
 ## Notes
 

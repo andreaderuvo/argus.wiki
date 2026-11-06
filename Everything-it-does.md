@@ -426,7 +426,7 @@ services.</sub>
 - **A team's Chat**: its turns as a conversation, verdicts as badges, checks as PASS/FAIL cards,
   and each agent's turn with the files it changed and their diff, from pictures of the folder taken
   at the start and the end of the turn.
-- **Your computers, connected through argus-sync**: a terminal on your Mac or PC in a window of the
+- **Your computers, connected through argus-bridge**: a terminal on your Mac or PC in a window of the
   desk, its browser for the agents (a real Chrome on your desk, driven from the server), and a
   command an agent asks to run there, allowed with a tap — each switched on on the computer. No SSH.
   See [Your computers](Your-computers).

@@ -1,6 +1,6 @@
 # Your computers
 
-Your Mac or PC, connected to Argus through [argus-sync](Syncing-a-folder) — the app that already
+Your Mac or PC, connected to Argus through [argus-bridge](Syncing-a-folder) — the app that already
 keeps folders in sync. Once connected, from Argus you get:
 
 - **a terminal on that computer**, in a window of the desk, for you;
@@ -9,12 +9,12 @@ keeps folders in sync. Once connected, from Argus you get:
 - **actions**: a command an agent asks to run on that computer, put to you as **Do it / No** with
   the command written out, and its output given back to the agent.
 
-No SSH, no tunnel typed by hand, and nothing listening on the computer: argus-sync opens one
+No SSH, no tunnel typed by hand, and nothing listening on the computer: argus-bridge opens one
 connection to Argus, the same road the sync takes, and everything travels inside it.
 
 ## The computer decides
 
-On the computer, argus-sync has three switches, **all off until you turn them on**: *Browser*,
+On the computer, argus-bridge has three switches, **all off until you turn them on**: *Browser*,
 *Terminal*, *Actions*. They are checked on the computer itself — a request for something switched
 off is refused there, whatever the server asks — so a stolen Argus token reaches no more than you
 have switched on. Turn one off and it is off at once.
@@ -28,15 +28,15 @@ have switched on. Turn one off and it is off at once.
 ## Connecting one
 
 1. In Argus: **Settings → Computers → Connect a computer…**, give it a name, **Make the link**.
-2. On that computer, **Open in argus-sync** (or paste the link into the app). The app asks what
+2. On that computer, **Open in argus-bridge** (or paste the link into the app). The app asks what
    to lend, everything off; switch on what you want and press Connect.
 3. The sheet in Argus says *connected* as soon as it arrives.
 
-No app yet: [download argus-sync](https://github.com/andreaderuvo/argus-sync/releases/latest).
+No app yet: [download argus-bridge](https://github.com/andreaderuvo/argus-bridge/releases/latest).
 From a terminal instead of the app:
 
 ```bash
-argus-sync computer '<the link>' --browser --terminal --actions
+argus-bridge computer '<the link>' --browser --terminal --actions
 ```
 
 The connection is remembered: the app connects again when it starts, and after the network
@@ -56,12 +56,12 @@ it lends. Its buttons:
 
 ## Argus as an app, and its notifications
 
-argus-sync's **Open Argus** (its window, and its menu-bar icon) opens Argus in a window of its own —
+argus-bridge's **Open Argus** (its window, and its menu-bar icon) opens Argus in a window of its own —
 a Dock icon, no browser tabs; you sign in once there. And while the computer is connected, every
 bell of an agent — finished, failed, waiting for you — arrives as a **notification of the system**,
 with no tab open and no HTTPS needed.
 
-argus-sync keeps itself up to date: at start and every hour it looks for a newer version, installs it
+argus-bridge keeps itself up to date: at start and every hour it looks for a newer version, installs it
 and starts again on its own, and says so in a notification. Only releases signed by the project's key
 are accepted.
 
@@ -69,7 +69,7 @@ are accepted.
 
 Where Argus shows the `ssh -N -L …` line (System → *Where it is*, and each port on the Ports list),
 a connected computer also gets **Open on Mac**: that port of the server appears on `localhost` of your
-Mac, through argus-sync — the same as the SSH tunnel, with nothing typed and no SSH. Argus's own
+Mac, through argus-bridge — the same as the SSH tunnel, with nothing typed and no SSH. Argus's own
 port works the same way (the link carries your token). The ports shown are listed under the
 computer in Settings → Computers, each with ✕ to stop.
 
@@ -107,5 +107,5 @@ shared server who finds the port has nothing to connect to.
 ## What a PWA cannot do, and why this exists
 
 A page — even Argus installed as an app — cannot open an SSH connection or start a program on your
-computer: browsers keep web pages away from sockets and processes on purpose. argus-sync is the
+computer: browsers keep web pages away from sockets and processes on purpose. argus-bridge is the
 small native program that may, and only what its switches allow.
