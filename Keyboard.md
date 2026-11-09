@@ -80,6 +80,7 @@ So the modifier says which question you are asking:
 | `Ctrl+Alt+V` | Placeholders |
 | `Ctrl+Alt+J` | Journal |
 | `Ctrl+Alt+B` | show or hide the file sidebar |
+| `Ctrl+Alt+K` | filter the sidebar — desks, windows, folders |
 | `Ctrl+Alt+→` `Ctrl+Alt+←` | the next or previous screen in the sidebar, wrapping at the ends |
 | `Ctrl+Shift+X` | New session — an agent or a shell |
 | `Ctrl+Shift+M` | a team of agents |

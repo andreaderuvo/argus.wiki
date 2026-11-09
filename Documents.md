@@ -23,8 +23,9 @@ Everything opens where it is, rather than being downloaded first.
   not. A container it cannot decode says so and offers the download, rather than showing a
   black rectangle and leaving you to guess.
 - **Word, ODT, ODP, RTF, EPUB** through pandoc when the machine has it — headings, lists, tables,
-  links, and figures inlined. Without pandoc, `.docx`, `.odt` and `.odp` fall back to their
-  plain text; RTF and EPUB say they could not be rendered.
+  links, and figures inlined, and **a Word document's comments and tracked changes** — see
+  [A Word document under review](#a-word-document-under-review). Without pandoc, `.docx`, `.odt` and
+  `.odp` fall back to their plain text; RTF and EPUB say they could not be rendered.
 - **Excel — `.xlsx` and `.xlsm`** — as a real HTML table, one per sheet, read directly
   rather than through pandoc — see below.
 - **Images** inline. **Logs** and any text file too large to send whole arrive as their
@@ -37,6 +38,28 @@ before rendering and `javascript:` links are stripped.
 Saving from the viewer keeps the real name. Files served to be *read* rather than saved
 carry `Content-Disposition: inline` with their filename, or the browser's own save button
 names every download after the URL — which is how everything used to arrive as `file.pdf`.
+
+## A Word document under review
+
+A `.docx` with comments is read the way Word shows it, beside the work, in a window of the desk:
+
+- **The commented words are marked**, and each ends with **its comment's number**. The comments stand
+  **in a margin at the height of their words** — author, date, number — or under their paragraph in a
+  narrow window.
+- **Click the words, and the comment answers**: it is ringed, a dotted line runs from the number to it,
+  and the bar says *Comment 2 of 5 · Vale Ferri*. **‹ ›** go to the previous and next comment; pointing at
+  either lights the other.
+- **Tracked changes** are coloured: insertions underlined in green, deletions struck through in red.
+  *Show changes* off reads the text as it would be with them accepted.
+- **Look**: *Argus* (the theme you wear), *Page* (Word's white sheet), *Sepia*, *Night*. **Zoom**:
+  − 100% + in the bar, or Ctrl/⌘ with + − 0, or Ctrl with the wheel. Both are remembered for every
+  document.
+- **Saved elsewhere, shown at once.** A window reads its file again every 3 seconds and reloads when it
+  changes — so a document being revised in Word or Pages is read here without closing and opening it —
+  and it comes back **where you were**: the place, the comment you had chosen, the look and the zoom.
+
+The comments are kept by pandoc (`--track-changes=all`); the margin is drawn in the document's own
+sandboxed frame. It is a viewer: replying to a comment is done in Word.
 
 ## Where the file is
 

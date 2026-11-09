@@ -352,6 +352,10 @@ services.</sub>
 
 ### Documents
 
+- **A Word document under review**: comments in a margin beside their words, numbered, with a line to
+  the one chosen and ‹ › between them; tracked changes coloured; looks and zoom; reloaded where you were
+  at every save. [Documents](Documents#a-word-document-under-review)
+
 - **Changes**: what a repository has not committed, its last commit, or the work against another
   branch, as a window beside the session (the branch icon on a terminal in a repository) or from
   a folder's menu; it follows the folder by itself and only reads. See
@@ -400,6 +404,11 @@ services.</sub>
   the hits by page.
 
 ### Workspaces and windows
+
+- **A filter at the top of the rail** (Ctrl+Alt+K): every desk by name, the windows of every desk,
+  the starred folders. [Desks and windows](Desks-and-windows#desks)
+- **A window whose file is gone says so** — where it may be, the folder, and back by itself when it
+  returns. [Desks and windows](Desks-and-windows#windows)
 
 - **A new desk asks what goes in it**: the session list opens straight away and takes as
   many as you tick, rather than one at a time with the sheet closing after each. The same

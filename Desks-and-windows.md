@@ -7,6 +7,12 @@ and proxied web pages, side by side.
 
 ## Desks
 
+**Many desks? Filter them.** At the top of the rail, **Filter…** narrows what the rail shows — the
+screens, the starred folders, the desks put away, this desk's windows — and finds what it does not:
+**every desk by name**, and **the windows of the other desks** (*aligner — in Benchmarks*). **Enter**
+goes to the first thing found, **Escape** empties it, **↓** walks the results. **Ctrl+Alt+K** from
+anywhere; with a narrow rail, the magnifier widens it while you filter.
+
 A desk made on the machine — by an agent ("open a desk called pippo"), or from another device — is
 kept on the machine and adopted by every page: one that was open, one that opens later, and one
 that missed the news (Argus restarted under it) — its next save keeps the desk instead of
@@ -134,6 +140,12 @@ toolbar on a 390px phone against 802px before any of it.
 
 ## Windows
 
+- **A file that is not there any more says so.** Moved, renamed or deleted while its window is open (or
+  before the desk was opened again): a card over the window — *not here any more*, its path, **a file of
+  the same name found nearby** with a button to open it, and **Open the folder** (the nearest one still
+  there). The last version shown stays dimmed beneath. A file missing only for an instant — Word and
+  Pages save by replacing it — is looked at again before anything is said, and when it comes back the
+  card goes and the document is drawn again by itself.
 - **Pin a window where you put it.** The pin in its title bar: a pinned window is left alone by
   **Grid**, **Columns** and **Rows**, which lay the others out in the room it leaves — put a log
   along the bottom, pin it, press Columns, and the terminals share the space above it. Its title

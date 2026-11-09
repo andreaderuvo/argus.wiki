@@ -73,6 +73,19 @@ Mac, through argus-bridge — the same as the SSH tunnel, with nothing typed and
 port works the same way (the link carries your token). The ports shown are listed under the
 computer in Settings → Computers, each with ✕ to stop.
 
+## When something goes wrong
+
+- **A question on the notification.** A command an agent asks to run (*Do it / No*) reaches the Mac's
+  notification with its answers: **Do it** on the button, **No** on close; a click on the text opens
+  Argus. Only for a question that computer was shown, and the first answer — there or in Argus — stands.
+- **macOS asking "Allow?"** A command that reads Documents, Desktop or another app's data makes macOS
+  ask, and the agent waits until someone answers. *This computer* in the app says so when Terminal or
+  Actions are on and the app has no **Full Disk Access**, with a button to the setting: give it once and
+  it never asks again.
+- **The browser refusing.** When the lent browser cannot start, `computers` says so — *but the browser is
+  not working: …* — with the reason in full, and the browser tools pass the same reason on. A Chrome left
+  on the app's browser profile by an earlier run is taken over, or ended and started again (0.1.8).
+
 ## For agents
 
 **The browser is a set of tools every agent has**, in the Argus plugin — no setup, nothing to install:

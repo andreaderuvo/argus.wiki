@@ -199,6 +199,11 @@ the time set in *Settings → Interruptions → How long they stay*: **3 seconds
 10, 20, *by their length*, or *until I close them*. The pointer on one holds it; **✕** closes it.
 *Notifications on screen* off keeps only the ones saying something failed.
 
+The stack is never taller than the screen: when they do not fit, **they scroll** — the wheel or the
+trackpad over them — with the newest in view, up to twelve at once. **Their size** is a setting of its
+own, *Settings → Interruptions → Size of notifications*: small, normal, large, larger — their text alone,
+the rest of Argus as it is.
+
 A **question** — an agent's `ask`, or its request for your OK with **Do it / No** — is a card in
 the same corner that **does not fade**: it waits with its answers until you answer, here or on
 any other device, and is back after a reload while it is still open. ✕ only hides it on this page;
