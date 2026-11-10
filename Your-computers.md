@@ -93,6 +93,32 @@ computer in Settings → Computers, each with ✕ to stop.
   not working: …* — with the reason in full, and the browser tools pass the same reason on. A Chrome left
   on the app's browser profile by an earlier run is taken over, or ended and started again (0.1.8).
 
+## Signing agents in with your saved logins
+
+*"I am tired of typing passwords — read them from there."* argus-bridge signs an agent in with the logins
+you already keep, the way the password managers do it for agents in 2026 (1Password's Secure Agentic
+Autofill, Bitwarden): **the password never enters the agent** — argus-bridge types it into the page on your
+computer; **only on its own site** (the login of `efsa.europa.eu` is never typed on another); **you allow
+it there** — *Allow once*, *Always for this site*, or *No*; **every use in the Journal** (site, account,
+where it came from — never the password); **nothing leaves your computer**: no password passes through
+Argus or the server.
+
+Where the logins come from (*This computer → Logins for agents* in the app, off until switched on):
+
+- **argus-bridge's vault, in the system's keychain** (macOS Keychain, Windows Credential Manager, the
+  Secret Service on Linux): add one by hand, or **import the export of your password manager** — Chrome
+  (*Settings → Passwords → Export*), Apple Passwords (*File → Export All Passwords*), Firefox, Bitwarden,
+  1Password all write the same kind of CSV. The app offers to move the file, which holds every password in
+  the clear, to the trash afterwards.
+- **1Password**, read when needed through its command line (*Integrate with 1Password CLI* in its app):
+  nothing copied.
+- **One-time codes**: a key kept with the login (or 1Password's own) fills the 6-digit code too.
+
+Safari's and iCloud's passwords cannot be read by any app but Apple's: export them from the Passwords app.
+
+The agent: `browser_login` on the sign-in page (`account` when the site has several), then presses the
+page's button itself; on a two-step sign-in, once per step.
+
 ## For agents
 
 **The browser is a set of tools every agent has**, in the Argus plugin — no setup, nothing to install:
@@ -105,6 +131,7 @@ computer in Settings → Computers, each with ✕ to stop.
 | `browser_type` | types into a field (by number or label); `enter` presses Return. Passwords and MFA stay yours |
 | `browser_eval` | runs JavaScript in the tab and gives the value back |
 | `browser_tabs` | the tabs open, the agent's marked |
+| `browser_login` | signs in on the page shown, with the person's saved login — typed by argus-bridge, never seen by the agent (see below) |
 
 So *"open the EFSA portal in my browser and tell me what it shows"* is one sentence to any agent. Each
 call asks Argus where the browser is at that moment: Chrome restarted on the Mac, or the Mac

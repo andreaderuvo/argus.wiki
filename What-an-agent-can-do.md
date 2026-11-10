@@ -36,6 +36,7 @@ before your tap: a team asked for in a desk is started — and its desk made —
 | "end the session kraken-check" | 👆 | `request` `kill_session` | and everything running in it |
 | "run `brew update` on my Mac" | 👆 | `request` `computer_run` | on a computer connected through argus-bridge with its actions on; the output comes back |
 | "open the portal in my browser and fill in the form" | ✅ | `browser_open`, `browser_look`, `browser_click`, `browser_type`, `browser_eval`, `browser_tabs` | their Chrome, on the computer they connected through argus-bridge with Browser on; they watch it. `computers` also gives the raw `endpoint` for Playwright or Puppeteer |
+| "sign in to the portal" (with their saved login) | ✅ | `browser_login` | argus-bridge types the login into the page on their computer — after asking them there, only on that login's site; the agent never sees the password |
 | "restart yourself on the new version" | 👆 | `request` `restart_agent` | the same session, folder and conversation (`claude --resume`, `codex resume`); what it is doing stops |
 | "rename the session x to y" | 👆 | `request` `rename_session` | |
 | "update the Argus plugin in Codex" | 👆 | `request` `update_plugin` | `agent`: claude or codex; the question says from which version to which. Refused when it is already the latest |
