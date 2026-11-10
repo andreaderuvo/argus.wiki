@@ -22,6 +22,10 @@ have switched on. Turn one off and it is off at once.
 - **Browser** lends a Chrome of its own, with a profile of its own: none of your usual sessions,
   cookies or passwords. It is **not opened** when the computer connects: it starts the first time an
   agent uses it, and if you close it, it starts again the next time one does.
+  **How it starts is yours to set** — *This computer → Browser settings* in the app: **Don't tell sites the
+  browser is driven** (on by default; a browser that says so is refused by Google's sign-in, and so by the
+  EFSA portal, Workspace and any sign-in through Google), **which browser** (Chrome, Chromium, Edge, Brave,
+  or a path), and **more switches** for it. Used from its next start.
 - **Terminal** is your shell, as you, in your home folder.
 - **Actions** are one command at a time, each asked of you in Argus.
 
@@ -82,6 +86,9 @@ computer in Settings → Computers, each with ✕ to stop.
   ask, and the agent waits until someone answers. *This computer* in the app says so when Terminal or
   Actions are on and the app has no **Full Disk Access**, with a button to the setting: give it once and
   it never asks again.
+- **Google refusing to sign in** ("this browser or app may not be secure"): the browser was telling pages
+  it is driven. From argus-bridge 0.1.12 it does not (*Browser settings*, on by default); the browser tools
+  say so to the agent when they meet that page, instead of a sign-in failing with no reason.
 - **The browser refusing.** When the lent browser cannot start, `computers` says so — *but the browser is
   not working: …* — with the reason in full, and the browser tools pass the same reason on. A Chrome left
   on the app's browser profile by an earlier run is taken over, or ended and started again (0.1.8).
