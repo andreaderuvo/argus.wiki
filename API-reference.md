@@ -158,7 +158,7 @@ Working out what a path in a session refers to, so it can be opened.
 
 | | Route | What it does | Agent |
 |---|---|---|---|
-| POST | `/api/fs/locate` | Locate — Which of these words are files? Read-only, and jailed like everything else. |  |
+| POST | `/api/fs/locate` `?missing_ok?` | Locate — Which of these words are files? Read-only, and jailed like everything else. `missing_ok=1`: a session that has just ended is no folder to resolve against, not an error — a window asks about its own session, which may have been closed under it (a team's restart). |  |
 
 ## The machine
 
