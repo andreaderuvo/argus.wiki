@@ -23,8 +23,8 @@ have switched on. Turn one off and it is off at once.
   cookies or passwords. It is **not opened** when the computer connects: it starts the first time an
   agent uses it, and if you close it, it starts again the next time one does.
   **How it starts is yours to set** — *This computer → Browser settings* in the app: **Don't tell sites the
-  browser is driven** (on by default; a browser that says so is refused by Google's sign-in, and so by the
-  EFSA portal, Workspace and any sign-in through Google), **which browser** (Chrome, Chromium, Edge, Brave,
+  browser is driven** (on by default; a browser that says so is refused by Google's sign-in, and so by
+  Workspace and every site that signs in through Google), **which browser** (Chrome, Chromium, Edge, Brave,
   or a path), and **more switches** for it. Used from its next start.
 - **Terminal** is your shell, as you, in your home folder.
 - **Actions** are one command at a time, each asked of you in Argus.
@@ -98,7 +98,7 @@ computer in Settings → Computers, each with ✕ to stop.
 *"I am tired of typing passwords — read them from there."* argus-bridge signs an agent in with the logins
 you already keep, the way the password managers do it for agents in 2026 (1Password's Secure Agentic
 Autofill, Bitwarden): **the password never enters the agent** — argus-bridge types it into the page on your
-computer; **only on its own site** (the login of `efsa.europa.eu` is never typed on another); **you allow
+computer; **only on its own site** (the login of `example.com` is never typed on another); **you allow
 it there** — *Allow once*, *Always for this site*, or *No*; **every use in the Journal** (site, account,
 where it came from — never the password); **nothing leaves your computer**: no password passes through
 Argus or the server.
@@ -113,10 +113,14 @@ Where the logins come from (*This computer → Logins for agents* in the app, of
 - **1Password**, read when needed through its command line (*Integrate with 1Password CLI* in its app):
   nothing copied.
 - **One-time codes**: a key kept with the login (or 1Password's own) fills the 6-digit code too.
+- **A code of yours** for a login (*add a code* on its row, or when adding it): tell an agent *"sign in
+  with WORK"* and it uses that login, without ever seeing the account. It also says which one when a
+  site has several accounts. A code fills nothing on another site than its login's.
 
 Safari's and iCloud's passwords cannot be read by any app but Apple's: export them from the Passwords app.
 
-The agent: `browser_login` on the sign-in page (`account` when the site has several), then presses the
+The agent: `browser_login` on the sign-in page (`code` when you named one, `account` when the site has
+several), then presses the
 page's button itself; on a two-step sign-in, once per step.
 
 ## For agents
@@ -133,7 +137,7 @@ page's button itself; on a two-step sign-in, once per step.
 | `browser_tabs` | the tabs open, the agent's marked |
 | `browser_login` | signs in on the page shown, with the person's saved login — typed by argus-bridge, never seen by the agent (see below) |
 
-So *"open the EFSA portal in my browser and tell me what it shows"* is one sentence to any agent. Each
+So *"open the lab's portal in my browser and tell me what it shows"* is one sentence to any agent. Each
 call asks Argus where the browser is at that moment: Chrome restarted on the Mac, or the Mac
 reconnected, changes nothing for the agent. From a shell: `argus-say browser open|look|click|type|eval|tabs`.
 
