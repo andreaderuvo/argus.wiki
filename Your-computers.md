@@ -99,14 +99,16 @@ computer in Settings → Computers, each with ✕ to stop.
 you already keep, the way the password managers do it for agents in 2026 (1Password's Secure Agentic
 Autofill, Bitwarden): **the password never enters the agent** — argus-bridge types it into the page on your
 computer; **only on its own site** (the login of `example.com` is never typed on another); **you allow
-it there** — *Allow once*, *Always for this site*, or *No*; **every use in the Journal** (site, account,
+it there** — *Allow once*, *Always for this site*, or *No*, or never asked if you switch on *Without asking me*; **every use in the Journal** (site, account,
 where it came from — never the password); **nothing leaves your computer**: no password passes through
 Argus or the server.
 
 Where the logins come from (*This computer → Logins for agents* in the app, off until switched on):
 
-- **argus-bridge's vault, in the system's keychain** (macOS Keychain, Windows Credential Manager, the
-  Secret Service on Linux): add one by hand, or **import the export of your password manager** — Chrome
+- **argus-bridge's vault**: on a Mac **its own sealed file** (encrypted, readable by you only) — the
+  Keychain asks again after every update of an app without an Apple Developer ID, once per login, and
+  stops an agent waiting for a click; elsewhere, or by choice (*Move to the Keychain*), the **system's
+  keychain** (macOS Keychain, Windows Credential Manager, the Secret Service on Linux). Add one by hand, or **import the export of your password manager** — Chrome
   (*Settings → Passwords → Export*), Apple Passwords (*File → Export All Passwords*), Firefox, Bitwarden,
   1Password all write the same kind of CSV. The app offers to move the file, which holds every password in
   the clear, to the trash afterwards.
