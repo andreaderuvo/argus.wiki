@@ -35,6 +35,9 @@ before your tap: a team asked for in a desk is started — and its desk made —
 | "close the desk Trading" | 👆 | `request` `close_desk` | its windows go from every open page; the sessions in them keep running. Not the last desk |
 | "end the session kraken-check" | 👆 | `request` `kill_session` | and everything running in it |
 | "run `brew update` on my Mac" | 👆 | `request` `computer_run` | on a computer connected through argus-bridge with its actions on; the output comes back |
+| "find the file with *isolates* in my Downloads" | 👆 | `request` `computer_files` | a folder of the computer listed, or searched by name (`deep` for the folders inside); newest first |
+| "…and bring it in" | 👆 | `request` `computer_fetch` | the file into a folder of the server, under its own name (`name (1)` if taken) |
+| "put the report on my Mac" | 👆 | `request` `computer_send` | a file of the server written on the computer (its Downloads when not said), never over another unless `replace` |
 | "open the portal in my browser and fill in the form" | ✅ | `browser_open`, `browser_look`, `browser_click`, `browser_type`, `browser_eval`, `browser_tabs` | their Chrome, on the computer they connected through argus-bridge with Browser on; they watch it. `computers` also gives the raw `endpoint` for Playwright or Puppeteer |
 | "sign in to the portal" (with their saved login) | ✅ | `browser_login` | argus-bridge types the login into the page on their computer — after asking them there, only on that login's site; the agent never sees the password |
 | "restart yourself on the new version" | 👆 | `request` `restart_agent` | the same session, folder and conversation (`claude --resume`, `codex resume`); what it is doing stops |
