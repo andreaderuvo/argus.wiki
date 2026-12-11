@@ -341,6 +341,9 @@ services.</sub>
 - **A deadline and a reminder on a to-do**, rung by the server when it is time (a bell, so a push
   on the phone), and the same deadline sent to Google Calendar or as an `.ics` for Apple Calendar
   and Outlook — no account, no mail server. See [Notes and to-dos](Notes-and-to-dos).
+- **Bookmarks**: web addresses with a name and a line saying what each is, on every desk and
+  device; a star in the link tray keeps one, and an agent asked to "put it in the bookmarks with a
+  short description" does. See [Notes and to-dos](Notes-and-to-dos#bookmarks).
 - **Notes**: a screen of plain files in a folder of Argus's own, written in place and saved as you
   type, Markdown and Mermaid previewed beside them, line numbers that follow wrapping, several
   chosen at once; agents read and write them with the same tools.

@@ -81,6 +81,15 @@ before your tap: a team asked for in a desk is started — and its desk made —
 | "work on #3 and mark it done" | ✅ | `todo_set` | *doing* when it starts, *done* when it finishes; the list shows who |
 | "take #3 off the list" | 👆 | `request` `todo_delete` | |
 
+## Bookmarks
+
+| You say | | How | Notes |
+|---|---|---|---|
+| "put this page in my bookmarks with a short description" | ✅ | `bookmark_add` | web addresses only; the agent writes the description when you do not give one; the same address again updates its words |
+| "which bookmarks do I have about the cluster?" | ✅ | `bookmarks` with `find` | |
+| "change the description of bookmark 4" | ✅ | `bookmark_set` | title, description or address; signed with the session |
+| "forget bookmark 4" | 👆 | `request` `bookmark_delete` | |
+
 ## Notes
 
 | You say | | How | Notes |

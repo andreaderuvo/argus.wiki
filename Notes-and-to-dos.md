@@ -67,3 +67,22 @@ From then on your calendar reminds you (or mails you) in its own way.
 `todos`, `todo_add` and `todo_set`, with `due` (`2026-11-20` or `2026-11-20T15:00`) and `remind`
 (minutes before) — so "remind me on Friday to send the report" works. Asked to work on to-do #n,
 an agent marks it *doing* when it starts and *done* when it finishes.
+
+## Bookmarks
+
+Web addresses kept for good, each with a short name and a line saying what it is: the dashboard
+of a run, a paper, the page of a service. The rail's **Bookmarks** (the drawer, on a phone) lists
+them newest first, each with its number, with a filter over name, address and description; a
+click opens the page (a `localhost` one through Argus, since on a phone localhost is the phone).
+Add one at the top — the address, and if you like a name and a description — or press the star
+beside a URL in a desk's link tray. The same address kept twice stays one bookmark.
+
+The tray is a desk's scratch list and forgets; bookmarks are the same on every desk and every
+device. They are kept in `bookmarks.json` beside the config, and in Argus's backups (Settings → Backup).
+
+### From an agent
+
+"Put it in the bookmarks with a short description": `bookmark_add` (`url`, `title`, `note`); the
+agent writes the description itself when you do not give one. `bookmarks` lists them (`find` to
+narrow), `bookmark_set` changes one by its number. Forgetting one is a request —
+`bookmark_delete`, Do it / No.
