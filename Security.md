@@ -104,6 +104,26 @@ host, not 127.0.0.1, and nothing leaves the machine. A certificate is also what 
 the in-app QR scanner only exist there. A certificate from mkcert, Let's Encrypt or your company's
 CA all work; `tailscale serve` is the other way to the same result without touching the config.
 
+### An https address beside the http one, with an authority of your own
+
+Settings → **Microphone and https** → *Also on https* does it without a certificate from anywhere:
+Argus makes a small certificate authority of its own (ten years, kept in `https/` beside the config,
+its private key never leaves the machine) and with it a certificate for this machine's names and
+addresses (397 days, made again by itself before it runs out). It then serves the same Argus on a
+second port (`https_listen: 0.0.0.0:8443` in the config), in the same process: no restart, and the
+http address keeps working, so no device has to sign in again until it moves over.
+
+Each device installs the authority's public certificate once — `/argus-ca.crt`, also offered by the
+same Settings section with the steps for the device it is opened on (Mac, iPhone, Android, Windows,
+Linux) and its SHA-256 to check. After that Chrome, Safari, an iPhone and argus-bridge's window trust
+the https address with no warning, and the page is a secure context: the microphone (dictation), the
+service worker, notifications.
+
+The same section explains the two other ways to the microphone: the system's own dictation (Fn twice
+on a Mac, Win+H on Windows), and, in a Chromium browser, the flag that treats one http address as
+secure (`chrome://flags/#unsafely-treat-insecure-origin-as-secure`; a page cannot open it, so the
+section copies what to paste).
+
 ## Signing in once per browser
 
 The page keeps its token in the browser's storage, and a phone loses that more often than one
